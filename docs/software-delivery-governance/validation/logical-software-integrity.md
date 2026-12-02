@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.1.1
+last_updated: 2026-12-02
 ---
 
 # Logical Software Integrity
@@ -37,7 +37,7 @@ The manifest schema version is 1:
 | `correction` | `attempts`, `maxAttempts` (1–3), affected artifact `scope`, and `state` (`active`, `closed`, or `escalated`). |
 | `checkpoint` | `state` (`valid` or `invalidated`) and fingerprint of the exact input set. |
 
-Every requirement lists the implementation and verification identifiers that point back to it; every implementation and verification lists the requirements it covers. Both directions must agree. A `verified` gate requires implementation and passing verification for every requirement, passing evidence for current input revisions/hashes, and a verifier identity distinct from each implementation author for that requirement. The Test Architect retains verification-design and acceptance authority.
+Every requirement lists the implementation and verification identifiers that point back to it; every implementation and verification lists the requirements it covers. Both directions must agree. A `verified` gate requires implementation and passing verification for every requirement, passing evidence for current input revisions/hashes, and a verifier identity distinct from each implementation author for that requirement. The Test Architect retains verification-design and test-evidence acceptance authority.
 
 The fingerprint is SHA-256 over UTF-8 lines sorted by ordinal address:
 
@@ -49,7 +49,7 @@ The checkpoint fingerprint is `sha256:<hex>` over the concatenated lines. If it 
 
 ## Syndromes and bounded correction
 
-A syndrome is a durable, addressable integrity finding, not a new authority path. Its owner is the existing artifact owner. An unresolved blocker prevents `verified`. Route requirement changes to the PO, system design to the SA, component design and implementation to the owning AA/DA, and verification to the TA/Test Dev under existing escalation rules.
+A syndrome is a durable, addressable integrity finding, not a new authority path. Its owner is the existing artifact owner. An unresolved blocker prevents `verified`. Route product requirement changes to the PO, technology-requirement changes to the EA, system design to the SA, component design and implementation to the owning AA/DA, and verification to the TA/Test Dev under existing escalation rules.
 
 Correction is limited to its listed artifact scope and no more than three attempts. Reaching the configured bound requires `escalated` state and a `blocked` gate. Correction cannot silently alter requirements, architecture, verification design, or ownership. Repeated or cross-boundary failures stop automated correction and return to the responsible owner and PM.
 
@@ -59,12 +59,12 @@ The validator checks manifest shape, exact revision/hash references, bidirection
 
 ## Ownership and sequence
 
-The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. PO, SA, AA, TA, DA, and Test Dev retain existing decision rights. Evidence is independent of implementation; the work owner does not self-approve verification. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
+The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. PO, EA, SA, AA, TA, DA, and Test Dev retain decision rights in their assigned domains. Evidence is independent of implementation; the work owner does not self-approve verification. The PO accepts product behavior. The EA owns suite technology requirements and validates implementation conformance with approved technology decisions during code review. The SA and AA validate their respective design conformance. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
 
-1. Freeze and hash approved inputs; identify requirements, VBD boundaries, owners, and acceptance tests.
+1. Freeze and hash approved inputs; identify product and technology requirements, VBD boundaries, owners, and acceptance tests.
 2. Establish both-direction trace links and implementation scope before work becomes active.
 3. Implement within scope. Record findings as syndromes; pause when an input revision changes.
-4. Independently verify against exact revisions and hashes; close or escalate findings.
+4. Review implementation against product requirements, system and detailed designs, and EA technology decisions; independently verify against exact revisions and hashes; close or escalate findings.
 5. Invalidate dependent checkpoints on revision/dependency changes. Rehydrate from authoritative artifacts and replay only after PM reassignment.
 6. Set `gate` to `verified` only when checks pass. Product acceptance remains with the PO.
 

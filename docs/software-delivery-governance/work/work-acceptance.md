@@ -6,12 +6,21 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.1.0
-last_updated: 2026-11-27
+version: 1.2.1
+last_updated: 2026-12-02
 ---
 
 # Work Acceptance
 
 The executing agent reports readiness; the correct authority accepts the result; the PM closes the work. Dev work is complete when assigned requirements are correctly implemented, required unit tests exist, and all associated unit tests pass. AA design work completes when the SA approves requested System Design/Detailed Design shape changes.
+
+## Code review and acceptance
+
+- The PO validates that the reviewed implementation supports the approved use cases and feature requirements.
+- The SA validates conformance with the approved System Design.
+- The AA validates conformance with the approved Detailed Design.
+- The EA validates that the implementation conforms to approved technology decisions and technology guidance. The EA does not make new component-level technology selections during code review; any gap or conflict follows the standard escalation path.
+- The TA retains verification-design and test-evidence acceptance authority. Product acceptance remains with the PO.
+- A finding returns to the owner of the affected requirement or design for resolution. PM closes the work only after required review and verification decisions are recorded.
 
 When work resumes after the [IFX reuse-escalation workflow](../workflows/ifx-reuse-escalation.md), acceptance verifies that the DA leveraged the IFX shared code instead of reimplementing it.

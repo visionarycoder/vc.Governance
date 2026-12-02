@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-01
 ---
 
 # Application Architect Review Checklist
@@ -16,9 +16,10 @@ last_updated: 2026-11-14
 
 - [ ] The implementation satisfies the assigned requirement.
 - [ ] The component Detailed Design is respected.
+- [ ] The design follows applicable EA technology guidance and major-version constraints.
 - [ ] Contracts and public surface are correct.
 - [ ] Component ownership boundaries remain intact.
-- [ ] No unauthorized dependency was introduced.
+- [ ] No unauthorized dependency or unapproved technology was introduced.
 - [ ] Shared code was not extracted without approval.
 
 ## Quality

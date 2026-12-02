@@ -2,34 +2,41 @@
 title: Enterprise Technology Requirements
 address: design/architecture/enterprise-technology-requirements
 type: design
-owner: agent/sa
+owner: agent/ea
 status: active
-tags: [enterprise-technology-requirements, architecture, design]
+tags: [enterprise-technology-requirements, architecture, design, technology-stack]
 aliases: [enterprise-technology-requirements]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.2.3
+last_updated: 2026-12-02
 ---
 
 # Enterprise Technology Requirements
 
-## Approved technology stack
-| Category | Recommended implementation | Version range |
-|----------|---------------------------|---------------|
-| .NET runtime | .NET 11 (LTS) | 11.0.x |
-| Observability | OpenTelemetry SDK | 1.9.0 – 1.12.x |
-| Tracing exporter | OTLP over HTTP | 0.14.0 – latest |
-| Logging | Microsoft.Extensions.Logging (built‑in) | 7.0.x – latest |
-| Message bus | Azure Service Bus (Azure.Messaging.ServiceBus) | 7.x |
-| Secrets management | Azure Key Vault | 4.x |
-| Configuration | Microsoft.Extensions.Configuration (JSON, env vars) | 7.0.x |
-| Data storage | SQLite (single‑file) | 3.x |
-| Containerisation | Docker (Linux containers) | 24.x |
+At project start, the CEO selects the initial technology choices and framework or platform major versions needed for the suite. The published baseline below is reference guidance for that discussion, not a substitute for the CEO's project-specific direction. When development starts, before the SA begins System Design, ownership of the approved project technology requirements passes to the EA, who records and maintains the suite guidance. Categories with no current decision need may remain undecided.
 
-## Governance process for updates
-1. **Propose** a new technology or version bump via a pull‑request that updates this file.
-2. **Create an ADR** describing the rationale, impact analysis, and migration plan. Place the ADR in `docs/adr/`.
-3. **Review** – the Architecture Review Board must approve the ADR before merge.
-4. **Merge** – once approved, the change is merged and the version range is updated.
-5. **Enforcement** – CI runs `dotnet list package --include-transitive` and fails if any project references a package outside the approved ranges.
+## Published enterprise technology baseline
 
-*This document is the single source of truth for the enterprise‑wide technology baseline.*
+| Category | Technology choice | EA-approved major version |
+|----------|-------------------|---------------------------|
+| .NET runtime | .NET 11 (LTS) | .NET 11 |
+| Observability | OpenTelemetry SDK | 1.x |
+| Tracing exporter | OTLP over HTTP | 0.x |
+| Logging | Microsoft.Extensions.Logging (built-in) | 7.x |
+| Message bus | Azure Service Bus | 7.x |
+| Secrets management | Azure Key Vault | 4.x |
+| Configuration | Microsoft.Extensions.Configuration with JSON and environment variables | 7.x |
+| Data storage | SQLite (single-file) | 3.x |
+| Containerization | Docker with Linux containers | 24.x |
+
+The table records technology choices and package major versions only. At project start, the CEO confirms the applicable technology choices and major versions; the EA records them in suite guidance. A service such as Azure App Configuration is a technology selection and is not implied by the generic configuration entry above. If selected, its package major version is recorded by the EA.
+
+## Technology gaps and decisions
+
+- Do not fill every possible technology gap at project start. The CEO may defer categories that no current requirement or design needs.
+- Once development starts, before SA System Design begins, the EA owns the technology requirements and maintains the technology guidance selected by the CEO.
+- If a new technology becomes necessary, the SA escalates the need to the EA. For a blocking technology decision, the EA's response target is one hour. The PM reminds the EA at 30 minutes; if there is no response within one hour, escalate to the CEO. A response that identifies work in progress or a need for CEO direction counts as a response; the PM tracks the decision to resolution under the standard escalation path.
+- Record suite-level technology selections in the EA-owned [technology decision record](../../the-method/templates/decision-records/technology-decision.md). This record is separate from the SA's architecture decisions and System Design; it captures technology choices and constraints, not solution architecture.
+- The EA pins package major versions in technology guidance. Do not pin minor or patch versions there.
+- Use NuGet Central Package Management. For each package, use a floating version constrained to the EA-approved major (for example, `7.*`) so NuGet selects the latest compatible minor and patch version.
+
+This document is the source of truth for the published enterprise baseline. Project technology decisions are recorded in applicable suite guidance after the initial CEO direction.

@@ -5,8 +5,8 @@ tags: [application, application-architect, design, detailed-design, method/appli
 address: method/application-design/detailed-design
 owner: agent/aa
 status: active
-version: 1.1.0
-last_updated: 2026-11-24
+version: 1.2.0
+last_updated: 2026-12-01
 ---
 # Detailed Design
 
@@ -14,19 +14,21 @@ last_updated: 2026-11-24
 > The assigned Application Architect is the sole author and owner of the component's Detailed Design. The AA creates and revises it within the SA-approved System Design.
 
 ## Inputs
-- SA-approved System Design.
+- SA-approved System Design, including applicable EA technology guidance.
 - Assigned component boundary.
 - Requirements relevant to the component.
 - Existing contracts and Surface Area.
 
 ## AA instructions
 1. Preserve the SA-defined component responsibility.
-2. Define the component's detailed structure and public contract shape.
-3. Define implementation constraints for Developers.
-4. Prefer compatible contract extension before proposing a new major version.
-5. Perform impact analysis for contract changes.
-6. Obtain required input from impacted Application Architects and the Test Architect. The assigned AA makes all changes to the Detailed Design.
-7. Submit a specific Detailed Design revision, its approved System Design baseline, impact analysis, and required review evidence to the SA.
+2. Follow the applicable EA technology choices and major-version constraints passed through the System Design.
+3. Define the component's detailed structure and public contract shape.
+4. Define implementation constraints for Developers, including technology guidance they must follow.
+5. Prefer compatible contract extension before proposing a new major version.
+6. Perform impact analysis for contract changes.
+7. Obtain required input from impacted Application Architects and the Test Architect. The assigned AA makes all changes to the Detailed Design.
+8. If the design requires a technology choice that EA guidance does not resolve, route the need through the SA to the EA and CEO. Do not assume or introduce the choice; the affected design waits until guidance is recorded.
+9. Submit a specific Detailed Design revision, its approved System Design baseline, impact analysis, and required review evidence to the SA.
 
 ## SA conformance gate
 
