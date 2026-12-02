@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.1.0
+version: 1.1.1
 last_updated: 2026-12-02
 ---
 
@@ -59,12 +59,12 @@ The validator checks manifest shape, exact revision/hash references, bidirection
 
 ## Ownership and sequence
 
-The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. PO, EA, SA, AA, TA, DA, and Test Dev retain decision rights in their assigned domains. Evidence is independent of implementation; the work owner does not self-approve verification. The PO accepts product behavior, and the EA owns suite-level technology requirements; the EA does not review individual component code. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
+The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. PO, EA, SA, AA, TA, DA, and Test Dev retain decision rights in their assigned domains. Evidence is independent of implementation; the work owner does not self-approve verification. The PO accepts product behavior. The EA owns suite technology requirements and validates implementation conformance with approved technology decisions during code review. The SA and AA validate their respective design conformance. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
 
 1. Freeze and hash approved inputs; identify product and technology requirements, VBD boundaries, owners, and acceptance tests.
 2. Establish both-direction trace links and implementation scope before work becomes active.
 3. Implement within scope. Record findings as syndromes; pause when an input revision changes.
-4. Independently verify against exact revisions and hashes; close or escalate findings.
+4. Review implementation against product requirements, system and detailed designs, and EA technology decisions; independently verify against exact revisions and hashes; close or escalate findings.
 5. Invalidate dependent checkpoints on revision/dependency changes. Rehydrate from authoritative artifacts and replay only after PM reassignment.
 6. Set `gate` to `verified` only when checks pass. Product acceptance remains with the PO.
 
