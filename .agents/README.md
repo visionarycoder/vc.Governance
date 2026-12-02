@@ -15,4 +15,13 @@ All governance framework documentation lives in [`docs/`](../docs/). Start here:
 3. [The Method](../docs/the-method/) – project-design method.
 4. [Implementation Standards](../docs/implementation-standards/implementation-standards.md) – engineering standards.
 
+## Harness entry points
+
+| Harness | Entry point |
+| --- | --- |
+| Codex | [AGENTS.md](../AGENTS.md) and [Codex SessionStart hook](../.codex/hooks.json) |
+| Claude Code | [Claude instructions](../CLAUDE.md) and [Claude SessionStart hook](../.claude/settings.json) |
+| Gemini CLI | [Gemini instructions](../GEMINI.md) and [Gemini SessionStart hook](../.gemini/settings.json) |
+| OpenCode | [AGENTS.md](../AGENTS.md), loaded natively |
+
 Repository overview: [README](../README.md).
