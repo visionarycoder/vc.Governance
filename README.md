@@ -2,15 +2,15 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 1.11.0
-last_updated: 2026-11-27
+version: 2.0.0
+last_updated: 2026-12-01
 ---
 
 # Software Delivery Governance
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 1.11.0** (see [VERSION.md](VERSION.md))
+**Current version: 2.0.0** (see [VERSION.md](VERSION.md))
 
 ## Purpose
 
@@ -21,7 +21,8 @@ last_updated: 2026-11-27
 | Path | Contents |
 |------|----------|
 | `docs/` | **All Markdown describing the governance framework lives here**, split into the folders below. |
-| `docs/software-delivery-governance/` | The governance model: `principles`, `roles`, `authority` (ownership, escalation, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
+| `docs/software-delivery-governance/` | The governance model: `principles`, `roles` (including the Enterprise Architect technology-stack authority), `authority` (ownership, escalation, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
+| `docs/design/architecture/enterprise-technology-requirements.md` | Enterprise technology baseline and stack-selection guidance owned by the EA. |
 | `docs/the-method/` | The project-design method: ontology, requirements analysis, decomposition, composition, detailed design, design validation, activities and dependencies, project network, effort estimation, scheduling and risk, and the governance specification. |
 | `docs/implementation-standards/` | Engineering standards: `architecture`, `code-quality`, `data-and-security`, `framework-guidance`, `verification-and-delivery`, review `checklists`, and `templates`. Entry point: `implementation-standards.md`. |
 | `templates/` | `decision-records/` (decision record template) and `agent-context/` (durable agent context shapes) and `logical-software-integrity/` (an executable LSI manifest example). |

@@ -2,34 +2,41 @@
 title: Enterprise Technology Requirements
 address: design/architecture/enterprise-technology-requirements
 type: design
-owner: agent/sa
+owner: agent/ea
 status: active
-tags: [enterprise-technology-requirements, architecture, design]
+tags: [enterprise-technology-requirements, architecture, design, technology-stack]
 aliases: [enterprise-technology-requirements]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.1.0
+last_updated: 2026-12-01
 ---
 
 # Enterprise Technology Requirements
 
-## Approved technology stack
-| Category | Recommended implementation | Version range |
-|----------|---------------------------|---------------|
-| .NET runtime | .NET 11 (LTS) | 11.0.x |
-| Observability | OpenTelemetry SDK | 1.9.0 – 1.12.x |
-| Tracing exporter | OTLP over HTTP | 0.14.0 – latest |
-| Logging | Microsoft.Extensions.Logging (built‑in) | 7.0.x – latest |
-| Message bus | Azure Service Bus (Azure.Messaging.ServiceBus) | 7.x |
-| Secrets management | Azure Key Vault | 4.x |
-| Configuration | Microsoft.Extensions.Configuration (JSON, env vars) | 7.0.x |
-| Data storage | SQLite (single‑file) | 3.x |
-| Containerisation | Docker (Linux containers) | 24.x |
+The EA owns this technology guidance for application suites. The listed choices are the current approved baseline; suite-specific selections or exceptions are recorded when the CEO provides direction. This document records technology choices and major-version guidance. It does not define minor or patch versions.
 
-## Governance process for updates
-1. **Propose** a new technology or version bump via a pull‑request that updates this file.
-2. **Create an ADR** describing the rationale, impact analysis, and migration plan. Place the ADR in `docs/adr/`.
-3. **Review** – the Architecture Review Board must approve the ADR before merge.
-4. **Merge** – once approved, the change is merged and the version range is updated.
-5. **Enforcement** – CI runs `dotnet list package --include-transitive` and fails if any project references a package outside the approved ranges.
+## Approved technology baseline
 
-*This document is the single source of truth for the enterprise‑wide technology baseline.*
+| Category | Technology choice | Major-version guidance |
+|----------|-------------------|------------------------|
+| .NET runtime | .NET 11 (LTS) | .NET 11 |
+| Observability | OpenTelemetry SDK | Major 1 |
+| Tracing exporter | OTLP over HTTP | Protocol choice; package version is not specified here |
+| Logging | Microsoft.Extensions.Logging (built-in) | Framework-aligned |
+| Message bus | Azure Service Bus (`Azure.Messaging.ServiceBus`) | Client major 7 |
+| Secrets management | Azure Key Vault | Client major 4 |
+| Configuration | Microsoft.Extensions.Configuration with JSON and environment variables | Client major 7 |
+| Data storage | SQLite (single-file) | Major 3 |
+| Containerization | Docker with Linux containers | Major 24 |
+
+A service such as Azure App Configuration is a technology selection. It is not implied by the generic configuration entry above; record it only if a suite requirement makes the choice necessary and the CEO provides direction.
+
+## Technology gaps and decisions
+
+- Do not fill every possible technology gap in advance. Mark a choice as undecided until an actual requirement, System Design, Detailed Design, or implementation needs it.
+- When the choice becomes necessary, the EA asks the CEO for direction before the affected design or implementation proceeds. Unrelated work may continue.
+- Record the decision and its scope using the governed decision-record process, then update this baseline or the applicable suite-specific guidance.
+- Record only technology choices and relevant framework or platform major versions here. Do not specify minor or patch versions, package lock data, or exact dependency versions.
+- SA, AA, and DA follow the recorded guidance. Select exact supported package versions through normal package and dependency management within the approved choice and major-version line.
+- Propose a new technology or replacement through the EA and CEO decision path. Do not treat an unrecorded proposal as approved guidance.
+
+This document is the source of truth for the approved technology baseline. It does not require a decision for categories a suite does not need.

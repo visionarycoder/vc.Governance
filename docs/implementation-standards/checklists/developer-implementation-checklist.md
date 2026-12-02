@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [developer-implementation-checklist, implementation, standards]
 aliases: [developer-implementation-checklist]
-version: 1.1.0
-last_updated: 2026-11-27
+version: 1.2.0
+last_updated: 2026-12-01
 ---
 
 # Developer Implementation Checklist
@@ -19,6 +19,7 @@ last_updated: 2026-11-27
 - [ ] Confirm artifact ownership.
 - [ ] Inspect the existing implementation and relevant suite surface.
 - [ ] Read the Surface Area before building the implementation plan.
+- [ ] Read applicable EA technology guidance and the AA Detailed Design.
 - [ ] Obtain AA review and approval of the implementation plan before writing code.
 - [ ] Confirm that no parallel work modifies the same authoritative artifact.
 
@@ -27,7 +28,8 @@ last_updated: 2026-11-27
 - [ ] Make the smallest complete change.
 - [ ] Reuse existing shared code that matches the need instead of duplicating it ([clone detection](../../software-delivery-governance/workflows/clone-detection.md)).
 - [ ] Preserve VBD and component boundaries.
-- [ ] Use approved dependencies and framework targets.
+- [ ] Use approved technologies, framework targets, and dependencies.
+- [ ] Stop and escalate through the AA when a required technology choice is not covered by EA guidance; do not introduce it before the decision is recorded.
 - [ ] Add or update unit tests.
 - [ ] Keep unrelated artifacts out of working context.
 - [ ] Stop and message the AA when the design is insufficient or conflicting.

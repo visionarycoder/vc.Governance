@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 1.11.0
-last_updated: 2026-11-27
+version: 2.0.0
+last_updated: 2026-12-01
 ---
 
 # VERSION
 
-1.11.0
+2.0.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -23,6 +23,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.0.0 | 2026-12-01 | Added Enterprise Architect authority for suite technology stacks, CEO-directed technology decisions, deferred technology gaps, and technology guidance requirements for SA, AA, and DA. |
 | 1.11.0 | 2026-11-27 | Logical Software Integrity gates, validator, tests, and CI enforcement; removed stale application-specific cross-repository build dependencies. |
 | 1.10.0 | 2026-11-27 | Clone-detection workflow (surface-area review guidance reused; written code compared for duplicates like Visual Studio Code Clone Detection); implementation plan reviewed and approved before writing code; PM role fulfilled by the coding harness; acceptance verifies shared-code leverage. |
 | 1.9.0 | 2026-11-27 | IFX reuse-escalation workflow (DA → AA → IFX AA → IFX DA, source migration tickets, PM unblock notification); PM ownership of ticket execution flow, work monitoring, and effort restart; zero-cost pause as the block state of a blocked DA, no additional agent phase. |
