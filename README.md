@@ -3,7 +3,7 @@ title: Software Delivery Governance
 address: governance
 owner: agent/pm
 version: 2.0.0
-last_updated: 2026-12-01
+last_updated: 2026-12-02
 ---
 
 # Software Delivery Governance
@@ -16,6 +16,17 @@ last_updated: 2026-12-01
 
 `vc.Governance` is a documentation-and-tooling repository that defines how software is delivered under the Volatility-Based Decomposition (VBD) method. It is **process-only**: it contains no product code. It specifies who holds authority, how work and artifacts are governed, what standards implementations must meet, and provides tooling that keeps the Markdown knowledge base consistent.
 
+## Agent harnesses
+
+| Harness | Entry point |
+| --- | --- |
+| Codex | [AGENTS.md](AGENTS.md) with a startup hook in [.codex/hooks.json](.codex/hooks.json) |
+| Claude Code | [CLAUDE.md](CLAUDE.md) with a startup hook in [.claude/settings.json](.claude/settings.json) |
+| Gemini CLI | [GEMINI.md](GEMINI.md) with a startup hook in [.gemini/settings.json](.gemini/settings.json) |
+| OpenCode | [AGENTS.md](AGENTS.md), loaded natively by OpenCode |
+
+Codex, Claude Code, and Gemini CLI startup hooks direct agents to the same [.agents/README.md](.agents/README.md) governance entry point. OpenCode reads the root `AGENTS.md` automatically.
+
 ## What the repository contains
 
 | Path | Contents |
@@ -23,6 +34,7 @@ last_updated: 2026-12-01
 | `docs/` | **All Markdown describing the governance framework lives here**, split into the folders below. |
 | `docs/software-delivery-governance/` | The governance model: `principles`, `roles` (including the Enterprise Architect technology-stack authority), `authority` (ownership, escalation, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
 | `docs/design/architecture/enterprise-technology-requirements.md` | Enterprise technology baseline and stack-selection guidance owned by the EA. |
+| `docs/the-method/templates/decision-records/technology-decision.md` | EA-owned technology decision record, separate from SA architecture decisions. |
 | `docs/the-method/` | The project-design method: ontology, requirements analysis, decomposition, composition, detailed design, design validation, activities and dependencies, project network, effort estimation, scheduling and risk, and the governance specification. |
 | `docs/implementation-standards/` | Engineering standards: `architecture`, `code-quality`, `data-and-security`, `framework-guidance`, `verification-and-delivery`, review `checklists`, and `templates`. Entry point: `implementation-standards.md`. |
 | `templates/` | `decision-records/` (decision record template) and `agent-context/` (durable agent context shapes) and `logical-software-integrity/` (an executable LSI manifest example). |
@@ -42,6 +54,7 @@ Every Markdown file must start with YAML front matter containing `title`, `addre
 
 - Git
 - .NET 11 SDK and .NET 8 runtime ([download](https://dotnet.microsoft.com/download))
+- Python 3.8+ on `PATH` for Claude Code, Codex, and Gemini CLI session-start hooks
 - Any terminal able to run `dotnet` (PowerShell, Bash, CMD)
 
 ## Quick start

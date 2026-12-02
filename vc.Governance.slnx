@@ -10,6 +10,15 @@
   <Folder Name="/.agents/">
     <File Path=".agents/README.md" />
   </Folder>
+  <Folder Name="/.claude/">
+    <File Path=".claude/settings.json" />
+  </Folder>
+  <Folder Name="/.codex/">
+    <File Path=".codex/hooks.json" />
+  </Folder>
+  <Folder Name="/.gemini/">
+    <File Path=".gemini/settings.json" />
+  </Folder>
   <Folder Name="/.github/">
     <File Path=".github/copilot-instructions.md" />
     <File Path=".github/workflows/software-delivery.yml" />
@@ -30,6 +39,7 @@
   </Folder>
   <Folder Name="/scripts/">
     <File Path="scripts/new-record.sh" />
+    <File Path="scripts/agent_entry.py" />
   </Folder>
   <Folder Name="/templates/">
     <File Path="templates/decision-records/template.md" />

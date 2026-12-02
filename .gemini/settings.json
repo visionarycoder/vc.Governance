@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "vc.Governance entry point",
+            "type": "command",
+            "command": "python scripts/agent_entry.py --gemini",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

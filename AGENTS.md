@@ -11,6 +11,7 @@ last_updated: 2026-11-24
 This repository is the process-only software delivery governance framework. Read [.agents/README.md](.agents/README.md) first; it redirects to the documentation entry points under [docs/](docs/).
 
 Rules for agents:
+- Claude Code and Gemini CLI use the root instruction adapters; Codex has a startup hook. OpenCode loads this file natively. Harness startup hooks point to [.agents/README.md](.agents/README.md).
 - All framework Markdown lives in `docs/`; the repository overview is in [README.md](README.md).
 - Every Markdown file needs YAML front matter with `title`, `address`, `owner`, `version`, `last_updated`.
 - Before finishing, run from the repo root:
