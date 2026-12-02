@@ -5,8 +5,8 @@ tags: [design, method/project-design, orchestration, project, project-design, pr
 address: method/project-design
 owner: agent/pm
 status: active
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 # Project Design
 
@@ -14,7 +14,8 @@ last_updated: 2026-11-14
 > The Project Manager owns Project Design and work orchestration. The PM organizes delivery from approved technical and product inputs. The PM does not invent architecture or rewrite requirements.
 
 ## Inputs
-- Approved requirements.
+- CEO-defined product requirements, owned by the PO after development starts.
+- CEO-defined initial technology requirements, owned by the EA after development starts; undecided technology gaps may remain open until needed.
 - SA-approved System Design and identified impacts.
 - AA work requests produced by Detailed Design.
 - TA verification work requirements.

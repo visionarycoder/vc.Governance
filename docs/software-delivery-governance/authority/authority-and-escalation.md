@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [authority-and-escalation]
 tags: [authority-and-escalation, governance]
-version: 1.2.0
-last_updated: 2026-12-01
+version: 1.3.0
+last_updated: 2026-12-02
 ---
 
 # Authority and Escalation
@@ -19,12 +19,17 @@ AA <-> AA -> SA
 AA <-> TA -> SA
 PO <-> PM <-> SA -> Implementation Leadership Council
 Unresolved Leadership Council conflict -> CEO
-Technology gap: Dev -> AA -> SA -> EA -> CEO (when CEO direction is needed)
+New project product direction: CEO -> PO at development start
+New project technology direction: CEO -> EA at development start
+Technology gap after handoff: Dev -> AA -> SA -> EA
+EA nonresponse or need for CEO direction -> CEO
 EA <-> SA dispute about a technology choice -> CEO
 ```
 
-The EA owns the suite technology guidance. When a technology choice is needed, the EA presents the requirement and decision to the CEO. The CEO defines the technology direction; the EA records the selection and updates the guidance. A technology gap may remain open until a real design or implementation decision depends on it. Once that decision point is reached, pause only the affected work until the guidance is resolved; unrelated work may continue.
+At project start, the CEO defines initial product and technology direction. When development starts, ownership of product requirements passes to the PO and ownership of technology requirements passes to the EA. Technology gaps that no current requirement or design needs may remain undecided.
+
+After handoff, technology needs follow the standard escalation path from the developer through the AA and SA to the EA. If the EA does not respond within the governed response period, or CEO direction is needed, escalate to the CEO. Once a decision becomes necessary, pause only the affected work; unrelated work may continue. The EA maintains suite-level technology guidance. The SA and AA apply that guidance in design and review; the EA does not participate in individual component code reviews.
 
 The general conflict paths above still apply to non-technology decisions. Conflicting implementations must not be used to resolve authority disputes. The authority decides first; implementation follows.
 
-Once development starts, long-running agents handle all work, approvals, and escalations within their assigned authority. Route an escalation to the human operator only when it requires CEO authority, including a dispute the Implementation Leadership Council cannot resolve. The PM tracks the escalation and its disposition through the governed messaging infrastructure.
+Once development starts, long-running agents handle all work, approvals, and escalations within their assigned authority. The PM tracks escalation status and disposition through the governed messaging infrastructure.

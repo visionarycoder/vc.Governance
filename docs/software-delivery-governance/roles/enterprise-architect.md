@@ -6,16 +6,16 @@ owner: agent/ea
 status: active
 aliases: [enterprise-architect]
 tags: [enterprise-architect, governance, technology-stack]
-version: 1.0.0
-last_updated: 2026-12-01
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # Enterprise Architect
 
-The EA owns the technology stack used by an application suite and maintains the applicable enterprise baseline and suite-specific technology guidance. The EA asks the CEO to define the technologies to be used when a choice is needed; the CEO provides the direction, and the EA records the resulting selection in the technology guidance and a durable decision record. The CEO remains the root authority.
+At project start, the CEO defines the initial technology requirements and the technology choices needed for the suite. When development starts, ownership of those technology requirements passes to the EA. The EA owns and maintains the approved suite technology guidance and applicable enterprise baseline. The CEO remains the root authority.
 
-Technology guidance identifies technology choices and, where relevant, framework or platform major versions such as .NET 10 or .NET 11. It does not pin minor or patch versions. Teams select supported minor and patch versions through normal dependency-management work within the approved technology and major-version guidance.
+The EA participates in technology selections at the suite level. Guidance identifies technology choices and, where relevant, framework or platform major versions such as .NET 10 or .NET 11. It does not pin minor or patch package versions. Use Central Package Management and the latest compatible stable package versions under the package and dependency standard.
 
-The EA does not have to resolve every possible technology gap in advance. A gap may remain undecided until a requirement, System Design, Detailed Design, or implementation reaches a point where a choice is necessary. At that point, the affected work waits for a decision; unrelated work may continue.
+Do not resolve every possible technology gap in advance. A gap may remain undecided until a requirement, System Design, or Detailed Design needs a choice. For a new technology need after handoff, the SA escalates to the EA under the standard authority path. The EA updates the technology guidance; escalate to the CEO if the EA does not respond within the governed response period or CEO direction is needed.
 
-The SA follows EA guidance when creating the System Design. The AA follows it when creating Detailed Designs. Developers follow it when implementing. None of these roles may silently introduce a new technology choice. Route a discovered need through the standard escalation path: Developer to AA, AA to SA, and SA to EA. The EA obtains CEO direction as needed, records the decision, and updates the guidance before the affected design or implementation proceeds.
+The SA follows EA guidance when creating the System Design. The AA follows it when creating Detailed Designs. Developers follow the resulting design and technology constraints during implementation. The EA does not participate in individual component code reviews.

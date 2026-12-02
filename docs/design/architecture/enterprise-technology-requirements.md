@@ -6,15 +6,15 @@ owner: agent/ea
 status: active
 tags: [enterprise-technology-requirements, architecture, design, technology-stack]
 aliases: [enterprise-technology-requirements]
-version: 1.1.0
-last_updated: 2026-12-01
+version: 1.2.0
+last_updated: 2026-12-02
 ---
 
 # Enterprise Technology Requirements
 
-The EA owns this technology guidance for application suites. The listed choices are the current approved baseline; suite-specific selections or exceptions are recorded when the CEO provides direction. This document records technology choices and major-version guidance. It does not define minor or patch versions.
+At project start, the CEO selects the initial technology choices and framework or platform major versions needed for the suite. The published baseline below is reference guidance for that discussion, not a substitute for the CEO's project-specific direction. When development starts, ownership of the approved project technology requirements passes to the EA, who records and maintains the suite guidance. Categories with no current decision need may remain undecided.
 
-## Approved technology baseline
+## Published enterprise technology baseline
 
 | Category | Technology choice | Major-version guidance |
 |----------|-------------------|------------------------|
@@ -28,15 +28,15 @@ The EA owns this technology guidance for application suites. The listed choices 
 | Data storage | SQLite (single-file) | Major 3 |
 | Containerization | Docker with Linux containers | Major 24 |
 
-A service such as Azure App Configuration is a technology selection. It is not implied by the generic configuration entry above; record it only if a suite requirement makes the choice necessary and the CEO provides direction.
+A service such as Azure App Configuration is a technology selection. It is not implied by the generic configuration entry above; the CEO may select it for a project when a requirement makes the choice necessary.
 
 ## Technology gaps and decisions
 
-- Do not fill every possible technology gap in advance. Mark a choice as undecided until an actual requirement, System Design, Detailed Design, or implementation needs it.
-- When the choice becomes necessary, the EA asks the CEO for direction before the affected design or implementation proceeds. Unrelated work may continue.
+- Do not fill every possible technology gap at project start. The CEO may defer categories that no current requirement or design needs.
+- Once development starts, the EA owns the technology requirements and maintains the technology guidance selected by the CEO.
+- If a new technology becomes necessary, the SA escalates the need to the EA. The EA resolves it within delegated authority or requests CEO direction through the standard escalation path. If the EA does not respond within the governed response period, escalate to the CEO.
 - Record the decision and its scope using the governed decision-record process, then update this baseline or the applicable suite-specific guidance.
-- Record only technology choices and relevant framework or platform major versions here. Do not specify minor or patch versions, package lock data, or exact dependency versions.
-- SA, AA, and DA follow the recorded guidance. Select exact supported package versions through normal package and dependency management within the approved choice and major-version line.
-- Propose a new technology or replacement through the EA and CEO decision path. Do not treat an unrecorded proposal as approved guidance.
+- Record technology choices and relevant framework or platform major versions here. Do not define minor or patch package versions.
+- Use NuGet Central Package Management. Select the latest compatible stable version when package work is performed and pin that exact version centrally; do not use floating versions.
 
-This document is the source of truth for the approved technology baseline. It does not require a decision for categories a suite does not need.
+This document is the source of truth for the published enterprise baseline. Project technology decisions are recorded in applicable suite guidance after the initial CEO direction.
