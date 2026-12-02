@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.2.0
-last_updated: 2026-11-27
+version: 1.3.0
+last_updated: 2026-12-02
 ---
 
 # Architecture and VBD Boundaries
@@ -41,7 +41,13 @@ The only permitted cross-component call patterns are:
 
 ## Internal structure
 
-- Managers, Engines, and Access components implement their behavior using handler patterns internally.
+Managers, Engines, and Access components follow the shared [component internal handler pattern](../../../the-method/project-design/service-implementation-handlers.md). Each component keeps its handler implementation types in its own `Internal/Handlers/` directory. The pattern standardizes placement, DI creation, and dispatch while preserving component-specific responsibilities.
+
+- Manager handlers coordinate Access and Engine calls. Their control flow uses `if/else` and loops; business rules and transformations belong in Engine handlers.
+- Engine handlers perform small, stateless business-rule or transformation steps.
+- Access handlers own resource and storage details. Generic Access operations route by an explicit `typeof(T)` switch and use DI to create the selected handler.
+- Handlers remain implementation details; they do not expand contracts or bypass the component hierarchy.
+- Component responses carry `Success`, `ErrorsCollection`, and `FaultsCollection`. `Success` is the operation outcome and is not inferred from collection emptiness.
 - Dependency injection and lifecycle rules must preserve component boundaries.
 - Adding or moving code into IFX is an architectural decision owned by the IFX Application Architect.
 
