@@ -6,12 +6,14 @@ owner: agent/dev/component-id
 status: active
 aliases: [developer]
 tags: [developer, governance]
-version: 1.2.0
-last_updated: 2026-12-01
+version: 1.3.0
+last_updated: 2026-12-02
 ---
 
 # Developer
 
 A Dev implements production behavior within EA technology guidance and AA and SA constraints, reads the Surface Area before building the implementation plan, obtains AA review and approval of the plan before writing code, reviews relevant existing implementation, reuses existing shared code instead of duplicating it, creates unit tests, and satisfies SA-defined coverage requirements.
+
+A Dev follows the [component internal handler pattern](../../the-method/project-design/service-implementation-handlers.md) for Manager, Engine, and Access implementation. Keep handlers under the owning component's `Internal/Handlers/` directory and preserve component-specific responsibilities. Contract nouns and verbs follow the approved project ontology.
 
 A Dev uses the approved technologies and major-version guidance. If implementation requires an unselected technology, the Dev stops the affected work and raises the need to the AA; the need follows the standard path through the SA and EA to the CEO as required. A Dev does not introduce the technology before the decision is recorded.
