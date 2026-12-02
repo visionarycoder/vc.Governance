@@ -6,7 +6,7 @@ owner: agent/ea
 status: active
 tags: [enterprise-technology-requirements, architecture, design, technology-stack]
 aliases: [enterprise-technology-requirements]
-version: 1.2.0
+version: 1.2.1
 last_updated: 2026-12-02
 ---
 
@@ -16,19 +16,19 @@ At project start, the CEO selects the initial technology choices and framework o
 
 ## Published enterprise technology baseline
 
-| Category | Technology choice | Major-version guidance |
-|----------|-------------------|------------------------|
-| .NET runtime | .NET 11 (LTS) | .NET 11 |
-| Observability | OpenTelemetry SDK | Major 1 |
-| Tracing exporter | OTLP over HTTP | Protocol choice; package version is not specified here |
-| Logging | Microsoft.Extensions.Logging (built-in) | Framework-aligned |
-| Message bus | Azure Service Bus (`Azure.Messaging.ServiceBus`) | Client major 7 |
-| Secrets management | Azure Key Vault | Client major 4 |
-| Configuration | Microsoft.Extensions.Configuration with JSON and environment variables | Client major 7 |
-| Data storage | SQLite (single-file) | Major 3 |
-| Containerization | Docker with Linux containers | Major 24 |
+| Category | Technology choice |
+|----------|-------------------|
+| .NET runtime | .NET 11 (LTS); the CEO confirms the major runtime version for each project |
+| Observability | OpenTelemetry SDK |
+| Tracing exporter | OTLP over HTTP |
+| Logging | Microsoft.Extensions.Logging (built-in) |
+| Message bus | Azure Service Bus |
+| Secrets management | Azure Key Vault |
+| Configuration | Microsoft.Extensions.Configuration with JSON and environment variables |
+| Data storage | SQLite (single-file) |
+| Containerization | Docker with Linux containers |
 
-A service such as Azure App Configuration is a technology selection. It is not implied by the generic configuration entry above; the CEO may select it for a project when a requirement makes the choice necessary.
+Package versions for these technologies are not pinned in this baseline. NuGet package versions are managed through Central Package Management and use the latest compatible stable release when package work is performed. A service such as Azure App Configuration is a technology selection; it is not implied by the generic configuration entry above. The CEO may select it for a project when a requirement makes the choice necessary.
 
 ## Technology gaps and decisions
 
