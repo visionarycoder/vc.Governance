@@ -28,10 +28,14 @@ Handlers are separate implementation types under the component's `Internal/Handl
       <BusinessActivity>Handler.cs
 ```
 
-- Keep internal handlers within their owning component service project and out of its public contract and Surface Area.
+- Keep internal handlers within their owning component service project and out of its public contract. Surface Area records their capability, source location, dependencies, and reuse candidates as explicitly internal implementation entries; it provides discoverability, not permission to depend on another component's internals.
 - Register handlers at the component or host composition root.
 - Resolve the selected handler through DI. Keep its implementation in the separate handler type.
 - Do not use handlers to bypass the approved component call hierarchy.
+
+## Surface Area and shared-code reuse
+
+Before writing a handler, inspect Surface Area and existing component code for a matching implementation or helper. Reuse suitable code inside its owning component. If multiple components need the same implementation, request the suite-local IFX Application Architect to assess and extract it into the application suite's IFX library. Follow the governed IFX reuse-escalation workflow; do not call another component's private handler or copy its implementation.
 
 ## Manager handlers
 
