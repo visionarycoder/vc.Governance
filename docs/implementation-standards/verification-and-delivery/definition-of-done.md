@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [definition-of-done, implementation, standards]
 aliases: [definition-of-done]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Definition of Done
@@ -19,7 +19,7 @@ Developer implementation is ready for acceptance only when:
 - [ ] No unauthorized artifact was modified.
 - [ ] Relevant unit tests were created or updated.
 - [ ] All affected unit tests pass.
-- [ ] SA-defined coverage requirements are met.
+- [ ] TA-defined coverage requirements are met.
 - [ ] Build, analyzer, and formatting checks pass.
 - [ ] Security and compatibility impacts were addressed.
 - [ ] Surface Area and implementation documentation were updated.

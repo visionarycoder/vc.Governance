@@ -2,19 +2,19 @@
 title: Unit Testing Standards
 address: standard/implementation/unit-testing
 type: implementation-standard
-owner: agent/sa
+owner: agent/ta
 status: active
 tags: [implementation, standards, unit-testing-standards]
 aliases: [unit-testing-standards]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Unit Testing Standards
 
 ## Ownership
 
-The Developer creates and owns the unit tests for assigned production behavior. The Solution Architect defines coverage requirements.
+The TA owns unit test requirements, infrastructure and coverage criteria. The Test Developer creates and maintains unit tests. Production Developers run them and resolve production defects.
 
 ## Rules
 

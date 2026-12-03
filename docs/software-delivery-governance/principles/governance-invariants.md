@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [governance-invariants]
 tags: [governance, governance-invariants]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -36,7 +36,7 @@ last_updated: 2026-12-03
 - **I-22** System architecture is controlled by the SA.
 - **I-23** Component architecture and contracts are controlled by the owning AA.
 - **I-24** Production implementation operates within AA and SA constraints.
-- **I-25** Unit tests are created by the Dev; coverage requirements are defined by the SA.
+- **I-25** The TA owns all test requirements, coverage and test infrastructure. Test Developers implement and maintain them, including unit tests.
 - **I-26** Independent verification is controlled by the TA and implemented by Test Devs.
 - **I-27** AAs cannot control verification merely because their components are tested.
 - **I-28** Passing verification does not replace PO product acceptance.

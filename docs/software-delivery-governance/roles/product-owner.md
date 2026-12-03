@@ -6,12 +6,14 @@ owner: agent/po
 status: active
 aliases: [product-owner]
 tags: [governance, product-owner]
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Product Owner
 
-At project start, the CEO defines product direction, use cases, and initial feature requirements. When development starts, ownership of those product requirements passes to the PO. The PO owns requirements and is normally the only authority permitted to modify them. The PO converts CEO direction into governed requirements, resolves requirement ambiguity, and evaluates requirement changes.
+At project start, the CEO defines product direction, use cases, and initial feature requirements. When development starts, ownership of those product requirements passes to the PO. The PO owns feature requirements, use cases, and user input documentation, including interview notes, feedback, user scenarios, and requested outcomes. Preserve the original input, source and date. Record corrections and interpretations as linked revisions. Trace each accepted change to its requirement or use case. Record the disposition of deferred or declined requests. A user request becomes binding only through the governed requirement process.
+
+The PO defines the expected user-visible outcome and resolves disputed product behavior. The TA derives test requirements from that baseline. The Scribe records authorized Markdown updates under the existing write procedure. The PO evaluates proposed requirement changes and normally has sole authority to revise the product baseline.
 
 During code review and product acceptance, the PO validates that the implemented use cases and features support the approved requirements. The PO does not make technology-stack decisions; those are owned by the EA after the CEO's initial project direction.

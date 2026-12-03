@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 4.1.0
+version: 5.0.0
 last_updated: 2026-12-03
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-03
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 4.1.0** (see [VERSION.md](VERSION.md))
+**Current version: 5.0.0** (see [VERSION.md](VERSION.md))
 
 ## Purpose
 

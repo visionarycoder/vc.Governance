@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [implementation, solution-and-project-organization, standards]
 aliases: [solution-and-project-organization]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -36,9 +36,9 @@ The PM sequences initialization before concurrent project additions. Route share
 
 ### Decision ownership
 
-- The CEO provides initial product and technology direction. The [PO](../../software-delivery-governance/roles/product-owner.md) owns requirements when development starts, reviews feature coverage and owns product acceptance. The EA owns top-level technology decisions after handoff and reviews conformance.
+- The CEO provides initial product and technology direction. The [PO](../../software-delivery-governance/roles/product-owner.md) owns feature requirements, use cases and user input documentation when development starts, reviews feature coverage and owns product acceptance. The EA owns top-level technology decisions after handoff and reviews conformance.
 - The SA owns the suite structure. The AA defines component projects in detailed design. Developers implement the approved design.
-- The [TA](../../software-delivery-governance/roles/test-architect.md) independently owns verification design and accepts test evidence. The SA reviews verification design for conformance and the Test Developer implements the approved tests. Creating test folders grants no approval.
+- The [TA](../../software-delivery-governance/roles/test-architect.md) independently owns test requirements, coverage, infrastructure and verification design and accepts test evidence. The SA reviews verification design for conformance and the Test Developer implements the approved tests and infrastructure. Creating test folders grants no approval.
 
 ## Suggested project roles
 

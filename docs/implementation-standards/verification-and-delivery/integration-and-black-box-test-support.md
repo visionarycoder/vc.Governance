@@ -2,19 +2,19 @@
 title: Integration and Black Box Test Support
 address: standard/implementation/integration-support
 type: implementation-standard
-owner: agent/sa
+owner: agent/ta
 status: active
 tags: [implementation, integration-and-black-box-test-support, standards]
 aliases: [integration-and-black-box-test-support]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Integration and Black Box Test Support
 
 ## Boundary
 
-The Test Architect owns verification design. Test Developers implement black-box, integration, and regression tests.
+The Test Architect owns test requirements, infrastructure and verification design. Test Developers implement black-box, integration, and regression tests.
 
 ## Implementation obligations
 

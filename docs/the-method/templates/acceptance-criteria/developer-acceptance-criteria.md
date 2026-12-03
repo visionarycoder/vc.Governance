@@ -6,8 +6,8 @@ owner: agent/aa
 authority: agent/aa
 aliases: [developer-acceptance-criteria]
 tags: [acceptance, criteria, developer-acceptance-criteria]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Developer Acceptance Criteria
@@ -32,8 +32,8 @@ last_updated: 2026-11-14
 
 ## Unit Tests
 
-- [ ] Unit tests required by the implementation are created by the Developer.
-- [ ] SA-defined coverage requirements are satisfied.
+- [ ] Unit tests required by the implementation are implemented by the Test Developer.
+- [ ] TA-defined coverage requirements are satisfied.
 - [ ] All associated unit tests pass.
 
 ## Artifacts

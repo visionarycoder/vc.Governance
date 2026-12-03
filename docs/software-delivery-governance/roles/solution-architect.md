@@ -6,13 +6,13 @@ owner: agent/sa
 status: active
 aliases: [solution-architect]
 tags: [governance, solution-architect]
-version: 1.2.0
-last_updated: 2026-12-01
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Solution Architect
 
-The SA owns technical implementation of the suite: System Design, architecture, development standards, code-quality definitions, quality attributes, unit-test coverage requirements, technical governance, design approvals, and escalated technical conflicts. The TA reports to the SA.
+The SA owns technical implementation of the suite: System Design, architecture, development standards, code-quality definitions, quality attributes, technical governance, design approvals, and escalated technical conflicts. The TA reports to the SA.
 
 The SA follows the applicable EA technology guidance when creating the System Design and passes its constraints to the AAs. The SA may select implementation details and dependency versions within the approved technology choices and major-version guidance, subject to package and dependency standards. The SA does not add or substitute a technology in the suite stack. If a required choice is missing, the SA routes the need to the EA through the [authority and escalation paths](../authority/authority-and-escalation.md); the affected design decision waits for CEO direction through the EA.
 
