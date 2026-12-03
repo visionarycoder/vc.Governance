@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.6.0
+version: 1.7.0
 last_updated: 2026-12-03
 ---
 
@@ -38,7 +38,7 @@ Assign a unique execution identifier for this assignment. The harness binds the 
 
 ## Authorize implementation
 
-An assigned Developer, DevOps Developer or Test Developer may inspect the Surface Area, read existing code, and prepare a plan. Keep planning artifacts separate from permission to write implementation artifacts. For application implementation the AA approves the plan. For delivery automation and operational work the DevOps Architect approves the plan. For tests and test infrastructure the TA approves the Test Developer's plan. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
+Before granting writes to any Developer, DevOps Developer or Test Developer, the harness verifies the [increment review and five plan answers](../workflows/implementation.md#plan-evidence) against the current inputs. Deny missing, stale or rejected plans and enforce [debt priorities](../workflows/clone-detection.md#technical-debt-priorities) at dispatch and at the point of effect. Allow authorized assessment and correction of the blocking condition. Keep planning artifacts separate from permission to write implementation artifacts. For application implementation the AA approves the plan. For delivery automation and operational work the DevOps Architect approves the plan. For tests and test infrastructure the TA approves the Test Developer's plan. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
 
 Exclude test writes from both application and DevOps implementation assignments. Before assigning test work, compare the Test Developer and all contributors against all application and DevOps contributors for the behavior under test. Reject overlap even across execution IDs, role changes, generators or delegated work. Deny test changes from production assignments, including changes embedded in production files or build configuration. Reconcile actual changes and contributor history again before accepting evidence. Route test needs to the TA through the PM.
 
@@ -61,6 +61,8 @@ At Ready for Review, freeze the candidate revision or content digest and the app
 For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA reviews test implementation and accepts verification evidence. The Security Architect assesses security and privacy conformance. The DevOps Architect reviews affected delivery and operations work. Check independent audit holds before transitions. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
 
 The AA identifies which standards apply to the changed components. For Manager, Engine, or Access code, check handler placement and DI, Manager orchestration, Engine rule steps, Access type routing and resource ownership, contract vocabulary, and the meaning of Success when faults occur. Record findings against the affected code and a disposition for each applicable check.
+
+Require independent [duplicate analysis](../workflows/clone-detection.md) of completed implementation packages before acceptance. The harness must also enforce the separate [increment closure checks](../workflows/clone-detection.md#increment-closure). Closing a package cannot clear linked debt.
 
 Only the designated authorities accept their areas. The PM closes the work after independently reconciling scope, collecting all required approvals for the candidate, and confirming resolution of blocking findings. Prerequisite research, design, and planning items close when their own workflow acceptance criteria are met. The PM records their accepted outputs as inputs for downstream work. Implementation acceptance and final Change Set closure require verified LSI evidence for the applicable scope and revision. A rejection, missing evidence, or stale approval keeps the item open. If the candidate changes, reopen affected reviews and verification. Each still-applicable reviewer must explicitly reaffirm or replace its decision against the final candidate. Preserve prior decisions and the reason work resumed.
 

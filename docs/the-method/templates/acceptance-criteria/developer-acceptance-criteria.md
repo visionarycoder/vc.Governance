@@ -6,7 +6,7 @@ owner: agent/aa
 authority: agent/aa
 aliases: [developer-acceptance-criteria]
 tags: [acceptance, criteria, developer-acceptance-criteria]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -20,6 +20,14 @@ last_updated: 2026-12-03
 - Requirement(s):
 - Detailed Design:
 - Base Revision(s):
+
+## Implementation plan evidence
+
+- Inspected sources, framework versions and Surface Area revisions, including unsuccessful searches:
+- Capabilities to reuse or extend:
+- Remaining gaps and reasons existing alternatives are unsuitable:
+- Minimum new implementation by requirement:
+- Code to remove, simplify or consolidate within scope:
 
 ## Implementation
 
@@ -44,6 +52,7 @@ last_updated: 2026-12-03
 
 ## Evidence
 
+- Approved plan revision and independent duplicate scan:
 - Implementation:
 - Unit tests:
 - Test results:

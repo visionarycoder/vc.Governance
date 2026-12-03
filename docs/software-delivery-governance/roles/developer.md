@@ -6,13 +6,13 @@ owner: agent/dev/component-id
 status: active
 aliases: [developer]
 tags: [developer, governance]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
 # Developer
 
-A Dev implements production behavior within EA technology guidance and AA and SA constraints, reads the Surface Area before building the implementation plan, obtains AA review and approval of the plan before writing code, reviews relevant existing implementation, reuses existing shared code instead of duplicating it. A production Developer must never author, generate, modify, delete, disable or weaken tests for their own work. This includes unit tests, white-box test clients, fixtures, expected results, snapshots, coverage settings and test infrastructure. The restriction applies through tools, subagents and role changes. A Developer may inspect and run tests without changing the test baseline.
+A Developer implements approved behavior within EA, SA and AA constraints. Follow the [minimum implementation and plan evidence rules](../workflows/implementation.md). Read the Surface Area and source before planning, justify every new capability and obtain AA approval before writing code. A production Developer must never author, generate, modify, delete, disable or weaken tests for their own work. This includes unit tests, white-box test clients, fixtures, expected results, snapshots, coverage settings and test infrastructure. The restriction applies through tools, subagents and role changes. A Developer may inspect and run tests without changing the test baseline.
 
 The Dev identifies changed behavior for the TA, runs affected tests and corrects production defects. Route test and infrastructure changes through the PM to the TA and Test Developer.
 

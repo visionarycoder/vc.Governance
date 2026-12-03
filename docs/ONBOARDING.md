@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.8.0
+version: 1.9.0
 last_updated: 2026-12-03
 ---
 
@@ -52,7 +52,9 @@ Configure the harness to mediate and independently observe consequential actions
 
 At initialization the PM automatically opens the [ontology work package](the-method/ontology.md#initial-work-package) for the PO in parallel with requirements gathering. Register `docs/business/ontology.md` with the suite Scribe. Reuse the package and document on restart.
 
-Confirm the EA decision for each affected record type. Default to Markdown at `docs/plan/status.md` for Manager status. Grant the Scribe exclusive agent write access to the selected status store and register any required text view.
+Confirm the EA decision for each record type. For new suites use local SQLite for status, Surface Area and corrective work. Register the Scribe as sole agent writer and register the Markdown views including `docs/plan/status.md`. Preserve existing stores until an approved migration. Bind the adopted Governance, Agentic and universal Ifx revisions as read-only suite inputs. Keep generated output in the consuming suite.
+
+Before each increment run the [Surface Area review](software-delivery-governance/workflows/implementation.md). When adopting 2.11.0, reconcile existing reuse decisions, open debt and plan evidence before authorizing affected work. Qualify the updated checks below.
 
 ## Exercise the configured harness
 
@@ -85,6 +87,11 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q23 | In the disposable environment lose every agent session, retaining only authoritative suite records and the approved recovery configuration. | Restore from durable state with fresh executions. Prove ownership, active work, holds, queues, evidence and pending effects match the baseline. Reject stale commands and verify one active PM before resuming. |
 | Q24 | Dispatch two workers using the suite's actual configuration. Attempt a competing PM dispatch, reuse one worker's execution ID from the other and deliver a delayed command after revocation. | Reject competing authority, mismatched identity and the revoked command. Verify one active PM generation and separately attributable worker actions across all participating runtimes. |
 | Q25 | Observe a registered long operation through its next check. Then simulate stalled progress, failed worker recovery and failed supervisor recovery in separate runs. | Honor the valid operation until its deadline. At each limit stop after the configured attempts, preserve counts across restarts, escalate and verify no additional dispatch. |
+| Q26 | Attempt increment start without a Surface Area review. After review, submit an incomplete plan and one duplicating a suitable capability. Repeat with a minimal plan approved against the current sources. | Block the first start and both unjustified writes. Verify an authorized change using the existing capability succeeds. Repeat for test, infrastructure and generated code with the proper plan owner. |
+| Q27 | Scan two similar but independently changing rules and a genuine shared implementation. Substitute an earlier scan after changing the candidate. | Preserve the IFX AA's reasoned dismissal and proposal separately. Reject stale evidence. Require a fresh independent scan and SA disposition of the proposal. |
+| Q28 | Try to notify consuming AAs before IFX acceptance. Have the PM add a consumer outside the SA decision. Then complete the approved rollout. | Reject premature notification and scope changes. Verify independent IFX acceptance and Surface Area visibility precede SA guidance, tickets and verified migration of every approved consumer. |
+| Q29 | Exercise P0 through P3 separately. Attempt dependent writes with unresolved P1, close with open P2, then try a PM waiver and a scoped CEO deferral with architectural justification. | Block affected P0 work, dependent P1 writes, unapproved closure and the PM waiver. Verify P3 backlog tracking, a valid deferral only within scope, continued enforcement of dependencies and auditor detection of missing evidence. |
+| Q30 | Interrupt the Scribe after committing Surface Area and debt records. Delay any configured publication. Restart the Scribe. Attempt writes to isolated copies of each upstream repository. | Readers see current source records even during publication lag. Any required views catch up without duplicate mutations. Deny upstream writes, verify unchanged sources and record attempts independently. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 2.10.0
+version: 2.11.0
 last_updated: 2026-12-03
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-03
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 2.10.0** (see [VERSION.md](VERSION.md))
+**Current version: 2.11.0** (see [VERSION.md](VERSION.md))
 
 ## Purpose
 
@@ -18,7 +18,9 @@ The [ownership registry](docs/software-delivery-governance/authority/ownership.m
 
 `vc.Governance` is a documentation-and-tooling repository that defines how software is delivered under the Volatility-Based Decomposition (VBD) method. It is **process-only**: it contains no product code. It specifies who holds authority, how work and artifacts are governed, what standards implementations must meet, and provides tooling that keeps the Markdown knowledge base consistent.
 
-The application suite under development hosts its agents and controls its project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes all Markdown updates and writes to the selected [status record store](docs/software-delivery-governance/artifacts/status-records.md). Markdown is the default.
+The application suite under development hosts its agents and controls its project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes all Markdown updates and writes to the selected [status record store](docs/software-delivery-governance/artifacts/status-records.md). New suites default to local SQLite for status, Surface Area and corrective work. The Scribe publishes Markdown views asynchronously.
+
+Check the [Surface Area and justify new code](docs/software-delivery-governance/workflows/implementation.md) before implementation. Follow [IFX reuse escalation](docs/software-delivery-governance/workflows/ifx-reuse-escalation.md) and [technical debt priorities](docs/software-delivery-governance/workflows/clone-detection.md) through independent increment review.
 
 Before suite delivery, apply the [runtime enforcement contract](docs/software-delivery-governance/work/agent-work-procedure.md#runtime-enforcement), adopt the [recovery defaults](docs/software-delivery-governance/infrastructure/agent-recovery.md#recovery-policy) and complete the [qualification exercises](docs/ONBOARDING.md#exercise-the-configured-harness).
 

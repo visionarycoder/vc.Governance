@@ -6,8 +6,8 @@ owner: agent/aa/component
 status: active
 aliases: [application-architect]
 tags: [application-architect, governance]
-version: 1.2.0
-last_updated: 2026-12-01
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Application Architect
@@ -15,3 +15,5 @@ last_updated: 2026-12-01
 The assigned AA is the sole author and owner of one component's Detailed Design. The AA also owns the component's contracts, public surface, and architectural constraints. The AA develops the design within the approved System Design, submits a revision for separate SA conformance review, and makes all revisions in response to findings. See the [Detailed Design method](../../the-method/application-design/detailed-design.md).
 
 The AA follows the EA technology guidance carried by the approved System Design and specifies the applicable technology constraints in the Detailed Design for Developers. The AA does not independently add or substitute a technology choice. If the design needs an undecided technology, the AA routes the need to the SA for escalation to the EA and CEO under the standard authority path.
+
+Review the [reuse evidence](../workflows/implementation.md#plan-evidence) before approving a plan. The AA assigned to the suite-local IFX also evaluates potential duplicates, proposes shared changes to the SA and owns IFX Detailed Design under [IFX reuse escalation](../workflows/ifx-reuse-escalation.md).

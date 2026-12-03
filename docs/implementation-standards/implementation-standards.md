@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [implementation, implementation-standards, standards]
 aliases: [implementation-standards]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -31,10 +31,10 @@ Approved implementation
 
 1. Follow the approved System Design and Detailed Design.
 2. Respect component ownership and VBD boundaries.
-3. Make the smallest complete change that satisfies the work item.
+3. Follow the [minimum implementation rules](../software-delivery-governance/workflows/implementation.md) for production, tests, infrastructure and generated code.
 4. Do not introduce cross-component access outside approved contracts.
 5. Coordinate with the TA and assigned Test Developer for unit tests covering changed behavior.
-6. Treat warnings, analyzer findings, and failed tests as implementation defects unless explicitly approved.
+6. Treat warnings, analyzer findings and failed tests as implementation defects unless explicitly approved. Route potential duplicates for [architectural evaluation](../software-delivery-governance/workflows/clone-detection.md) before classifying them.
 7. Record exceptions as decision records.
 
 ## Index

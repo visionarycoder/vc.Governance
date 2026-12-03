@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [developer-implementation-checklist, implementation, standards]
 aliases: [developer-implementation-checklist]
-version: 1.6.0
+version: 1.7.0
 last_updated: 2026-12-03
 ---
 
@@ -18,14 +18,14 @@ last_updated: 2026-12-03
 - [ ] Resolve the requirement, design, contract, and Surface Area addresses.
 - [ ] Confirm artifact ownership.
 - [ ] Inspect the existing implementation and relevant suite surface.
-- [ ] Read the Surface Area before building the implementation plan.
+- [ ] Before planning and on resumption, check the component, Surface Area, suite-local IFX and read-only `vc.Ifx`. Record the [five plan answers](../../software-delivery-governance/workflows/implementation.md#plan-evidence).
 - [ ] Read applicable EA technology guidance and the AA Detailed Design.
 - [ ] Obtain AA review and approval of the implementation plan before writing code.
 - [ ] Confirm that no parallel work modifies the same authoritative artifact.
 
 ## During implementation
 
-- [ ] Make the smallest complete change.
+- [ ] Reuse, extend, consolidate or simplify within authority before adding code. Exclude speculative abstractions, unused extension points and redundant wrappers.
 - [ ] Reuse existing shared code that matches the need instead of duplicating it ([clone detection](../../software-delivery-governance/workflows/clone-detection.md)).
 - [ ] Preserve VBD and component boundaries.
 - [ ] Implement the AA-approved handler interfaces and dispatch mappings. Register concrete handlers through DI, update internal Surface Area entries through the Scribe and report missing mappings to the AA.

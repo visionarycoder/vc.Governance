@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 aliases: [solution-architect]
 tags: [governance, solution-architect]
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -21,3 +21,5 @@ The SA follows the applicable EA technology guidance when creating the System De
 The SA reviews [Detailed Design](../../the-method/application-design/detailed-design.md) and [verification design](../workflows/verification.md) after submission at separate conformance gates. The SA records approval or rejection with findings against the approved System Design. The SA does not author or edit either design. The assigned AA or TA retains sole ownership and makes all revisions.
 
 Submit each System Design revision for [EA or CEO approval](../../the-method/system-design/design-validation.md#completion). The SA cannot approve its own design. Technical acceptance of a release checks implementation against the independently approved design.
+
+For [shared reuse](../workflows/ifx-reuse-escalation.md), decide the proposal, affected components, dependencies and System Design impact. Issue migration constraints only after the shared capability is accepted and discoverable. Leave component internals to each AA.

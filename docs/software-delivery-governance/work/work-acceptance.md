@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.6.0
+version: 1.7.0
 last_updated: 2026-12-03
 ---
 
@@ -24,6 +24,6 @@ The executing agent reports readiness; the correct authority accepts the result;
 - The Security Architect records the impact disposition and reviews affected controls. The DevOps Architect accepts affected pipeline, environment and operational work against the approved plan. Neither accepts their own implementation.
 - A finding returns to the owner of the affected requirement or design for resolution. PM closes the work only after required review and verification decisions are recorded.
 
-When work resumes after the [IFX reuse-escalation workflow](../workflows/ifx-reuse-escalation.md), acceptance verifies that the DA leveraged the IFX shared code instead of reimplementing it.
+Verify [scan evidence and debt dispositions](../workflows/clone-detection.md) for the candidate. For an approved [IFX migration](../workflows/ifx-reuse-escalation.md), verify the actual caller uses the accepted shared code and the duplicate was removed. A dismissed match requires its rationale.
 
 Require the [independent evidence](../validation/logical-software-integrity.md#independent-evidence) for the exact candidate. Reject a matching manifest with an unconfirmed run, identity or artifact. Record each decision against the final candidate and apply the [review and closure procedure](agent-work-procedure.md#review-and-close).

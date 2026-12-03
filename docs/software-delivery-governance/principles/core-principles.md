@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [core-principles]
 tags: [core-principles, governance]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -24,6 +24,7 @@ last_updated: 2026-12-03
 10. Conflicting authoritative changes are prevented before implementation.
 11. Every non-CEO role operates as a long-running agent with a persistent identity. The human operator acts through the CEO role.
 12. Once development starts, agents handle work, approvals, and escalations within their assigned authority. Only escalations requiring CEO authority go to the human operator.
+13. Produce the smallest correct, maintainable implementation that meets approved requirements, preserves architectural integrity and maximizes suitable reuse. Apply this to production code, tests, infrastructure and generated output. Never use lines added, removed or retained as a productivity target or acceptance threshold. Follow the [implementation workflow](../workflows/implementation.md).
 
 > [!important] Durability
 > If all agent sessions and derived indexes are destroyed, authoritative artifacts must be sufficient to reconstruct the suite's meaning, ownership, decisions, relationships, current work, and operating agents.

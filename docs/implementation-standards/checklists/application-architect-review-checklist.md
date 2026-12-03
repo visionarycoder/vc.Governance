@@ -6,11 +6,15 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
 # Application Architect Review Checklist
+
+## Plan review
+
+- [ ] Check the [five plan answers](../../software-delivery-governance/workflows/implementation.md#plan-evidence) against source revisions and existing framework APIs. Reject avoidable code, missing justification and scope expansion before implementation.
 
 ## Design compliance
 
@@ -26,7 +30,7 @@ last_updated: 2026-12-03
 
 ## Quality
 
-- [ ] Code is clear, focused, and correctly named.
+- [ ] Code is clear, focused, and correctly named. Check the independent scan and disposition of each reuse finding against the exact candidate.
 - [ ] Error, cancellation, nullability, and compatibility behavior are explicit.
 - [ ] Test Developer evidence covers changed behavior.
 - [ ] TA acceptance of coverage is recorded.
