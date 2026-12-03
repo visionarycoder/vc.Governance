@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [developer-implementation-checklist, implementation, standards]
 aliases: [developer-implementation-checklist]
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -28,7 +28,8 @@ last_updated: 2026-12-03
 - [ ] Make the smallest complete change.
 - [ ] Reuse existing shared code that matches the need instead of duplicating it ([clone detection](../../software-delivery-governance/workflows/clone-detection.md)).
 - [ ] Preserve VBD and component boundaries.
-- [ ] Use approved technologies, framework targets, and dependencies.
+- [ ] Implement the AA-approved handler interfaces and dispatch mappings. Register concrete handlers through DI, update internal Surface Area entries through the Scribe and report missing mappings to the AA.
+- [ ] Use approved technologies, framework targets, and dependencies. Apply EA-approved majors in CPM through assigned package work. Let NuGet resolve minor and patch versions under the [package standard](../verification-and-delivery/package-and-dependency-management.md).
 - [ ] Stop and escalate through the AA when a required technology choice is not covered by EA guidance; do not introduce it before the decision is recorded.
 - [ ] Identify changed behavior and route needed test changes to the TA via the PM.
 - [ ] Keep unrelated artifacts out of working context.

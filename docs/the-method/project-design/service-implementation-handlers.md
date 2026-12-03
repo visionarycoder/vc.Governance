@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 aliases: [service-implementation-handlers, component-internal-handlers]
 tags: [components, handlers, implementation, vbd]
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Component Internal Handler Pattern
@@ -17,6 +17,10 @@ last_updated: 2026-12-02
 Managers, Engines, and Access components use one shared pattern to keep public component operations separate from their internal implementations. The pattern governs handler creation, placement, and dispatch. It does not make the three component types perform the same activity.
 
 Handlers are separate implementation types under the component's `Internal/Handlers/` directory. A component operation routes to its handler and obtains the handler instance through dependency injection (DI). The operation method contains routing and delegation; it does not contain the handler's implementation.
+
+## Responsibilities
+
+The AA defines component-local handler interfaces, mappings and failure behavior in Detailed Design. The Developer implements dispatch and DI registration. The AA checks the implementation against that design. The TA defines verification for supported routes, missing registrations and unsupported types. An independent Test Developer implements those checks. Use the existing Surface Area for discoverability. Escalate changes affecting component boundaries or cross-component contracts to the SA.
 
 ## Placement and visibility
 

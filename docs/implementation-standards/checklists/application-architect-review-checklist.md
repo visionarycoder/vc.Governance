@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -17,7 +17,7 @@ last_updated: 2026-12-03
 - [ ] Record the applicable [component handler checks](../../software-delivery-governance/work/agent-work-procedure.md#review-and-close) against the reviewed revision and changed code.
 
 - [ ] The implementation satisfies the assigned requirement.
-- [ ] The component Detailed Design is respected.
+- [ ] The component Detailed Design is respected. For handlers, compare each supported operation and type with its interface, dispatch and DI registration. Check independent evidence for missing registrations and unsupported types.
 - [ ] The design follows applicable EA technology guidance and major-version constraints.
 - [ ] Contracts and public surface are correct.
 - [ ] Component ownership boundaries remain intact.

@@ -6,7 +6,7 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -19,7 +19,7 @@ last_updated: 2026-12-03
 
 - [ ] Applicable requirements are identified.
 - [ ] Requirement ambiguity is routed to the Product Owner.
-- [ ] Requirement interpretations that affect future work are recorded as decision records.
+- [ ] Reference PO decisions for requirement interpretations and approved ontology revisions.
 - [ ] Business intent is preserved without introducing unapproved requirements.
 
 ## Volatility Analysis
@@ -35,7 +35,7 @@ last_updated: 2026-12-03
 - [ ] Component boundaries follow the approved decomposition.
 - [ ] Manager, Engine, Access, Contracts, IFX, and Util boundaries follow application-suite architecture rules where applicable.
 - [ ] Cross-component calls follow the closed call hierarchy (Client → Manager; Manager → Engine/Access; Engine → Access; Manager ↔ Manager only via the message bus with the caller as a virtual client).
-- [ ] Manager, Engine, and Access components use handler patterns internally.
+- [ ] Cross-component calls use approved contracts and preserve implementation boundaries.
 - [ ] Util components are named `Suite.Util.<Capability>`, contain no business-related content, and have a durable Application Architect and developer agent.
 - [ ] Cross-component coupling is minimized.
 - [ ] Shared implementation is treated as an architectural decision.
@@ -49,7 +49,7 @@ last_updated: 2026-12-03
 - [ ] Required contracts are identified.
 - [ ] Surface Area impacts are identified.
 - [ ] Quality attributes are addressed.
-- [ ] Development and code-quality constraints are defined.
+- [ ] Suite-wide development and code-quality constraints are defined. Leave handler interfaces, dispatch maps and DI registration to the component team.
 - [ ] Review the TA verification design for System Design conformance.
 
 ## Impact Analysis
@@ -90,11 +90,6 @@ last_updated: 2026-12-03
 - [ ] A proposed design violates an approved requirement.
 - [ ] A cross-component conflict cannot be resolved by the affected Application Architects.
 - [ ] Verification and implementation authorities disagree and the conflict cannot be resolved directly.
-- [ ] Service classes expose **generic** async methods (e.g., `FindAsync<T>`). 
-- [ ] For each generic method, a **handler interface** (`IHandler<Req,Res<T>>`) is defined. 
-- [ ] All concrete handlers are **registered** in the DI container and listed in a governance artefact (`handler-registry.yaml`).
-- [ ] The validator is configured to ensure **no missing handler** for any generic method used in the service.
-- [ ] Documentation of the mapping (`T` → `*Handler`) is included in the system-design diagram.
 - [ ] A required CEO or Product Owner decision is missing.
 
 ## Related
