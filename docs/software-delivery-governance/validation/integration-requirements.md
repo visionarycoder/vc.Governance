@@ -6,23 +6,24 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # LSI Integration Requirements
 
-These are repository-specific follow-up contracts. This Governance change does not edit `vc.Agentic` or `vc.Ifx`.
+## Responsibilities
 
-| Repository | Required integration |
-|---|---|
-| `vc.Agentic` | Pin the Governance version and LSI schema for each agent run. Require role instructions to load the Change Set manifest, preserve exact artifact revisions/hashes, create bidirectional requirement links, emit structured syndromes, stop correction at its bound, and invalidate checkpoints after changed inputs. The PM pauses and reassigns stale work. Keep agents subordinate to existing ownership and escalation. |
-| `vc.Agentic` | Require a distinct authenticated verifier identity. Preserve verifier, run ID, source revision, outcome, and immutable evidence reference. Agents cannot self-approve or promote local output to protected CI evidence. |
-| `vc.Ifx` | Define reusable contracts and deterministic validator/test support only when justified across consumers. Keep mechanisms in VBD-owning projects and preserve dependency direction. Verify behavior in contract, composition, and integration tests where applicable. Do not add Governance dependencies to production libraries. |
-| `vc.Ifx` | Publish reproducible build/test results keyed to exact requirement/design and source revisions, with stable artifact hashes and failure syndromes. Changed dependencies or inputs invalidate dependent evidence and checkpoints. |
+| Owner | Responsibility |
+| --- | --- |
+| vc.Governance | Defines assignment, authority, workflow, LSI schema, pause and escalation rules, and acceptance criteria. Its validator checks manifest consistency. |
+| vc.Agentic | Supplies reusable instructions for agents to load the adopted Governance procedure, maintain trace links, report findings, stop at correction bounds, and request review. Skills direct agents to evidence held by the consuming project. |
+| Consuming project and PM harness | Pin the Governance revision and LSI schema per run. Bind actor, reviewer, role, run and delegation lineage to trusted dispatch records. Reconcile scope, invalidate stale checkpoints, pause and reassign work, verify reviewer independence and preserve the observed run ID, source revision, outcome and immutable evidence reference. Bind CI evidence to the authenticated verification run. |
+| vc.Ifx | Supplies reusable framework capabilities and associated executable tests. When a project uses its build/test evidence tooling, retain revision-bound artifact hashes, reproducible results and failure syndromes. Introduce shared mechanisms only when justified across consumers and keep them in their VBD-owning projects. |
 
 ## Acceptance evidence
 
+- Record the observed results of the [project startup exercise](../../ONBOARDING.md#exercise-the-configured-harness) in the consuming project.
 - One approved consumer Change Set passes Governance LSI validation and protected repository CI.
 - A second identity independently verifies a change; self-verification is rejected.
 - Tests cover forward and reverse requirement traceability.

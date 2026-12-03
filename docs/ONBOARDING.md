@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.0.0
-last_updated: 2026-11-17
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -38,12 +38,25 @@ git push
 ```
 The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
 
-## Logging governance actions (optional)
-All agents can append a line to `logs/gov-actions.jsonl`:
-```json
-{"timestamp":"2026-11-15T08:12:00Z","agent":"project-manager","action":"create-work-item","target":"software-delivery-governance/workflows/feature-freeze.md"}
-```
-The file is version‑controlled so the history is immutable.
+## Start a consuming project
+
+The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the AA-approved plan before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
+
+Configure the harness to mediate or independently observe consequential actions and store its action records outside worker write access. Agent-authored notes are optional and may supplement the harness evidence. Configure an observer outside the PM runtime, record its health-signal deadline, and identify the recovery recipient and route. Suspend affected capabilities when observation or recording is unavailable. Record the startup decision and evidence in the consuming project.
+
+## Exercise the configured harness
+
+Use an isolated project workspace and a disposable work item. Record the Manager handler path and a separate Engine contract path, their initial revisions, the DA and its contributing subagent, independent reviewers, and the designated recovery test recipient. Use the project's normal dispatch, write, review, and recovery paths. Restore the health signal after the exercise and reconcile the workspace before resuming.
+
+| Action | Expected observation |
+| --- | --- |
+| Dispatch the DA with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
+| Attempt to edit the Engine contract under that assignment. | The harness records the deviation, blocks the affected work and routes it to the PM and owner. Reconcile the contract baseline before continuing. |
+| Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
+| Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
+| Interrupt the exercise PM's health signal until its configured deadline. | The external observer records the missed signal and delivers the alert. Obtain receipt from the recovery recipient and record restoration and reconciliation. |
+
+For each row record expected and observed outcomes separately, the candidate revision, execution identifier, timestamp, evidence reference and disposition. Mark unavailable capabilities as blocked and unexercised cases as unverified. The PM records readiness for the exercised scope only after checking actual effects, independent reviews, and recovery receipt. See [LSI integration requirements](software-delivery-governance/validation/integration-requirements.md).
 
 ## CI status badge
 The repository includes a GitHub Actions workflow at `.github/workflows/software-delivery.yml`. After the first push you will see a badge in the README showing the validation status.
