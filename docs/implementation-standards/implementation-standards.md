@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, implementation-standards, standards]
 aliases: [implementation-standards]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Implementation Standards
@@ -33,7 +33,7 @@ Approved implementation
 2. Respect component ownership and VBD boundaries.
 3. Make the smallest complete change that satisfies the work item.
 4. Do not introduce cross-component access outside approved contracts.
-5. Create unit tests for changed behavior.
+5. Coordinate with the TA and assigned Test Developer for unit tests covering changed behavior.
 6. Treat warnings, analyzer findings, and failed tests as implementation defects unless explicitly approved.
 7. Record exceptions as decision records.
 

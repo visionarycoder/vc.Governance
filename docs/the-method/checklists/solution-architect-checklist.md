@@ -6,8 +6,8 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.1.0
-last_updated: 2026-11-25
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Solution Architect Checklist
@@ -50,7 +50,7 @@ last_updated: 2026-11-25
 - [ ] Surface Area impacts are identified.
 - [ ] Quality attributes are addressed.
 - [ ] Development and code-quality constraints are defined.
-- [ ] Unit-test coverage requirements are defined.
+- [ ] Review the TA verification design for System Design conformance.
 
 ## Impact Analysis
 

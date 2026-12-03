@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -22,7 +22,9 @@ Assign a unique execution identifier for this assignment. The harness binds the 
 
 ## Authorize implementation
 
-An assigned Developer may inspect the Surface Area, read existing code, and prepare a plan. Keep planning artifacts separate from permission to write implementation artifacts. Record the AA's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the AA approves the revised plan, and the PM records any revised assignment before resumption.
+An assigned Developer or Test Developer may inspect the Surface Area, read existing code, and prepare a plan. Keep planning artifacts separate from permission to write implementation artifacts. For production work the AA approves the plan. For tests and test infrastructure the TA approves the Test Developer's plan. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
+
+Exclude test writes from production assignments. Before assigning test work, compare the Test Developer and all contributors against the production contributors for the behavior under test. Reject overlap even across execution IDs, role changes, generators or delegated work. Deny test changes from production assignments, including changes embedded in production files or build configuration. Reconcile actual changes and contributor history again before accepting evidence. Route test needs to the TA through the PM.
 
 ## Observe work and reconcile scope
 
@@ -40,7 +42,7 @@ Maintain one active writer for each assignment and sequence concurrent modificat
 
 At Ready for Review, freeze the candidate revision or content digest and the applicable input revisions. Verify each reviewer's role against the assignment. For independent review, compare the reviewer and its delegation lineage with the contributors to the reviewed work. Reject self-review, review by a contributing subagent, or review delegated back to the producing agent. A restart preserves the contributor relationship. A shared PM dispatcher may schedule independent roles.
 
-For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA accepts verification evidence. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
+For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA reviews test implementation and accepts verification evidence. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
 
 The AA identifies which standards apply to the changed components. For Manager, Engine, or Access code, check handler placement and DI, Manager orchestration, Engine rule steps, Access type routing and resource ownership, contract vocabulary, and the meaning of Success when faults occur. Record findings against the affected code and a disposition for each applicable check.
 

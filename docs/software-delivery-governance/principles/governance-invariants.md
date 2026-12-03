@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [governance-invariants]
 tags: [governance, governance-invariants]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -32,11 +32,11 @@ last_updated: 2026-12-03
 - **I-18** Agents may retrieve needed artifacts and evict irrelevant ones.
 - **I-19** Failed governance validation prevents activation.
 - **I-20** An agent retains its address through restart, rehydration, rebuild, and rebirth.
-- **I-21** Requirements may normally be modified only by the PO.
+- **I-21** The PO owns product requirements, use cases and user input documentation after handoff. The EA owns technology requirements and the TA owns test requirements.
 - **I-22** System architecture is controlled by the SA.
 - **I-23** Component architecture and contracts are controlled by the owning AA.
 - **I-24** Production implementation operates within AA and SA constraints.
-- **I-25** Unit tests are created by the Dev; coverage requirements are defined by the SA.
-- **I-26** Independent verification is controlled by the TA and implemented by Test Devs.
+- **I-25** The TA owns all test requirements, coverage and test infrastructure. Test Developers implement and maintain them, including unit tests.
+- **I-26** Independent verification is controlled by the TA and implemented by Test Devs. Production contributors cannot author or modify tests for their own work, directly or indirectly.
 - **I-27** AAs cannot control verification merely because their components are tested.
 - **I-28** Passing verification does not replace PO product acceptance.

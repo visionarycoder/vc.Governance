@@ -6,8 +6,8 @@ owner: agent/ta
 authority: agent/ta
 aliases: [test-developer-acceptance-criteria]
 tags: [acceptance, criteria, test-developer-acceptance-criteria]
-version: 1.1.0
-last_updated: 2026-11-24
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Test Developer Acceptance Criteria
@@ -23,6 +23,9 @@ last_updated: 2026-11-24
 ## Test Implementation
 
 - [ ] Tests implement the TA-owned verification design revision approved at the SA conformance gate.
+- [ ] The TA approved the implementation plan revision before test writes.
+- [ ] Assigned test infrastructure, data and fixtures implement the approved design.
+- [ ] Required unit tests and TA-defined coverage targets are satisfied.
 - [ ] Required black-box tests are implemented.
 - [ ] Required integration tests are implemented.
 - [ ] Required regression tests are implemented.

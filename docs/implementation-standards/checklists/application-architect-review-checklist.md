@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Application Architect Review Checklist
@@ -28,8 +28,8 @@ last_updated: 2026-12-02
 
 - [ ] Code is clear, focused, and correctly named.
 - [ ] Error, cancellation, nullability, and compatibility behavior are explicit.
-- [ ] Developer unit tests cover changed behavior.
-- [ ] SA coverage requirements are met.
+- [ ] Test Developer evidence covers changed behavior.
+- [ ] TA acceptance of coverage is recorded.
 - [ ] Operational diagnostics are adequate.
 - [ ] Security and data handling conform to standards.
 

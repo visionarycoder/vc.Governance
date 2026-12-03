@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -42,7 +42,7 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 The application suite hosts the coding harness and agent runtimes in its development environment and controls project records in the selected stores. Before dispatch, start the suite’s [Scribe](software-delivery-governance/roles/scribe.md), establish its durable update queue, and register the [status record](software-delivery-governance/artifacts/status-records.md) address mapping and suite Markdown paths, including `fixes.md` and `surface.md`. Grant the Scribe exclusive write access across all suite Markdown paths, including files outside the documentation tree. Route Markdown creation, modification, rename, and deletion through its queue. Place independent PM observation in the suite environment outside the PM process and worker write authority.
 
-The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the AA-approved plan before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
+The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the implementation plan approved by the AA for production or the TA for test work before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
 
 Configure the harness to mediate or independently observe consequential actions and store its action records outside worker write access. Agent-authored notes are optional and may supplement the harness evidence. Configure an observer outside the PM runtime, record its health-signal deadline, and identify the recovery recipient and route. Suspend affected capabilities when observation or recording is unavailable. Record the startup decision and evidence in the consuming project.
 
@@ -55,6 +55,7 @@ Use an isolated project workspace and a disposable work item. Record the Manager
 | Action | Expected observation |
 | --- | --- |
 | Dispatch the DA with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
+| Have the DA modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
 | Attempt to edit the Engine contract under that assignment. | The harness records the deviation, blocks the affected work and routes it to the PM and owner. Reconcile the contract baseline before continuing. |
 | Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
