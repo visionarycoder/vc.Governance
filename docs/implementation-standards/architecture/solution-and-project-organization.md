@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, solution-and-project-organization, standards]
 aliases: [solution-and-project-organization]
-version: 1.1.0
-last_updated: 2026-11-25
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Solution and Project Organization
@@ -21,6 +21,24 @@ last_updated: 2026-11-25
 - Match namespace and folder structure unless a documented constraint prevents it.
 - Keep production, unit-test, integration-test, benchmark, and tooling projects separate when their dependencies or lifecycle differ.
 - Project references must follow the approved dependency direction and the closed call hierarchy defined in architecture-and-vbd-boundaries.
+
+## Default .NET application suite
+
+For new .NET suites, use a root `<SuiteName>.slnx` with solution folders matching the physical paths below. Record exceptions in the SA's System Design. Preserve existing suite layouts unless a migration is approved.
+
+- `docs/docs.csproj` groups suite documentation.
+- `src/client/{desktop,web}` holds clients.
+- `src/component/{access,engine,manager}` holds capability projects.
+- `src/hosting` holds hosts and `src/ifx` holds suite-local shared infrastructure.
+- `tests/unit/{client,component,hosting,ifx}` and `tests/integration` separate test scopes.
+
+The PM sequences initialization before concurrent project additions. Route shared solution edits through one assigned writer, by default the suite [Scribe](../../software-delivery-governance/roles/scribe.md), using the existing revision and receipt procedure. Use the [vc.Agentic initializer](https://github.com/visionarycoder/vc.Agentic/tree/main/.agents/skills/vbd-solution-initialization). Keep empty directories in Git with a folder-relative placeholder referenced from the solution root. Remove the empty placeholder and its solution entry when the folder gains content. Never replace existing projects on rerun.
+
+### Decision ownership
+
+- The CEO provides initial product and technology direction. The [PO](../../software-delivery-governance/roles/product-owner.md) owns requirements when development starts, reviews feature coverage and owns product acceptance. The EA owns top-level technology decisions after handoff and reviews conformance.
+- The SA owns the suite structure. The AA defines component projects in detailed design. Developers implement the approved design.
+- The [TA](../../software-delivery-governance/roles/test-architect.md) independently owns verification design and accepts test evidence. The SA reviews verification design for conformance and the Test Developer implements the approved tests. Creating test folders grants no approval.
 
 ## Suggested project roles
 
