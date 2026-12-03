@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [implementation]
 tags: [governance, implementation]
-version: 1.2.0
-last_updated: 2026-11-27
+version: 1.3.0
+last_updated: 2026-12-02
 ---
 
 # Implementation
@@ -17,3 +17,5 @@ last_updated: 2026-11-27
 Before implementation begins, the PM associates the approved LSI manifest and exact input revisions with the Change Set. The implementation plan links requirements to VBD-owned implementation artifacts. Changed protected inputs invalidate dependent checkpoints and verification evidence; the PM pauses affected work and issues a revised assignment before resumption.
 
 Creating code that duplicates existing code is a design flaw, not a completion: see [Clone Detection](clone-detection.md) and [IFX reuse escalation](ifx-reuse-escalation.md).
+
+The [agent work procedure](../work/agent-work-procedure.md) defines when the harness may grant implementation writes and how it detects deviations.

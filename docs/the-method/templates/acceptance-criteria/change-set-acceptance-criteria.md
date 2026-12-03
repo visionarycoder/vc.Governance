@@ -5,8 +5,8 @@ type: template
 owner: agent/pm
 aliases: [change-set-acceptance-criteria]
 tags: [acceptance, change-set-acceptance-criteria, criteria]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # Change Set Acceptance Criteria
@@ -46,6 +46,14 @@ last_updated: 2026-11-14
 - Reviews:
 - Decisions:
 - Validation result:
+
+## Review decisions
+
+Link the PM assignment, approved plan, observed scope comparison, contributor record, and LSI evidence for the candidate. Add one row per required authority and retain superseded decisions.
+
+| Authority and reviewer | Runtime | Candidate revision | Decision | Findings and disposition | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
 ## Acceptance
 

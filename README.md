@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 2.1.0
+version: 2.2.0
 last_updated: 2026-12-02
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-02
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 2.1.0** (see [VERSION.md](VERSION.md))
+**Current version: 2.2.0** (see [VERSION.md](VERSION.md))
 
 ## Purpose
 
@@ -74,6 +74,8 @@ All wikilinks resolved.
 ```
 
 Failures are written to stderr with the file path and problem. CI runs the same checks on each push.
+
+See the [agent work procedure](docs/software-delivery-governance/work/agent-work-procedure.md) for assignment, execution, recovery, and acceptance.
 
 ## Common tasks
 
