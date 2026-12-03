@@ -2,15 +2,17 @@
 title: Build and Continuous Integration
 address: standard/implementation/build-ci
 type: implementation-standard
-owner: agent/sa
+owner: agent/devops-architect
 status: active
 tags: [build-and-continuous-integration, implementation, standards]
 aliases: [build-and-continuous-integration]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Build and Continuous Integration
+
+The DevOps Architect owns build and pipeline design. The assigned DevOps Developer implements it. The TA owns test requirements and test infrastructure. Preserve independent verification, security review and [release controls](../../software-delivery-governance/workflows/release.md).
 
 ## Build rules
 

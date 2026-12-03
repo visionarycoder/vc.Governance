@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [status-records]
 tags: [governance, status, scribe]
-version: 1.0.0
+version: 1.1.0
 last_updated: 2026-12-03
 ---
 
@@ -16,7 +16,7 @@ last_updated: 2026-12-03
 
 Markdown is the default. The EA records any alternative in the suite's [technology decision](../../the-method/templates/decision-records/technology-decision.md) following initial CEO direction. For each affected record type, specify one authoritative store and whether the suite requires a human-readable, grep-friendly text view. A status decision applies only to its stated scope. Findings and Surface Area entries retain their own locations.
 
-The suite hosts its agents and controls the records, permissions and recovery arrangements, including when a service hosts the data. The SA describes integration in System Design. The AA maps fields, identities, revisions and write behavior in Detailed Design. The PM controls work transitions and assignments. The [Scribe](../roles/scribe.md) is the sole agent writer for every status store and every suite Markdown file.
+The suite hosts its agents and controls the records, permissions and recovery arrangements, including when a service hosts the data. The SA describes integration in System Design. The AA maps fields, identities, revisions and write behavior in Detailed Design. The PM controls work transitions and assignments. The [Scribe](../roles/scribe.md) is the sole agent writer for every status store and every suite Markdown file. Independent audit and supervisor event logs are separate from status records. Reconcile their status projections through the Scribe after recovery.
 
 ## Resolve and update
 

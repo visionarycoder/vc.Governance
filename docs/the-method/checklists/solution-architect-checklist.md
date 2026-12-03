@@ -6,7 +6,7 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -72,6 +72,8 @@ last_updated: 2026-12-03
 - [ ] The proposed design is internally consistent.
 
 ## Ready for Project Design
+
+- [ ] Submit the exact design revision to the [independent approval gate](../system-design/design-validation.md#completion). The PM confirms all required EA or CEO decisions before use.
 
 - [ ] The design is sufficiently defined for the Project Manager to derive activities.
 - [ ] Work boundaries can be identified without the PM inventing architecture.

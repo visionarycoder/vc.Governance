@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [durable-context-and-rehydration]
 tags: [context-management, durable-context, governance, rehydration]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -19,8 +19,8 @@ An agent's durable context is stored under its address so that any replacement r
 1. **Authoritative state wins.** Approved artifacts, work items, queues, and decision records are the source of truth. Durable context and session history are hints and never override them.
 2. **One log per address.** Every agent address has exactly one append-only event log. Entries are never edited or deleted. Resolved or superseded entries remain discoverable.
 3. **Addressable.** Durable context is located by address through [address resolution](address-resolution.md). Agents never depend on storage paths. Entries reference other things by address only.
-4. **Ownership of writes.** Only the owning agent appends to its log. The PM may additionally append `recovery` events. No other agent writes to it.
-5. **Tamper evidence.** Each entry carries a hash of its predecessor. A broken chain is a governance incident and escalates to the PM, and recovery falls back to Rebuild.
+4. **Ownership of writes.** Only the owning agent appends to its log. The PM may additionally append `recovery` events for delivery workers only. The auditor and supervisor retain independent recovery records outside PM control. No other agent writes to it.
+5. **Tamper evidence.** Each entry carries a hash of its predecessor. A broken chain is a governance incident and requires Rebuild. Alert the PM for delivery workers. For the PM or auditor alert the independent supervisor and CEO directly.
 6. **Retained by the application suite.** The suite hosts per-agent event logs, manifests, and checkpoints in its own durable runtime storage. Its repository holds the suite’s Markdown and may carry a checkpoint hash as a tamper anchor.
 7. **Mechanism is implementation-defined.** Governance mandates the properties above, not a storage backend, format, or runtime. JSONL is the reference format.
 
@@ -45,7 +45,7 @@ Further cadence (for example every N events, or after a successful recovery) is 
 4. **Load P1** (current work): start from the latest valid checkpoint, replay later events, and fetch referenced artifacts at their current approved revisions.
 5. **Reconcile** replayed state against authoritative artifacts and queues. Artifacts win. Append a `recovery` event recording any correction.
 6. **Load P2 and P3 lazily** by address as needed, per [context management](context-management.md).
-7. **Resume** under the same address. Append a `recovery` event with the level used and the new runtime, and notify the PM.
+7. **Resume** under the same address. Append a `recovery` event with the level used and the new runtime, and notify the PM for delivery workers. For PM or auditor recovery use [PM continuity](agent-recovery.md#pm-continuity) before resuming.
 
 Recovery levels map to this flow as defined in [agent recovery](agent-recovery.md): Resume uses the manifest and log tail, Rehydrate performs all steps, Rebuild ignores the log and uses authoritative state only, and Rebirth additionally discards session history as untrusted.
 

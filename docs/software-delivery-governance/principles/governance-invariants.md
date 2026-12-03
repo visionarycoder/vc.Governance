@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [governance-invariants]
 tags: [governance, governance-invariants]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -32,7 +32,7 @@ last_updated: 2026-12-03
 - **I-18** Agents may retrieve needed artifacts and evict irrelevant ones.
 - **I-19** Failed governance validation prevents activation.
 - **I-20** An agent retains its address through restart, rehydration, rebuild, and rebirth.
-- **I-21** The PO owns product requirements, use cases and user input documentation after handoff. The EA owns technology requirements and the TA owns test requirements.
+- **I-21** The PO owns product requirements, use cases, the entire ontology and user input documentation after handoff. The EA owns technology requirements and the TA owns test requirements.
 - **I-22** System architecture is controlled by the SA.
 - **I-23** Component architecture and contracts are controlled by the owning AA.
 - **I-24** Production implementation operates within AA and SA constraints.
@@ -40,3 +40,8 @@ last_updated: 2026-12-03
 - **I-26** Independent verification is controlled by the TA and implemented by Test Devs. Production contributors cannot author or modify tests for their own work, directly or indirectly.
 - **I-27** AAs cannot control verification merely because their components are tested.
 - **I-28** Passing verification does not replace PO product acceptance.
+
+- **I-29** The SA submits System Design. Independent EA or CEO approval is required for each revision under the recorded approval route.
+- **I-30** Only one PM generation may dispatch or transition work. The independent auditor observes and requests recovery without assuming delivery authority.
+- **I-31** The PO determines business priority. The PM sequences delivery. Unresolved ownership goes to the CEO.
+- **I-32** The Security Architect owns security and privacy requirements. The DevOps Architect owns delivery and operations design. Neither authority replaces the TA's verification acceptance.

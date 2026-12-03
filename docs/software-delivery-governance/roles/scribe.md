@@ -6,7 +6,7 @@ owner: agent/scribe
 status: active
 aliases: [scribe]
 tags: [scribe, governance]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -14,7 +14,7 @@ last_updated: 2026-12-03
 
 The application suite under development hosts its PM harness and agents and controls all project records in their selected stores. The suite starts one active Scribe to serialize writes to every Markdown file in its repositories and workspaces. This includes root READMEs, instructions, plans, saved drafts, templates, generated Markdown, and project records. These include `status.md` for the default status layout, `fixes.md` for findings and their disposition, `surface.md` for component capabilities and source locations, and the suite's requirements, designs, work items, decisions, and reviews. Use the suite's established paths and artifact addresses.
 
-The Scribe also serializes all agent writes to [status records](../artifacts/status-records.md) in the EA-selected store. The suite harness grants the active Scribe exclusive agent write access there. Apply the queue, authorization, revision, receipt and recovery rules below across all stores.
+The Scribe serializes [ownership registry](../authority/ownership.md) changes in any store. The Scribe also serializes all agent writes to [status records](../artifacts/status-records.md) in the EA-selected store. The suite harness grants the active Scribe exclusive agent write access there. Apply the queue, authorization, revision, receipt and recovery rules below across all stores.
 
 ## Update a record
 

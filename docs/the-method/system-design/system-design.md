@@ -5,7 +5,7 @@ tags: [architecture, design, method/system-design, solution-architect, system, s
 address: method/system-design
 owner: agent/sa
 status: active
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 # System Design
@@ -31,7 +31,7 @@ last_updated: 2026-12-03
 5. decomposition
 6. structure, including component boundaries and the internal-handler approach
 7. composition
-8. design-validation
+8. Submit the exact revision for [independent System Design approval](design-validation.md#completion) before downstream use.
 
 ## Outputs
 
@@ -40,7 +40,7 @@ last_updated: 2026-12-03
 - Required component interactions.
 - System-level constraints and quality requirements.
 - Applicable technology choices and major-version constraints for AAs.
-- Handler responsibilities and component operation surfaces; detailed handler placement follows the shared handler standard.
+- Component responsibilities and externally visible interactions. Handler mappings belong in Detailed Design.
 - Any technology decision needed before affected design or implementation can continue.
 - Identified impacted components and Application Architects.
 - Information sufficient for the PM to perform Project Design.

@@ -6,7 +6,7 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -57,7 +57,7 @@ last_updated: 2026-12-03
 - [ ] Work is assigned only after prerequisites are satisfied.
 - [ ] No two active work items may concurrently modify the same authoritative artifact.
 - [ ] Independent work is parallelized when useful.
-- [ ] Work ordering follows dependencies and approved project design.
+- [ ] Work ordering follows PO priorities, recorded scheduling constraints and dependencies. Resolve current registry ownership before granting work.
 - [ ] The PM has not altered the technical meaning of work during scheduling.
 
 ## Messaging and Agent Health
@@ -70,7 +70,7 @@ last_updated: 2026-12-03
 - [ ] Agent corruption is escalated through the recovery model when necessary.
 - [ ] Messages that identify new work result in PM-created work items when authorized.
 - [ ] The PM owns the execution flow of all tickets and oversees all work efforts as the monitor.
-- [ ] A failed or timed-out agent's effort is restarted by the PM.
+- [ ] The PM nudges and recovers delivery workers. The auditor observes PM progress independently and triggers supervisor recovery under the [continuity procedure](../../software-delivery-governance/infrastructure/agent-recovery.md#pm-continuity).
 - [ ] A blocked agent in a zero-cost pause is notified by the PM when its block is removed.
 - [ ] A resumed DA rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
 
@@ -81,7 +81,7 @@ last_updated: 2026-12-03
 - [ ] The executing agent has reported the work ready.
 - [ ] The designated authority has accepted the result.
 - [ ] Developer work is not completed until requirements are correctly implemented and required unit tests pass.
-- [ ] Application Architect design work is not completed until the Solution Architect approves the requested System Design and Detailed Design shape changes.
+- [ ] Verify independent EA or CEO approval of System Design and separate SA conformance approval of Detailed Design.
 - [ ] Test Developer work is accepted by the Test Architect.
 - [ ] Downstream work is reevaluated after relevant artifact revisions.
 - [ ] Change Set status reflects the actual state of its constituent work.
@@ -92,7 +92,7 @@ last_updated: 2026-12-03
 > [!warning]
 > Stop orchestration and route the problem to the appropriate authority when any condition below is true.
 
-- [ ] Artifact ownership cannot be resolved.
+- [ ] Artifact ownership cannot be resolved. Escalate to the CEO.
 - [ ] Two work items require conflicting concurrent modification.
 - [ ] The authoritative requirement is ambiguous.
 - [ ] Required System Design or Detailed Design is missing.

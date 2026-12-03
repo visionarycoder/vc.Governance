@@ -5,7 +5,7 @@ type: template
 owner: agent/pm
 aliases: [change-set-acceptance-criteria]
 tags: [acceptance, change-set-acceptance-criteria, criteria]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -23,7 +23,9 @@ last_updated: 2026-12-03
 - [ ] Impact analysis is complete.
 - [ ] All affected artifacts are identified.
 - [ ] Ownership lookup resolves for every affected authoritative artifact.
-- [ ] Required reviews and approvals are complete.
+- [ ] Current registry grants, PO priority and applicable independent System Design decisions are recorded.
+- [ ] Security and privacy impact, affected DevOps review and any risk decisions are current.
+- [ ] No blocking audit findings remain. Required independent reviews and approvals are complete.
 - [ ] Conflicting work was sequenced rather than executed concurrently.
 - [ ] Required work items were created and completed.
 - [ ] Downstream work was reevaluated after relevant revision changes.

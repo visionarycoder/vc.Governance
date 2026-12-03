@@ -5,8 +5,8 @@ type: template
 owner: agent/pm
 aliases: [release-acceptance-criteria]
 tags: [acceptance, criteria, release-acceptance-criteria]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Release Acceptance Criteria
@@ -38,6 +38,10 @@ last_updated: 2026-11-14
 
 ## Delivery Readiness
 
+- [ ] EA technology conformance and Security Architect impact and conformance decisions are current.
+- [ ] DevOps Architect approved the target, runbook, health checks and safe recovery plan.
+- [ ] PM confirmed the artifact digest, independent LSI evidence, operator assignment and absence of blocking audit findings.
+
 - [ ] Required work items are accepted and complete.
 - [ ] Required Change Sets are valid and complete.
 - [ ] No unresolved blocking governance failure exists.
@@ -52,5 +56,8 @@ last_updated: 2026-11-14
 - PO Acceptance:
 - SA Acceptance:
 - TA Acceptance:
+- EA and Security Architect decisions:
+- DevOps Architect readiness and independent post-deployment review:
+- DevOps Developer execution, target, digest, outcome and recovery evidence:
 - PM Release Action:
 - Decision Record:

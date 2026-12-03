@@ -2,15 +2,17 @@
 title: Security Standards
 address: standard/implementation/security
 type: implementation-standard
-owner: agent/sa
+owner: agent/security-architect
 status: active
 tags: [implementation, security-standards, standards]
 aliases: [security-standards]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Security Standards
+
+The [Security Architect](../../software-delivery-governance/roles/security-architect.md) owns security and privacy requirements and independent conformance review. Link each applicable control to its requirement, affected scope, implementation owner and TA verification evidence.
 
 ## Required practices
 

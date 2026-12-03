@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -38,4 +38,4 @@ last_updated: 2026-12-03
 - [ ] Changed artifacts have the correct owner.
 - [ ] Required Change Set and decision records exist.
 - [ ] Surface Area and documentation are updated.
-- [ ] Any design-shape change has SA approval.
+- [ ] The SA approved Detailed Design conformance. Any revised System Design has separate independent approval.
