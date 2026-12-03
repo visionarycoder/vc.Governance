@@ -6,11 +6,13 @@ owner: agent/sa
 status: active
 tags: [implementation, observability-standards, standards]
 aliases: [observability-standards]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Observability Standards
+
+The SA defines suite quality constraints. The DevOps Architect owns production monitoring, alerts and operational thresholds. The AA defines component telemetry under Security Architect privacy constraints. Independent governance observation stays outside the PM and delivery workers.
 
 ## Rules
 

@@ -5,7 +5,7 @@ tags: [design, method/project-design, orchestration, project, risk, scheduling, 
 address: method/project-design/scheduling-risk
 owner: agent/pm
 status: active
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 # Scheduling and Risk
@@ -14,7 +14,7 @@ last_updated: 2026-12-03
 Sequence and monitor approved work while protecting architecture, ownership, and acceptance rules.
 
 ## PM instructions
-- Use the project network to sequence work.
+- Apply [PO business priorities and PM sequencing](../../software-delivery-governance/work/work-sequencing.md) to the project network. Record constraints and refer priority changes back to the PO.
 - Maximize safe parallelism across independent artifacts.
 - Never schedule conflicting authoritative modifications concurrently.
 - Track blocked work and route the blocking decision to the correct owner.

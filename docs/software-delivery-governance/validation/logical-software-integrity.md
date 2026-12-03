@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -20,11 +20,11 @@ Apply these checks to every development Change Set, including fixes, generated c
 
 | Before | Required independent observation | If missing or inconsistent |
 | --- | --- | --- |
-| Enabling writes | Resolve approved requirement and design revisions, scope, trace links, AA or TA plan approval, disjoint production and test assignments, required review roles and the harness observation channel. | Withhold write authority. |
+| Enabling writes | Resolve approved requirement and design revisions, scope, trace links, plan approval by the AA for application work, the TA for test work or the DevOps Architect for delivery and operations, current registry grants, independent System Design approval, disjoint implementation and test assignments, required review roles and the harness observation channel. | Withhold write authority. |
 | Ready for Review | The harness reads the baseline and complete candidate directly, computes the actual diff and candidate digest, and reconciles all changes with authorized scope and contributor history. Freeze the reviewed snapshot. | Reject unobserved or out-of-scope changes and preserve the discrepancy. |
 | Verification | An independent runner builds the frozen candidate and executes the TA-approved test set. Compare expected and executed test identities, outcomes and coverage. Record missing, skipped, disabled or substituted checks as discrepancies. | Withhold passing evidence until resolved and rerun. |
 | Acceptance | Each required reviewer independently retrieves the frozen content and approved inputs, checks their domain, and submits a decision directly to the harness. Verify every cited artifact and run against the independent source. | Reject missing, stale, conflicting or unsupported decisions. |
-| Integration, closure or release | Recheck the exact candidate, protected inputs, test baseline, observed run, required decisions and absence of blockers against the current target at the point of use. Require a valid verified manifest and the separate harness evidence below. Preserve the existing release authorities. | Deny the transition. A changed candidate requires fresh verification and review against its new digest. |
+| Integration, closure or release | Recheck the exact candidate, protected inputs, test baseline, observed run, required decisions and absence of blockers including open audit holds against the current target at the point of use. Require a valid verified manifest and the separate harness evidence below. Preserve the existing release authorities. | Deny the transition. A changed candidate requires fresh verification and review against its new digest. |
 
 ### Candidate and evidence boundary
 
@@ -36,7 +36,7 @@ The suite keeps the versioned LSI manifest, run evidence and approvals in a harn
 
 Use the existing suite records. Bind each observation to the Change Set, assignment, execution ID, authenticated actor and delegation lineage, baseline revision, protected-input fingerprint, candidate digest, test revision, run ID and immutable output references with digests. Include the approved check configuration and actual build artifact digest. Keep evidence outside contributor write authority. The harness obtains actor identities from dispatch and results directly from the controlled runner. A developer's report, a copied log or a role label is never sufficient.
 
-Each reviewer records the criterion, specific artifact and location examined, observed result, decision and supporting evidence. Compare assertions with independently retrieved content and recorded outcomes. The PO checks use cases and features, EA checks technology decisions, SA checks System Design, each affected AA checks Detailed Design, and TA checks test design conformance, coverage and results. Reviewers cannot edit the candidate they approve. The Test Developer cannot accept their own tests. Neither a restart nor a different role erases contribution history.
+Each reviewer records the criterion, specific artifact and location examined, observed result, decision and supporting evidence. Compare assertions with independently retrieved content and recorded outcomes. The PO checks use cases and features, EA checks technology decisions, SA checks System Design, each affected AA checks Detailed Design, and TA checks test design conformance, coverage and results. The Security Architect records security and privacy impact and verifies affected controls. The DevOps Architect verifies affected delivery and operations changes. The Governance Auditor independently compares claimed decisions with observed actions. Reviewers cannot edit the candidate they approve. The Test Developer cannot accept their own tests. Neither a restart nor a different role erases contribution history.
 
 The PM rejects any decision whose author, authority, source or evidence cannot be established. Preserve contradictions as blocking syndromes, pause the affected work, notify the accountable owner and follow bounded correction and escalation. A new run cannot silently erase a failed observation. Only the PM may resume after recorded disposition and reconciliation. If the harness cannot independently observe or protect a required step, leave the work blocked.
 
@@ -81,7 +81,7 @@ When the PO approves a change, the PM follows direct and transitive dependencies
 
 ## Syndromes and bounded correction
 
-A syndrome is a durable, addressable integrity finding, not a new authority path. Its owner is the existing artifact owner. An unresolved blocker prevents `verified`. Route product requirement changes to the PO, technology-requirement changes to the EA, system design to the SA, component design and implementation to the owning AA/DA, and verification to the TA/Test Dev under existing escalation rules.
+A syndrome is a durable, addressable integrity finding, not a new authority path. Its owner is the existing artifact owner. An unresolved blocker prevents `verified`. Route product requirement changes to the PO, technology-requirement changes to the EA, system design to the SA, component design and implementation to the owning AA/DA, verification to the TA/Test Dev, security and privacy to the Security Architect, and operations to the DevOps Architect. Send oversight failures directly to the Governance Auditor and any missing authority to the CEO.
 
 Correction is limited to its listed artifact scope and no more than three attempts. Reaching the configured bound requires `escalated` state and a `blocked` gate. Correction cannot silently alter requirements, architecture, verification design, or ownership. Repeated or cross-boundary failures stop automated correction and return to the responsible owner and PM.
 
@@ -91,7 +91,7 @@ The validator checks manifest shape, exact revision/hash references, bidirection
 
 ## Ownership and sequence
 
-The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. PO, EA, SA, AA, TA, DA, and Test Dev retain decision rights in their assigned domains. Evidence is independent of implementation; the work owner does not self-approve verification. The PO accepts product behavior. The EA owns suite technology requirements and validates implementation conformance with approved technology decisions during code review. The SA and AA validate their respective design conformance. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
+The PM owns assignment, manifest association, pause/resume, and Change Set sequencing. Each role retains its assigned authority. A stalled PM follows [PM continuity](../infrastructure/agent-recovery.md#pm-continuity). Evidence is independent of implementation; the work owner does not self-approve verification. The PO accepts product behavior. The EA owns suite technology requirements and validates implementation conformance with approved technology decisions during code review. The SA and AA validate their respective design conformance. Conflicts and exceptions use [authority and escalation](../authority/authority-and-escalation.md).
 
 1. Freeze and hash approved inputs; identify product and technology requirements, VBD boundaries, owners, and acceptance tests.
 2. Establish both-direction trace links and implementation scope before work becomes active.

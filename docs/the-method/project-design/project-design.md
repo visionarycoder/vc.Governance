@@ -5,7 +5,7 @@ tags: [design, method/project-design, orchestration, project, project-design, pr
 address: method/project-design
 owner: agent/pm
 status: active
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 # Project Design
@@ -16,7 +16,7 @@ last_updated: 2026-12-03
 ## Inputs
 - CEO-defined product requirements, owned by the PO after development starts.
 - CEO-defined initial technology requirements, owned by the EA after development starts; undecided technology gaps may remain open until needed.
-- SA-approved System Design and identified impacts.
+- independently approved System Design and identified impacts.
 - AA work requests produced by Detailed Design.
 - TA verification work requirements.
 - Change Sets and dependencies.

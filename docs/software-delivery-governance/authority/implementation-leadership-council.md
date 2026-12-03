@@ -6,14 +6,14 @@ owner: agent/ceo
 status: active
 aliases: [implementation-leadership-council]
 tags: [governance, implementation-leadership-council]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Implementation Leadership Council
 
 The PO, PM, and SA form the Implementation Leadership Council.
-- PO controls requirements and product acceptance.
+- PO controls product requirements, business priorities and product acceptance.
 - PM controls delivery orchestration.
-- SA controls technical implementation.
-The council resolves cross-domain delivery conflicts while fulfilling CEO direction. Unresolved disputes escalate to the CEO.
+- SA represents System Design, suite architectural constraints and cross-component technical decisions.
+The council resolves cross-domain delivery conflicts while fulfilling CEO direction. The council cannot assume another role’s ownership, waive a domain review or appoint an owner. Escalate unresolved disputes and unclear ownership to the CEO.

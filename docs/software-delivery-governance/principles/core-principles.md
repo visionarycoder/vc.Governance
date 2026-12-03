@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [core-principles]
 tags: [core-principles, governance]
-version: 1.1.0
-last_updated: 2026-11-24
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Core Principles
@@ -17,7 +17,7 @@ last_updated: 2026-11-24
 3. Ownership establishes accountability and modification authority.
 4. Ownership cannot be delegated except by the CEO.
 5. The PM centrally orchestrates authoritative work.
-6. Agents communicate directly through messaging infrastructure owned and overseen by the PM.
+6. Delivery agents use PM-managed messaging. Audit evidence, supervisor recovery and direct CEO alerts remain independent of PM availability and control.
 7. Agents consume only context required for current work.
 8. Authoritative knowledge must survive complete loss of agent session history.
 9. Independent verification is separated from production implementation.

@@ -6,8 +6,8 @@ owner: agent/sa
 authority: agent/sa
 aliases: [application-architect-acceptance-criteria]
 tags: [acceptance, application-architect-acceptance-criteria, criteria]
-version: 1.1.0
-last_updated: 2026-11-24
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Application Architect Acceptance Criteria
@@ -25,7 +25,7 @@ last_updated: 2026-11-24
 - [ ] The assigned Application Architect is the sole author and owner of the submitted Detailed Design.
 - [ ] Requested change is reflected in the component Detailed Design.
 - [ ] Requested System Design shape changes are identified.
-- [ ] Component responsibilities remain within the SA-approved decomposition.
+- [ ] Component responsibilities remain within the independently approved decomposition.
 - [ ] Public contracts and Surface Area impacts are identified.
 - [ ] Impact analysis is complete.
 - [ ] Impacted Application Architects are identified and reviewed where required.

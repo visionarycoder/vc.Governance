@@ -12,8 +12,8 @@ created:
 approved: 
 supersedes: []
 change-set: 
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Architecture Decision
@@ -32,7 +32,7 @@ Describe the condition, requirement, conflict, or change that required this deci
 ## Authority
 
 - **Owner:** `agent/sa`
-- **Decision authority:**
+- **Decision authority:** For System Design, record the [EA or CEO route](../../system-design/design-validation.md#completion), revision, independent decisions and any substitution authority.
 - **Required reviewers:**
 
 ## Inputs

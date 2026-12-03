@@ -5,16 +5,16 @@ tags: [application, application-architect, design, detailed-design, method/appli
 address: method/application-design/detailed-design
 owner: agent/aa
 status: active
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 # Detailed Design
 
 > [!role]
-> The assigned Application Architect is the sole author and owner of the component's Detailed Design. The AA creates and revises it within the SA-approved System Design.
+> The assigned Application Architect is the sole author and owner of the component's Detailed Design. The AA creates and revises it within the independently approved System Design.
 
 ## Inputs
-- SA-approved System Design, including applicable EA technology guidance.
+- independently approved System Design, including applicable EA technology guidance.
 - Assigned component boundary.
 - Requirements relevant to the component.
 - Existing contracts and Surface Area.

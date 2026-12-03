@@ -6,12 +6,12 @@ owner: agent/pm
 status: active
 aliases: [messaging-model]
 tags: [governance, messaging-model]
-version: 1.1.0
-last_updated: 2026-11-24
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Messaging Model
 
-Agents communicate directly through PM-managed messaging infrastructure. The PM owns oversight of agent communications, maintains recipient routing and the active queue, tracks outstanding requests and responses, and follows up on blocked or undeliverable messages. Each recipient retains authority over its decisions.
+Delivery agents communicate through PM-managed messaging. Independent audit observations, supervisor recovery requests and CEO alerts travel over the separate [continuity route](../infrastructure/agent-recovery.md#pm-continuity) even when PM messaging fails. The PM owns oversight of agent communications, maintains recipient routing and the active queue, tracks outstanding requests and responses, and follows up on blocked or undeliverable messages. Each recipient retains authority over its decisions.
 
 Messages exchange information, questions, clarifications, notifications, negotiation, challenges, escalations, and work requests. Messages cannot independently authorize new work or artifact modification. The PM tracks escalations through the [authority and escalation paths](../authority/authority-and-escalation.md).

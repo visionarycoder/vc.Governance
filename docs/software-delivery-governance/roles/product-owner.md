@@ -6,7 +6,7 @@ owner: agent/po
 status: active
 aliases: [product-owner]
 tags: [governance, product-owner]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -19,3 +19,5 @@ At project start, the CEO defines product direction, use cases, and initial feat
 The PO defines the expected user-visible outcome and resolves disputed product behavior. The TA derives test requirements from that baseline. The Scribe records authorized Markdown updates under the existing write procedure. The PO evaluates proposed requirement changes and normally has sole authority to revise the product baseline.
 
 During code review and product acceptance, the PO validates that the implemented use cases and features support the approved requirements. The PO does not make technology-stack decisions; those are owned by the EA after the CEO's initial project direction.
+
+The PO owns business priority for features, use cases and requirement changes within CEO strategy. Record ordered outcomes, rationale and the applicable revision. Resolve ties that affect product value and review changes with the PM. Escalate strategic conflicts to the CEO.

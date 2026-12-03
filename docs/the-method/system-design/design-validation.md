@@ -5,8 +5,8 @@ tags: [architecture, design, design-validation, method/system-design, system, va
 address: method/system-design/design-validation
 owner: agent/sa
 status: active
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 # Design Validation
 
@@ -25,4 +25,11 @@ Challenge the proposed design before implementation work is created.
 - Required Change Sets and decision records exist.
 
 ## Completion
-When the SA approves the requested changes to the shape of the System Design, the PM may use the approved design as input to Project Design.
+The SA owns and submits System Design. The SA cannot approve its own revision. Before review, the PM records the exact revision, protected inputs, contributors and approval route. Apply the same gate to amendments.
+
+- The EA normally approves or rejects the design against approved requirements, enterprise constraints, cross-component boundaries and the recorded review findings. The EA does not author the design or select component internals.
+- The CEO may reserve a decision or require both approvals by durable direction. In the latter case both must approve the same revision. If the EA contributed to the design, cannot respond under the standard escalation clock or disputes remain unresolved, escalate to the CEO. Record any CEO substitution and reason. Silence never approves a design.
+- Exclude contributors and their delegation lineage from approval. If a required approver is conflicted, block acceptance pending an independent authority designated by durable CEO decision. Ownership of an upstream requirement alone is not authorship of the submitted design.
+- Obtain PO confirmation of product fit, TA testability findings, Security Architect impact assessment and affected AA and DevOps feasibility findings. Resolve blocking findings before approval. These reviews do not transfer ownership.
+
+The PM checks independent recorded decisions, reviewer identities, evidence and the exact revision before downstream use. Return rejection to the SA with findings. A revision invalidates its approvals and affected downstream evidence. The SA retains conformance review of AA Detailed Design and TA verification design against the independently approved baseline.

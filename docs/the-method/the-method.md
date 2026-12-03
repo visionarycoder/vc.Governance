@@ -5,8 +5,8 @@ tags: [agent-instructions, architecture, method, project-design, the-method, vbd
 address: method/the-method
 owner: agent/sa
 status: active
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 # The Method
 
@@ -32,7 +32,7 @@ Implementation and Verification
 ## Primary responsibilities
 
 - The Solution Architect applies System Design.
-- Application Architects apply Detailed Design within SA-approved component boundaries.
+- Application Architects apply Detailed Design within independently approved component boundaries.
 - The Project Manager applies Project Design to organize and sequence implementation work.
 - The Method never changes artifact ownership defined by governance.
 - Method outputs are authoritative only after the approvals required by governance.
