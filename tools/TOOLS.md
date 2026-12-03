@@ -2,8 +2,8 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.6.0
-last_updated: 2026-11-27
+version: 1.7.0
+last_updated: 2026-12-03
 ---
 
 # Governance Tools Repository
@@ -57,6 +57,25 @@ To scan only part of the repo, pass a different root, e.g. `-- docs/the-method`.
 ### LSI test suite
 
 The dependency-free C# test runner invokes the validator against valid and invalid manifests. Build the tools solution first. Governance CI is self-contained and does not require a sibling application checkout.
+
+## Project delivery
+
+Run the [project delivery workflow](../docs/software-delivery-governance/workflows/project-delivery.md) at the transition being requested. The protected caller selects the gate. This example uses the [approved inventory](../templates/project-delivery/scope.json) and the [delivery record](../templates/project-delivery/delivery.json).
+
+```bash
+dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --delivery closed templates/project-delivery/scope.json templates/project-delivery/delivery.json
+```
+
+| Gate | Required evidence, cumulative |
+| --- | --- |
+| `ready` | Both schema versions are 1. Supply suite ID and CEO launch reference in the baseline. The record binds the exact baseline bytes by lowercase SHA-256, matches the suite and launch, names startup receipts and has an empty blocking holds list. |
+| `planned` | Supply a current project or increment inventory, change history and approvals. Include all eleven review decisions, the approved designs, schedule, first required use case ID and one plan per required outcome. |
+| `integrated` | Supply the candidate and one real run per required outcome. Match requirement and interaction revisions. Supply distinct passing receipts for success, failure and recovery against the same candidate. |
+| `closed` | Require the full project inventory. Match accepted feature keys (`application/feature`) and application IDs exactly. Record current release, support, reconciliation, audit and PM closure evidence. |
+
+Use unique object keys and stable IDs. Application and feature IDs exclude slashes. References use `address@positiveRevision` and resolve to immutable suite records. A reference may identify a frozen inventory of multiple builds or interactions. The candidate identifies the exact build set across applications. Record scenario receipts separately even when a single test run produces them. Use a new approved scope digest when discovery expands the launch inventory. Archive the earlier record and reconcile retained evidence against the new baseline.
+
+Exit 0 means the supplied structure passed. Exit 1 indicates a failed check and exit 2 indicates incorrect argument count. The examples contain illustrative references. The consuming harness must independently retrieve the authorized scope, verify decisions, identities, candidate digests, receipts and holds against their sources, and enforce [LSI](../docs/software-delivery-governance/validation/logical-software-integrity.md). Never let a producer select a weaker gate or supply its own authoritative inventory. Check proposed decisions before the Scribe commits the transition and verify the resulting receipt before enabling dependent work. Reconcile uncertain writes before retry.
 
 ## When to run them
 

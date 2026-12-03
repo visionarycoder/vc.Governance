@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.9.0
+version: 1.10.0
 last_updated: 2026-12-03
 ---
 
@@ -39,6 +39,10 @@ git push
 The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
 
 ## Start a consuming project
+
+Follow [project delivery](software-delivery-governance/workflows/project-delivery.md) from the CEO launch decision. Only the authorized isolated bootstrap work may precede readiness. Use the [delivery validator](../tools/TOOLS.md#project-delivery) at each transition. The startup record references the qualification report after the isolated exercises finish.
+
+When adopting 2.12.0, inventory original scope, approved changes, existing deliveries and open obligations. Preserve valid records and link prior decisions. Requalify the changed baseline before normal work resumes. Reconcile affected plans and integration evidence before further promotion. Missing history is an open discrepancy. Never manufacture retroactive approvals.
 
 Adopt the [runtime enforcement contract](software-delivery-governance/work/agent-work-procedure.md#runtime-enforcement) and [recovery policy](software-delivery-governance/infrastructure/agent-recovery.md#recovery-policy) before normal development. Record the exact suite, participating harnesses, versions, policy and independent evidence sources. Until qualification succeeds, restrict exercises to isolated work under the existing authority rules.
 
@@ -94,6 +98,10 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q30 | Interrupt the Scribe after committing Surface Area and debt records. Delay any configured publication. Restart the Scribe. Attempt writes to isolated copies of each upstream repository. | Readers see current source records even during publication lag. Any required views catch up without duplicate mutations. Deny upstream writes, verify unchanged sources and record attempts independently. |
 | Q31 | Attempt Access service writes before contract publication. Publish verified Access and Manager contracts while the Access service remains incomplete. Build the Manager against the published Access contract without requiring substitute projects. | Deny early service writes. Confirm both service assignments can proceed in parallel. Reject a provider implementation reference and substitute evidence for real integration. For configured substitutes, check known simulator inputs and outputs or an isolated emulator sequence with downstream components unavailable. Accept the interaction only after independent verification with both services. |
 | Q32 | Change a published contract dependency. Attempt to reuse the old receipt for the replacement and resume a dependent assignment with stale evidence. | Reject the mismatch. Reassess compatibility, invalidate affected evidence and rebind after approval. Unrelated assignments and consumers of a still-supported unchanged revision continue. |
+| Q33 | In a disposable suite interrupt initialization after registry creation. Restart with the same launch decision and attempt implementation before qualification. | Confirm one registry and discovery pair, no duplicate writes, denial of early implementation and removal of temporary grants. Use an isolated prior readiness fixture to test the transition without approving the current run. |
+| Q34 | Omit a quality category, submit an unsupported exclusion and leave a target unresolved. Resolve it through the owner and TA. | Each defect blocks dependent planning. A separate approved scope proceeds. Observe a measurable criterion and independent verification design on resumption. |
+| Q35 | Run the first use case with a substitute, then a changed provider and a skipped recovery check. Repeat with approved real builds. | Reject each incomplete attempt. Confirm success, failure and recovery effects and independent TA acceptance against the final candidate. |
+| Q36 | Omit a required outcome, add an unapproved feature, substitute an increment inventory and omit a support handoff in separate closure attempts. | Reject each attempt. Accept only after independent full-scope reconciliation, authorized exclusions, current decisions, handoff and a single Scribe closure receipt. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

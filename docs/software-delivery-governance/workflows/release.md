@@ -6,11 +6,13 @@ owner: agent/ceo
 status: active
 aliases: [release]
 tags: [governance, release]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
 # Release
+
+Require the [integrated decision](project-delivery.md#plan-and-prove-integration) for the release scope before promotion. After health verification, supply the release and handoff evidence to [project reconciliation](project-delivery.md#reconcile-and-close). A successful deployment alone cannot close a project.
 
 Reconcile the release artifact digest with the independently verified build at the [LSI release gate](../validation/logical-software-integrity.md#mandatory-development-gates). A different build or missing provenance blocks release.
 

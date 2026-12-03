@@ -6,13 +6,15 @@ owner: agent/ceo
 status: active
 aliases: [implementation]
 tags: [governance, implementation]
-version: 1.6.0
+version: 1.7.0
 last_updated: 2026-12-03
 ---
 
 # Implementation
 
 ## Before each development increment
+
+Confirm suite readiness and the [planned delivery check](project-delivery.md#review-requirements-before-committing-work) for the affected scope. The PM schedules the first complete business use case and records real integration dependencies alongside contract and service assignments.
 
 The affected AAs compare proposed requirements and designs with the current [Surface Area](../artifacts/surface-area.md) and actual implementations. Check planned and in-progress capabilities for overlapping work. Record the reviewed revisions, reuse opportunities, gaps and dependencies. For a new suite, record the empty baseline and available framework capabilities. The PM verifies coverage and sequences eligible work. The harness blocks increment start without this review. Revisit affected decisions when inputs change.
 

@@ -5,7 +5,7 @@ tags: [analysis, design, method/system-design, requirements, requirements-analys
 address: method/system-design/requirements-analysis
 owner: agent/sa
 status: active
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 # Requirements Analysis
@@ -19,7 +19,7 @@ Understand the required behavior and expose architectural pressure without conve
 1. Load the approved requirements relevant to the change.
 2. Resolve terminology through the project ontology.
 3. Identify required externally observable behavior.
-4. Identify constraints, quality attributes, integrations, and dependencies explicitly stated by authoritative artifacts.
+4. Identify stated constraints, quality attributes, integrations and dependencies. Apply the [requirements completeness review](../../software-delivery-governance/workflows/project-delivery.md#review-requirements-before-committing-work) to discover omissions. Obtain decisions from the accountable owners before relying on assumptions.
 5. Identify ambiguity or conflict. Escalate requirement questions to the Product Owner rather than reinterpret them.
 6. Reference approved [ontology](../ontology.md) entries by revision. Submit gaps, conflicts and suggested terminology through the PM for PO decision. Pause only analysis that depends on unresolved meaning.
 7. Record which existing components, contracts, and Surface entries may be affected.

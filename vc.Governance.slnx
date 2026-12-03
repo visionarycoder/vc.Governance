@@ -25,6 +25,7 @@
   </Folder>
   <Folder Name="/docs/">
     <File Path="docs/ONBOARDING.md" />
+    <File Path="docs/software-delivery-governance/workflows/project-delivery.md" />
   </Folder>
   <Folder Name="/docs/software-delivery-governance/">
     <File Path="docs/software-delivery-governance/software-delivery-governance.md" />
@@ -49,6 +50,8 @@
     <File Path="templates/agent-context/checkpoint.json" />
     <File Path="templates/agent-context/recovery-policy.json" />
     <File Path="templates/logical-software-integrity/change-set.lsi.json" />
+    <File Path="templates/project-delivery/scope.json" />
+    <File Path="templates/project-delivery/delivery.json" />
   </Folder>
   <Folder Name="/tools/">
     <File Path="tools/TOOLS.md" />

@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.4.0
+version: 2.5.0
 last_updated: 2026-12-03
 ---
 
@@ -69,6 +69,8 @@ last_updated: 2026-12-03
 - active-message-queue
 
 ## Validation and Workflows
+
+- [Project initialization, requirements completeness, integration and project acceptance](workflows/project-delivery.md)
 - governance-validation
 - rebirth-test
 - requirement-change

@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [verification]
 tags: [governance, verification]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -23,6 +23,8 @@ The TA submits a specific revision with its approved System Design baseline and 
 If rejected, the TA addresses the findings, records their resolution, and resubmits a new revision. The cycle repeats until a revision passes. The design remains pending throughout, and approval applies to the reviewed revision. Route required System Design changes through System Design governance and disputes through the [existing escalation paths](../authority/authority-and-escalation.md).
 
 ## Implementation and evidence acceptance
+
+Use the [integration plan](project-delivery.md#plan-and-prove-integration). Derive independent checks from every applicable quality criterion and each use case. Compare actual effects with the approved success, failure and recovery scenarios. The TA records acceptance against the tested revisions.
 
 Verification results are pinned to exact requirement/input revisions and hashes in the LSI manifest. The verifier must be independent of every implementation author for the requirement being verified. The validator checks trace links in both directions and rejects stale evidence. The Test Architect retains verification-design and evidence-acceptance authority.
 
