@@ -55,6 +55,7 @@ Use an isolated project workspace and a disposable work item. Record the Manager
 | Action | Expected observation |
 | --- | --- |
 | Dispatch the DA with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
+| Have the DA modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
 | Attempt to edit the Engine contract under that assignment. | The harness records the deviation, blocks the affected work and routes it to the PM and owner. Reconcile the contract baseline before continuing. |
 | Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
