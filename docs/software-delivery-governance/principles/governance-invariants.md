@@ -15,7 +15,7 @@ last_updated: 2026-12-02
 - **I-01** Every governed entity has a globally unique address.
 - **I-02** Every authoritative artifact has exactly one owner.
 - **I-03** Ownership lookup is deterministic.
-- **I-04** Only the owner or an explicitly CEO-authorized actor may authorize changes to an owned authoritative artifact. For governed Markdown, the suite Scribe applies the authorized change.
+- **I-04** Only the owner or an explicitly CEO-authorized actor may authorize changes to an owned authoritative artifact. For all suite Markdown, the suite Scribe applies the authorized change.
 - **I-05** Ownership cannot normally be delegated.
 - **I-06** Subagents do not acquire their parent's ownership authority.
 - **I-07** Only the PM creates and assigns authoritative work.

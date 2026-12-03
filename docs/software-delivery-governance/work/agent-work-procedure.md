@@ -12,7 +12,7 @@ last_updated: 2026-12-02
 
 # Agent Work Procedure
 
-The application suite hosts its coding harness, all agent runtimes, and all project records. Its harness fulfills the PM role. Owners authorize governed Markdown updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
+The application suite hosts its coding harness, all agent runtimes, and all project records. Its harness fulfills the PM role. Owners authorize suite Markdown updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
 
 ## Define and assign
 

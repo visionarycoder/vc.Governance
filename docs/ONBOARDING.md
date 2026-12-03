@@ -40,7 +40,7 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 ## Start a consuming project
 
-The application suite hosts the agent harness, agent runtimes, and all project records in its own development environment. Before dispatch, start the suite’s [Scribe](software-delivery-governance/roles/scribe.md), establish its durable update queue, and register the suite paths for `status.md`, `fixes.md`, `surface.md`, and other governed Markdown. Route record creation and updates through the Scribe. Place independent PM observation in the suite environment outside the PM process and worker write authority.
+The application suite hosts the agent harness, agent runtimes, and all project records in its own development environment. Before dispatch, start the suite’s [Scribe](software-delivery-governance/roles/scribe.md), establish its durable update queue, and register the suite paths for `status.md`, `fixes.md`, `surface.md`, and other suite Markdown. Grant the Scribe exclusive write access across all suite Markdown paths, including files outside the documentation tree. Route Markdown creation, modification, rename, and deletion through its queue. Place independent PM observation in the suite environment outside the PM process and worker write authority.
 
 The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the AA-approved plan before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
 

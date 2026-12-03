@@ -16,7 +16,7 @@ last_updated: 2026-12-02
 
 `vc.Governance` is a documentation-and-tooling repository that defines how software is delivered under the Volatility-Based Decomposition (VBD) method. It is **process-only**: it contains no product code. It specifies who holds authority, how work and artifacts are governed, what standards implementations must meet, and provides tooling that keeps the Markdown knowledge base consistent.
 
-The application suite under development hosts its agents and all project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes governed Markdown updates authorized by their owners.
+The application suite under development hosts its agents and all project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes suite Markdown updates authorized by their owners.
 
 ## Agent harnesses
 
