@@ -6,7 +6,7 @@ owner: agent/ea
 status: active
 aliases: [enterprise-architect]
 tags: [enterprise-architect, governance, technology-stack]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -20,6 +20,6 @@ Do not resolve every possible technology gap in advance. A gap may remain undeci
 
 The SA follows EA guidance when creating the System Design. The AA follows it when creating Detailed Designs. Developers follow the resulting design and technology constraints during implementation. During code review, the EA validates that the implementation conforms to the approved technology decisions. This is a conformance review; it does not authorize component-level technology selections. A newly needed or conflicting technology choice follows the standard escalation path.
 
-The EA selects the suite’s [status record store](../artifacts/status-records.md) when an alternative to Markdown is needed and records the affected record types and text-view requirement in the technology decision.
+The EA selects the suite’s [status record store](../artifacts/status-records.md) when an alternative to the suite-local SQLite default is needed and records the affected record types and text-view requirement in the technology decision.
 
 The EA is the normal independent [System Design approver](../../the-method/system-design/design-validation.md#completion). Review the submitted revision without authoring it. The CEO handles reserved, conflicted and escalated decisions. This gate is separate from technology conformance during implementation review.

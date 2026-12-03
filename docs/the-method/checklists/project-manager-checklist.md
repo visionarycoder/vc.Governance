@@ -6,7 +6,7 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -24,6 +24,7 @@ last_updated: 2026-12-03
 - [ ] Affected artifact addresses are identified.
 - [ ] Ownership of affected artifacts is resolved deterministically.
 - [ ] Missing technical decisions are routed to the correct owner rather than decided by the PM.
+- [ ] Before increment start, confirm the affected AAs recorded the [Surface Area review](../../software-delivery-governance/workflows/implementation.md) against current inputs.
 
 ## Project Design
 
@@ -55,10 +56,12 @@ last_updated: 2026-12-03
 - [ ] Apply the [agent work procedure](../../software-delivery-governance/work/agent-work-procedure.md). Record authorized operations and baselines, bind the writer to its execution, and establish independent observation and a recovery route.
 
 - [ ] Work is assigned only after prerequisites are satisfied.
+- [ ] Schedule separate contract and service packages. Confirm [publication receipts](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) before service dispatch. Release eligible consumers to work in parallel. Keep real integration pending.
 - [ ] No two active work items may concurrently modify the same authoritative artifact.
 - [ ] Independent work is parallelized when useful.
 - [ ] Work ordering follows PO priorities, recorded scheduling constraints and dependencies. Resolve current registry ownership before granting work.
 - [ ] The PM has not altered the technical meaning of work during scheduling.
+- [ ] Apply [debt priorities](../../software-delivery-governance/workflows/clone-detection.md#technical-debt-priorities). Issue migration tickets only for SA-approved consumers after IFX acceptance, Surface Area confirmation and SA guidance.
 
 ## Messaging and Agent Health
 
@@ -85,7 +88,7 @@ last_updated: 2026-12-03
 - [ ] Test Developer work is accepted by the Test Architect.
 - [ ] Downstream work is reevaluated after relevant artifact revisions.
 - [ ] Change Set status reflects the actual state of its constituent work.
-- [ ] Work is closed only after acceptance.
+- [ ] Work is closed only after acceptance. Before increment closure, verify the [audited evidence](../../software-delivery-governance/workflows/clone-detection.md#increment-closure) and outstanding holds.
 
 ## Stop Conditions
 

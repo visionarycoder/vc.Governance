@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [status-records]
 tags: [governance, status, scribe]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -14,7 +14,7 @@ last_updated: 2026-12-03
 
 ## Select the authoritative store
 
-Markdown is the default. The EA records any alternative in the suite's [technology decision](../../the-method/templates/decision-records/technology-decision.md) following initial CEO direction. For each affected record type, specify one authoritative store and whether the suite requires a human-readable, grep-friendly text view. A status decision applies only to its stated scope. Findings and Surface Area entries retain their own locations.
+For new suites use suite-local SQLite by default for status, [Surface Area and corrective work](surface-area.md#corrections-and-publication). Agents query committed revisions. The Scribe publishes asynchronous Markdown views including `status.md`, `surface.md` and `fixes.md`. The EA records any alternative in the suite's [technology decision](../../the-method/templates/decision-records/technology-decision.md) following initial CEO direction. For each affected record type, specify one authoritative store and whether the suite requires a human-readable, grep-friendly text view. A status decision applies only to its stated scope. Existing suites retain their authoritative sources until migration.
 
 The suite hosts its agents and controls the records, permissions and recovery arrangements, including when a service hosts the data. The SA describes integration in System Design. The AA maps fields, identities, revisions and write behavior in Detailed Design. The PM controls work transitions and assignments. The [Scribe](../roles/scribe.md) is the sole agent writer for every status store and every suite Markdown file. Independent audit and supervisor event logs are separate from status records. Reconcile their status projections through the Scribe after recovery.
 
@@ -34,4 +34,4 @@ When switching stores, pause writes, reconcile pending requests, and verify the 
 
 ## Publish a text view
 
-When Markdown is authoritative, use the source directly. For a required export, the Scribe regenerates a read-only view from confirmed source revisions. Use one line per record, stable field names, deterministic ordering by address, and escaped embedded line breaks. Include the source address, ID and revision so readers can check freshness. Route edits to the authoritative record. If export fails, mark the view stale, notify the PM and retry the export from the source without replaying the successful status change.
+In SQLite commit the record, receipt and pending publication in one transaction. Track source and published revisions separately. Resume pending publications after restart and prevent older exports from replacing newer views. When Markdown is authoritative, use the source directly. For a required export, the Scribe regenerates a read-only view from confirmed source revisions. Use one line per record, stable field names, deterministic ordering by address, and escaped embedded line breaks. Include the source address, ID and revision so readers can check freshness. Route edits to the authoritative record. If export fails, mark the view stale, notify the PM and retry the export from the source without replaying the successful status change.

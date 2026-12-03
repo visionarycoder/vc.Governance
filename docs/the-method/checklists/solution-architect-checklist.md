@@ -6,7 +6,7 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -57,7 +57,7 @@ last_updated: 2026-12-03
 - [ ] Changed artifacts are identified by global address.
 - [ ] Impacted contracts are identified.
 - [ ] Impacted Surface Area entries are identified.
-- [ ] Impacted Application Architects are identified.
+- [ ] For [IFX reuse](../../software-delivery-governance/workflows/ifx-reuse-escalation.md), record the affected components and System Design impact. Issue migration guidance to their AAs only after verified IFX availability.
 - [ ] Test Architect impact is identified.
 - [ ] Downstream dependencies are identified.
 - [ ] Required Change Sets are identified or created through the governed process.

@@ -6,41 +6,24 @@ owner: agent/ceo
 status: active
 aliases: [ifx-reuse-escalation]
 tags: [governance, ifx, reuse, escalation, workflow]
-version: 1.2.0
-last_updated: 2026-11-27
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # IFX Reuse Escalation
 
-`DA finds match -> DA -> AA (read-only review) -> IFX AA (definition) -> PM (tickets) -> IFX DA (build) -> PM (migration tickets) -> source AA + DA (migrate existing code) -> PM (unblock + notify) -> originating DA (rescan Surface Area, leverage IFX)`.
+## Evaluate the match
 
-## Sequence
+A Developer who discovers a potential match during planning sends the evidence to the owning AA for read-only review. Reuse a suitable local implementation under the approved plan. Route shared candidates and independent [analyzer findings](clone-detection.md) to the suite-local IFX AA. Record why a match should be dismissed, handled locally or shared. A possible match alone never authorizes an extraction.
 
-1. A developer agent researching existing code through the [Surface Area](../artifacts/surface-area.md) finds a possible match with code already in the suite. [Clone detection](clone-detection.md) surfaces the same kind of match by comparing written code for duplicates.
-2. The DA escalates the possible match to its Application Architect through the documented pathway.
-3. The AA reviews the existing code, read-only, to determine whether it offers an opportunity to refactor and simplify the application suite.
-4. If the AA agrees, the AA sends a message to the IFX Application Architect with a description of the request.
-5. If the IFX AA agrees that the code can be refactored, the IFX AA defines the new reusable code.
-6. The originating DA is marked blocked and enters a zero-cost pause while it waits for the refactoring process to complete.
-7. The project manager creates the tickets and queues the work with the IFX developer agent, who builds the new reusable code.
-8. The project manager creates additional tickets for the source Application Architect and developer agent to update the existing originating code to use the new shared code in IFX.
-9. When the IFX build and the source migration are complete, the project manager removes the block on the originating DA.
-10. The DA does not notice the block being removed. The project manager notifies the DA to continue its effort.
-11. On resuming, the DA rescans the Surface Area, finds the shared code reference that matches its needs, and leverages the IFX code in place of creating something new, which would have been duplicated code.
+## Approve and deliver shared code
 
-## Rules
+1. The IFX AA proposes the reusable responsibility, existing sources and expected consumers to the SA. The SA approves or rejects the cross-component change, records the exact affected components, dependencies and migration constraints, and decides whether the System Design needs revision. Submit any revised System Design for independent [EA or CEO approval](../../the-method/system-design/design-validation.md#completion). An unchanged design needs a recorded rationale.
+2. For approved reuse the PM pauses dependent implementation, creates the IFX work package and arranges independent test work. Keep the source references and technical debt decision together. The PM cannot choose, add or remove consumers. Route scope changes back to the SA.
+3. The IFX AA owns the suite-local IFX Detailed Design and contracts. After SA conformance review and plan approval, the IFX Developer implements the shared capability. The TA defines regression coverage and independent Test Developers implement it. Complete verification and acceptance. Confirm that the accepted revision is available to consumers and discoverable in the authoritative [Surface Area](../artifacts/surface-area.md).
+4. **Only after step 3** may the SA issue migration guidance to affected component AAs. The PM then creates and dispatches migration tickets for exactly the approved components. Each AA owns its Detailed Design revisions and implementation plan review. The SA checks conformance. Component Developers migrate callers and remove redundant code under their assignments.
+5. Independently verify every migration, reconcile the Surface Area and close the linked debt only after all affected components are accounted for. The PM wakes dependent Developers after their prerequisites clear. They rescan the current Surface Area and use the accepted IFX implementation. Never leave an agent waiting on a dismissed match.
 
-- A zero-cost pause is the block state of a blocked agent. It is not an additional phase in the states of an agent.
-- The AA's review of existing code is read-only.
-- The project manager owns the execution flow of all tickets in this workflow and oversees all work efforts as the monitor.
-- If any agent fails to respond or times out, the project manager is responsible for how to restart the effort, per [agent recovery](../infrastructure/agent-recovery.md).
-- Adding or moving code into IFX remains an architectural decision owned by the IFX Application Architect, per [architecture and VBD boundaries](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md).
+## Scope
 
-## Related
-
-- [Surface Area](../artifacts/surface-area.md)
-- [Authority and Escalation](../authority/authority-and-escalation.md)
-- [Durable Context and Rehydration](../infrastructure/durable-context-and-rehydration.md)
-- [Project Manager](../roles/project-manager.md)
-- [Clone Detection](clone-detection.md)
-- [Implementation](implementation.md)
+The suite-local IFX under `src/ifx/` may consume the universal `vc.Ifx` library. Keep suite-specific behavior in the suite. Suite agents have read-only access to `vc.Governance`, `vc.Agentic` and `vc.Ifx`. A suite ticket cannot authorize upstream changes. Keep separate assignments, independent acceptance and [LSI evidence](../validation/logical-software-integrity.md) throughout.

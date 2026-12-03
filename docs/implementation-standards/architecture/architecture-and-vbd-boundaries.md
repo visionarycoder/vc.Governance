@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.3.0
-last_updated: 2026-12-02
+version: 1.4.0
+last_updated: 2026-12-03
 ---
 
 # Architecture and VBD Boundaries
@@ -41,7 +41,7 @@ The only permitted cross-component call patterns are:
 
 ## Internal structure
 
-Managers, Engines, and Access components follow the shared [component internal handler pattern](../../../the-method/project-design/service-implementation-handlers.md). Each component keeps its handler implementation types in its own `Internal/Handlers/` directory. The pattern standardizes placement, DI creation, and dispatch while preserving component-specific responsibilities.
+Managers, Engines, and Access components follow the shared [component internal handler pattern](../../the-method/project-design/service-implementation-handlers.md). Each component keeps its handler implementation types in its own `Internal/Handlers/` directory. The pattern standardizes placement, DI creation, and dispatch while preserving component-specific responsibilities.
 
 - Manager handlers coordinate Access and Engine calls. Their control flow uses `if/else` and loops; business rules and transformations belong in Engine handlers.
 - Engine handlers perform small, stateless business-rule or transformation steps.
@@ -49,7 +49,7 @@ Managers, Engines, and Access components follow the shared [component internal h
 - Handlers remain implementation details; they do not expand contracts or bypass the component hierarchy.
 - Component responses carry `Success`, `ErrorsCollection`, and `FaultsCollection`. `Success` is the operation outcome and is not inferred from collection emptiness.
 - Dependency injection and lifecycle rules must preserve component boundaries.
-- Adding or moving code into IFX is an architectural decision owned by the IFX Application Architect.
+- The IFX Application Architect owns the suite-local IFX design. The SA approves cross-component changes and identifies the affected components.
 
 ## Volatility ordering
 
@@ -59,7 +59,7 @@ The rate of change is highest in Clients and lowest in Access components: Client
 
 A Developer must not bypass a boundary to reuse convenient code. Escalate reuse or extraction needs to the owning Application Architect. Cross-component sharing requires an approved design and PM-orchestrated work.
 
-When a DA researching existing code finds a possible match with code already in the suite, the [IFX reuse-escalation](../../../software-delivery-governance/workflows/ifx-reuse-escalation.md) workflow applies: the originating DA waits in a zero-cost pause until the IFX build and the source migration are complete, and the PM notifies it to resume.
+For potential matches follow [IFX reuse escalation](../../software-delivery-governance/workflows/ifx-reuse-escalation.md). Pause dependent implementation for approved shared work. The PM wakes the DA after the prerequisites are satisfied.
 
 ## Stop conditions
 

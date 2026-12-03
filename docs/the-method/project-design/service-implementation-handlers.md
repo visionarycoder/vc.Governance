@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 aliases: [service-implementation-handlers, component-internal-handlers]
 tags: [components, handlers, implementation, vbd]
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-03
 ---
 
@@ -39,7 +39,7 @@ The AA defines component-local handler interfaces, mappings and failure behavior
 
 ## Surface Area and shared-code reuse
 
-Before writing a handler, inspect Surface Area and existing component code for a matching implementation or helper. Reuse suitable code inside its owning component. If multiple components need the same implementation, request the suite-local IFX Application Architect to assess and extract it into the application suite's IFX library. Follow the governed IFX reuse-escalation workflow; do not call another component's private handler or copy its implementation.
+Before writing a handler, inspect Surface Area and existing component code for a matching implementation or helper. Reuse suitable code inside its owning component. For potential cross-component reuse, request IFX AA assessment and SA scope approval through [IFX reuse escalation](../../software-delivery-governance/workflows/ifx-reuse-escalation.md). Never call or copy another component's private handler.
 
 ## Manager handlers
 

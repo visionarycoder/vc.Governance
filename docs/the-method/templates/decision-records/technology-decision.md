@@ -12,7 +12,7 @@ created: 2026-12-02
 approved:
 supersedes: []
 change-set:
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -58,7 +58,7 @@ Record framework/runtime major versions and technology selections (for example, 
 
 ## Status storage and output
 
-Markdown applies by default. For an alternative, complete a row per affected record type. Specify whether a searchable text view is required. The SA and AA document integration and field mappings in their respective designs.
+New suites default to local SQLite with asynchronous Markdown views for status, Surface Area and corrective work. Record alternatives per affected record type. Specify whether a searchable text view is required. The SA and AA document integration and field mappings in their respective designs.
 
 | Record type and suite scope | Authoritative store | Human-readable, grep-friendly text view required (yes/no) | Output requirements if yes |
 | --- | --- | --- | --- |

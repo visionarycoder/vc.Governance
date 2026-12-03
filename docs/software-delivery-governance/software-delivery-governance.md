@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.3.0
+version: 2.4.0
 last_updated: 2026-12-03
 ---
 
@@ -16,7 +16,7 @@ last_updated: 2026-12-03
 > Defines authority, ownership, orchestration, artifact governance, communication, validation, recovery, and delivery workflows for the software delivery system.
 
 ## Principles
-- core-principles
+- [Core principles](principles/core-principles.md)
 - governance-invariants
 
 ## Roles
@@ -56,7 +56,7 @@ last_updated: 2026-12-03
 - change-sets
 - decision-records
 - provenance-and-dependency-graph
-- surface-area
+- [Surface Area and corrective work](artifacts/surface-area.md)
 
 ## Work and Messaging
 - work-items
@@ -72,10 +72,10 @@ last_updated: 2026-12-03
 - governance-validation
 - rebirth-test
 - requirement-change
-- implementation
-- cross-component-reuse
-- ifx-reuse-escalation
-- clone-detection
+- [Minimum implementation and plan evidence](workflows/implementation.md)
+- [Cross-component reuse](workflows/cross-component-reuse.md)
+- [IFX reuse escalation](workflows/ifx-reuse-escalation.md)
+- [Duplicate analysis, debt priorities and increment closure](workflows/clone-detection.md)
 - verification
 - release
 - production-feedback

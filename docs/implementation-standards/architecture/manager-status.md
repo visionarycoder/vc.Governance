@@ -6,13 +6,13 @@ owner: agent/sa
 status: active
 tags: [manager-status, implementation, standards]
 aliases: [manager-status]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
 # Manager Status Tracker
 
-Track every Manager in the boundary map using the suite’s [authoritative status records](../../software-delivery-governance/artifacts/status-records.md). The default Markdown layout uses one row per Manager in `docs/plan/status.md`. The example below shows the visible fields. Use the file revision and resolve each ID under `status/manager/`.
+Track every Manager in the boundary map using the suite’s [authoritative status records](../../software-delivery-governance/artifacts/status-records.md). The Scribe publishes one row per Manager in `docs/plan/status.md` by default. Resolve each ID under `status/manager/` and use its authoritative revision. Use the file revision only when Markdown is the selected source.
 
 ```markdown
 | ID | State | Assignee | Updated | Notes |
