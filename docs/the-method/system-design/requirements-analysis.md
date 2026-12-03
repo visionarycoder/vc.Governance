@@ -5,8 +5,8 @@ tags: [analysis, design, method/system-design, requirements, requirements-analys
 address: method/system-design/requirements-analysis
 owner: agent/sa
 status: active
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 # Requirements Analysis
 
@@ -21,7 +21,7 @@ Understand the required behavior and expose architectural pressure without conve
 3. Identify required externally observable behavior.
 4. Identify constraints, quality attributes, integrations, and dependencies explicitly stated by authoritative artifacts.
 5. Identify ambiguity or conflict. Escalate requirement questions to the Product Owner rather than reinterpret them.
-6. Establish or update the basic project ontology from approved requirements and stakeholder terms. The PO owns business definitions and meaning; record synonyms, prohibited aliases, and unresolved terms.
+6. Reference approved [ontology](../ontology.md) entries by revision. Submit gaps, conflicts and suggested terminology through the PM for PO decision. Pause only analysis that depends on unresolved meaning.
 7. Record which existing components, contracts, and Surface entries may be affected.
 8. Continue to volatility-analysis.
 

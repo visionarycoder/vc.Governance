@@ -6,7 +6,7 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -17,6 +17,8 @@ last_updated: 2026-12-03
 
 ## Intake
 
+- [ ] At startup, assign the [ontology work package](../ontology.md#initial-work-package) to the PO alongside requirements gathering.
+- [ ] Track new proposals, PO dispositions, Scribe receipts and affected dependencies. Keep unrelated work moving.
 - [ ] The triggering requirement, design, decision, or Change Set is authoritative.
 - [ ] The requested outcome is clear.
 - [ ] Affected artifact addresses are identified.

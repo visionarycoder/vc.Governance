@@ -5,8 +5,8 @@ tags: [architecture, design, method/system-design, solution-architect, system, s
 address: method/system-design
 owner: agent/sa
 status: active
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 # System Design
 
@@ -16,18 +16,18 @@ last_updated: 2026-12-02
 ## Inputs
 
 - Approved requirements owned by the Product Owner.
-- Basic project ontology established during requirements gathering.
+- PO-approved [ontology](../ontology.md) entries for the behavior in scope.
 - Applicable EA technology guidance and any recorded suite-specific technology decisions.
 - Existing System Design.
 - Existing component contracts and Surface Area.
-- Current ontology and architectural decisions.
+- Current architectural decisions.
 
 ## Process
 
 1. requirements-analysis, including a basic project ontology
 2. volatility-analysis
 3. identify technology constraints from applicable EA guidance; raise a missing choice to the EA only when the design needs it
-4. refine ontology terms and relationships needed for component responsibilities and contracts; route business-meaning changes to the PO
+4. apply approved terms and relationships to component responsibilities and contracts. Submit proposed ontology changes through the PM for PO decision
 5. decomposition
 6. structure, including component boundaries and the internal-handler approach
 7. composition
@@ -35,7 +35,7 @@ last_updated: 2026-12-02
 
 ## Outputs
 
-- Updated System Design and project ontology.
+- Updated System Design referencing approved ontology revisions and any outstanding proposals.
 - Component boundaries and responsibilities.
 - Required component interactions.
 - System-level constraints and quality requirements.

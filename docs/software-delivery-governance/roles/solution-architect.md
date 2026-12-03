@@ -6,11 +6,13 @@ owner: agent/sa
 status: active
 aliases: [solution-architect]
 tags: [governance, solution-architect]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
 # Solution Architect
+
+The SA consumes the [PO-owned ontology](../../the-method/ontology.md) and submits proposed changes through the PM. System Design authority grants no ontology editing or approval rights.
 
 The SA owns technical implementation of the suite: System Design, architecture, development standards, code-quality definitions, quality attributes, technical governance, design approvals, and escalated technical conflicts. The TA reports to the SA.
 
