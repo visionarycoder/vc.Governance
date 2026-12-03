@@ -22,6 +22,8 @@ The application suite under development hosts its agents and controls its projec
 
 Check the [Surface Area and justify new code](docs/software-delivery-governance/workflows/implementation.md) before implementation. Follow [IFX reuse escalation](docs/software-delivery-governance/workflows/ifx-reuse-escalation.md) and [technical debt priorities](docs/software-delivery-governance/workflows/clone-detection.md) through independent increment review.
 
+Publish each [component contract](docs/implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) before service implementation so consumers can develop in parallel with the provider.
+
 Before suite delivery, apply the [runtime enforcement contract](docs/software-delivery-governance/work/agent-work-procedure.md#runtime-enforcement), adopt the [recovery defaults](docs/software-delivery-governance/infrastructure/agent-recovery.md#recovery-policy) and complete the [qualification exercises](docs/ONBOARDING.md#exercise-the-configured-harness).
 
 ## Agent harnesses

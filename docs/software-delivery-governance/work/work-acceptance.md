@@ -14,6 +14,8 @@ last_updated: 2026-12-03
 
 The executing agent reports readiness; the correct authority accepts the result; the PM closes the work. Dev work is complete when assigned requirements are correctly implemented, required unit tests exist, and all associated unit tests pass. Require [independent System Design approval](../../the-method/system-design/design-validation.md#completion) before the SA accepts AA Detailed Design conformance.
 
+Accept a [contract-only work item](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) on its approved scope and independent contract evidence. Confirm publication before dependent work. A contract receipt does not close service, integration or product acceptance. Require the actual provider and consumer revisions for the integration decision.
+
 ## Code review and acceptance
 
 - The PO validates that the reviewed implementation supports the approved use cases and feature requirements.

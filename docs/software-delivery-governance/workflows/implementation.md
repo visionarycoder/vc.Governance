@@ -42,4 +42,6 @@ The AA, TA or DevOps Architect checks the answers for their discipline against t
 
 ## Delivery
 
+For components follow [contract-first sequencing](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation). Publish the independently verified contract before service implementation. Start consumers against their approved published dependencies without waiting for the provider service.
+
 The PM binds the approved LSI manifest and input revisions to the Change Set. Apply the [mandatory LSI gates](../validation/logical-software-integrity.md#mandatory-development-gates) throughout. Independent Test Developers implement TA-defined tests and the TA accepts verification evidence. Run [duplicate analysis and debt review](clone-detection.md) on the completed candidate. Invalidate dependent checkpoints on changed inputs and require reassignment before resumption.

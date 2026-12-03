@@ -56,6 +56,7 @@ last_updated: 2026-12-03
 - [ ] Apply the [agent work procedure](../../software-delivery-governance/work/agent-work-procedure.md). Record authorized operations and baselines, bind the writer to its execution, and establish independent observation and a recovery route.
 
 - [ ] Work is assigned only after prerequisites are satisfied.
+- [ ] Schedule separate contract and service packages. Confirm [publication receipts](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) before service dispatch. Release eligible consumers to work in parallel. Keep real integration pending.
 - [ ] No two active work items may concurrently modify the same authoritative artifact.
 - [ ] Independent work is parallelized when useful.
 - [ ] Work ordering follows PO priorities, recorded scheduling constraints and dependencies. Resolve current registry ownership before granting work.

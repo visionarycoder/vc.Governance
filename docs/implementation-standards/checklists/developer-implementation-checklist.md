@@ -21,6 +21,7 @@ last_updated: 2026-12-03
 - [ ] Before planning and on resumption, check the component, Surface Area, suite-local IFX and read-only `vc.Ifx`. Record the [five plan answers](../../software-delivery-governance/workflows/implementation.md#plan-evidence).
 - [ ] Read applicable EA technology guidance and the AA Detailed Design.
 - [ ] Obtain AA review and approval of the implementation plan before writing code.
+- [ ] Implement the assigned Contract first. Before Service work, verify the published revisions and digests for the owned and consumed contracts. Keep consumer references independent of provider service projects.
 - [ ] Confirm that no parallel work modifies the same authoritative artifact.
 
 ## During implementation

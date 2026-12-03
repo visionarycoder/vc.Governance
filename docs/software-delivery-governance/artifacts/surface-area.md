@@ -16,7 +16,7 @@ The Surface Area exposes addressable discoverability entries such as `surface/cu
 
 ## Reuse review
 
-For each capability capture its stable address, owning component, responsibility, ontology terms, visibility, contract, inputs and outputs, dependencies, source symbol, revision and work item. Distinguish planned, in-progress, available, deprecated and retired capabilities. Link reuse candidates and replacements. Include internal handlers and helpers for discovery while preserving access boundaries. A planned capability remains a dependency until accepted.
+For each capability capture its stable address, owning component, responsibility, ontology terms, visibility, contract, inputs and outputs, dependencies, source symbol, revision and work item. Distinguish planned, in-progress, available, deprecated and retired capabilities. Link reuse candidates and replacements. Include internal handlers and helpers for discovery while preserving access boundaries. Track [contract publication](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) and service readiness independently. A published contract can satisfy a development dependency while the service remains in progress. Keep runtime availability and integration acceptance pending until independently verified.
 
 The owning AA keeps entries current through the Scribe as work is planned, accepted, moved or removed. Check actual source and dependencies against the recorded revisions. Reconcile stale or missing entries before relying on them. Use the [increment and implementation reviews](../workflows/implementation.md) on startup and revisit changed entries when work resumes.
 

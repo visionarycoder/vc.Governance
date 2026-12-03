@@ -12,7 +12,7 @@ last_updated: 2026-12-03
 
 # Definition of Done
 
-Developer implementation is ready for acceptance only when:
+Apply these checks to the assigned deliverable. For a [contract-only package](../architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation), verify independent build and consumption. Record publication separately and leave service and integration obligations open.
 
 - [ ] The assigned requirement is correctly implemented.
 - [ ] The approved Detailed Design and contracts are respected.
