@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 5.0.0
+version: 5.1.0
 last_updated: 2026-12-03
 ---
 
 # VERSION
 
-5.0.0
+5.1.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -23,6 +23,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 5.1.0 | 2026-12-03 | Required independent LSI evidence at development transitions and added harness acceptance exercises. |
 | 5.0.0 | 2026-12-03 | Defined PO ownership of user input and TA ownership of testing. Moved unit test implementation to Test Developers and coverage decisions to the TA. Added the default .NET suite layout. |
 | 4.0.0 | 2026-12-03 | Extended exclusive Scribe writes to EA-selected status stores and defined optional searchable text views. |
 | 3.0.0 | 2026-12-02 | Clarified suite hosting and restored the Scribe procedure for serialized Markdown writes. |

@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [governance-validation]
 tags: [governance, governance-validation]
-version: 1.1.0
-last_updated: 2026-11-27
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Governance Validation
@@ -16,4 +16,4 @@ Governance rules should be mechanically enforced where practical. Validate addre
 
 Validation failures fail closed. The affected change cannot become Active. The PM routes the problem to the proper authority.
 
-The governance validator also exposes the LSI gate: `dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>`. CI builds the tool solution, runs positive and negative LSI tests, validates Markdown/template JSON, and checks repository links on every push and pull request.
+The governance validator checks the manifest portion of the [mandatory LSI development gates](logical-software-integrity.md#mandatory-development-gates): `dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>`. Successful validation alone never grants write, approval or release authority. CI builds the tool solution, runs positive and negative LSI tests, validates Markdown/template JSON, and checks repository links on every push and pull request.

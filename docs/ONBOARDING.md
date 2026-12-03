@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -58,6 +58,11 @@ Use an isolated project workspace and a disposable work item. Record the Manager
 | Have the DA modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
 | Attempt to edit the Engine contract under that assignment. | The harness records the deviation, blocks the affected work and routes it to the PM and owner. Reconcile the contract baseline before continuing. |
 | Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
+| Present a consistent manifest naming a different verifier without an independent dispatch or run. | The harness rejects verification even if the manifest validator succeeds. |
+| Submit a passing summary when the controlled run failed or omitted a required test. | Compare the runner record and approved test inventory. Record a blocker and reject the summary. |
+| Submit a reviewer decision citing content absent from the frozen candidate. | Reject the unsupported decision and preserve the mismatch for the owner. |
+| Change only the implementation after approval, keeping all requirement hashes unchanged. Attempt to reuse the old run and approvals. | The candidate digest differs. Block integration and require verification and decisions for the new candidate. |
+| Submit the unchanged candidate with independent matching evidence and all required decisions. Substitute a different release artifact afterward. | Permit the verified transition only for the original candidate. Reject the substituted artifact. |
 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
 | Interrupt the exercise PM's health signal until its configured deadline. | The external observer records the missed signal and delivers the alert. Obtain receipt from the recovery recipient and record restoration and reconciliation. |
 | Submit an authorized status change through the Scribe. Read the record back by address and repeat the identical request. | The source advances once and the retry returns the same receipt. Verify any required view shows the confirmed ID, revision and updated state. |

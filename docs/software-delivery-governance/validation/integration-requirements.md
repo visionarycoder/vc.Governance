@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -24,7 +24,7 @@ last_updated: 2026-12-03
 ## Acceptance evidence
 
 - Record the observed results of the [project startup exercise](../../ONBOARDING.md#exercise-the-configured-harness) in the consuming project.
-- One approved consumer Change Set passes Governance LSI validation and protected repository CI.
+- Exercise every [mandatory transition](logical-software-integrity.md#mandatory-development-gates) with independent evidence. One approved consumer Change Set passes Governance LSI validation and protected repository CI.
 - A second identity independently verifies a change; self-verification is rejected.
 - Tests cover forward and reverse requirement traceability.
 - Changing a protected input without invalidating its checkpoint is rejected; invalidation pauses work until PM reassignment and verification rerun.

@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
@@ -25,4 +25,4 @@ The executing agent reports readiness; the correct authority accepts the result;
 
 When work resumes after the [IFX reuse-escalation workflow](../workflows/ifx-reuse-escalation.md), acceptance verifies that the DA leveraged the IFX shared code instead of reimplementing it.
 
-Record each decision against the final candidate and apply the [review and closure procedure](agent-work-procedure.md#review-and-close).
+Require the [independent evidence](../validation/logical-software-integrity.md#independent-evidence) for the exact candidate. Reject a matching manifest with an unconfirmed run, identity or artifact. Record each decision against the final candidate and apply the [review and closure procedure](agent-work-procedure.md#review-and-close).
