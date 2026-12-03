@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [developer-implementation-checklist, implementation, standards]
 aliases: [developer-implementation-checklist]
-version: 1.2.0
-last_updated: 2026-12-01
+version: 1.3.0
+last_updated: 2026-12-02
 ---
 
 # Developer Implementation Checklist
@@ -35,6 +35,8 @@ last_updated: 2026-12-01
 - [ ] Stop and message the AA when the design is insufficient or conflicting.
 
 ## Before ready-for-review
+
+- [ ] Submit the actual candidate and reference the [approved plan and assignment](../../software-delivery-governance/work/agent-work-procedure.md). Report scope mismatches to the PM.
 
 - [ ] Build succeeds.
 - [ ] Analyzers and formatting checks pass.

@@ -6,13 +6,15 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.1.0
-last_updated: 2026-12-01
+version: 1.2.0
+last_updated: 2026-12-02
 ---
 
 # Application Architect Review Checklist
 
 ## Design compliance
+
+- [ ] Record the applicable [component handler checks](../../software-delivery-governance/work/agent-work-procedure.md#review-and-close) against the reviewed revision and changed code.
 
 - [ ] The implementation satisfies the assigned requirement.
 - [ ] The component Detailed Design is respected.

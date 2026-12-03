@@ -1,0 +1,54 @@
+---
+title: Agent Work Procedure
+address: governance/work/agent-work-procedure
+type: governance
+owner: agent/ceo
+status: active
+aliases: [agent-work-procedure]
+tags: [governance, work, acceptance]
+version: 1.0.0
+last_updated: 2026-12-02
+---
+
+# Agent Work Procedure
+
+The consuming project's coding harness fulfills the PM role. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
+
+## Define and assign
+
+Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent, current runtime, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and exact paths or unambiguous bounded locations. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve ownership and overlapping assignments before granting write access.
+
+Assign a unique execution identifier for this assignment. The harness binds the persistent agent address, runtime identity, parent, execution identifier, and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
+
+## Authorize implementation
+
+An assigned Developer may inspect the Surface Area, read existing code, and prepare a plan. Keep planning artifacts separate from permission to write implementation artifacts. Record the AA's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the AA approves the revised plan, and the PM records any revised assignment before resumption.
+
+## Observe work and reconcile scope
+
+At each consequential action, the harness checks the active assignment, execution identifier, ownership, and permitted operation. Record the work item, actor, runtime, parent where applicable, operation, target, time, outcome, and associated revision or evidence reference. Cover artifact writes, delegation, approvals, external side effects, rejected attempts, and lifecycle transitions. The harness maintains this record outside the worker's write authority.
+
+At review submission and again before closure, compare the starting baseline with the actual candidate independently of the worker's change list. Include added, modified, deleted, renamed, and newly created untracked deliverables. Check both ends of a rename and reconcile observed external actions with their authorization. Preserve the observed changes and report any mismatch as a blocker to the PM and affected owner. Pause the affected work until its disposition is recorded and the candidate is reconciled again. For example, a Manager assignment that changes an Engine contract requires the Engine contract owner's decision and a revised assignment before that change can be accepted.
+
+If the consuming harness cannot mediate or independently observe a required action, or cannot durably record it, suspend that capability and block the affected work. Before dispatch, establish a health signal and a missed-signal deadline observed outside the PM runtime, with a route to the CEO or designated recovery operator. Loss of PM oversight or evidence integrity must surface through that route even when the PM cannot send a message. Record the gap, reconcile the last trustworthy baseline with actual state, and obtain the responsible owner's disposition before resuming.
+
+## Pause, recover, and reassign
+
+Maintain one active writer for each assignment and sequence concurrent modifications to the same authoritative artifact. On pause, reassignment, or recovery, invalidate the prior execution identifier before granting another writer access. Check the identifier at the point a write or decision takes effect, including queued results. Reject late writes from a superseded runtime and record the rejection. The PM reconciles in-flight actions and discrepancies before issuing a new identifier. The replacement retains the persistent agent address and contributor history. An unresolved external action stays blocked until the actual outcome is established.
+
+## Review and close
+
+At Ready for Review, freeze the candidate revision or content digest and the applicable input revisions. Verify each reviewer's role against the assignment. For independent review, compare the reviewer and its delegation lineage with the contributors to the reviewed work. Reject self-review, review by a contributing subagent, or review delegated back to the producing agent. A restart preserves the contributor relationship. A shared PM dispatcher may schedule independent roles.
+
+For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA accepts verification evidence. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
+
+The AA identifies which standards apply to the changed components. For Manager, Engine, or Access code, check handler placement and DI, Manager orchestration, Engine rule steps, Access type routing and resource ownership, contract vocabulary, and the meaning of Success when faults occur. Record findings against the affected code and a disposition for each applicable check.
+
+Only the designated authorities accept their areas. The PM closes the work after independently reconciling scope, confirming the applicable LSI gate is verified, collecting all required approvals for the candidate, and confirming resolution of blocking findings. A rejection, missing evidence, or stale approval keeps the item open. If the candidate changes, reopen affected reviews and verification. Each still-applicable reviewer must explicitly reaffirm or replace its decision against the final candidate. Preserve prior decisions and the reason work resumed.
+
+## Related guidance
+
+- [Work acceptance](work-acceptance.md)
+- [Logical Software Integrity](../validation/logical-software-integrity.md)
+- [Authority and escalation](../authority/authority-and-escalation.md)
+- [Component internal handler pattern](../../the-method/project-design/service-implementation-handlers.md)

@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.1.1
+version: 1.2.0
 last_updated: 2026-12-02
 ---
 
@@ -73,3 +73,5 @@ The PM owns assignment, manifest association, pause/resume, and Change Set seque
 LSI is carried by the Change Set and provenance/revision model, uses existing verification roles and workflows, records syndromes through owned artifacts and decisions, and treats checkpoints as disposable derived state under [durable context and rehydration](../infrastructure/durable-context-and-rehydration.md). It creates no parallel role, approval ladder, work queue, or decomposition.
 
 See [required integrations](integration-requirements.md) for follow-up contracts in `vc.Agentic` and `vc.Ifx`.
+
+The consuming harness checks observed scope, contributor independence, and role decisions under the [agent work procedure](../work/agent-work-procedure.md). A successful manifest validation supplies one input to that closure decision.

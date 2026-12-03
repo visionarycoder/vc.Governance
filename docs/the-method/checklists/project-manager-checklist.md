@@ -6,8 +6,8 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.1.0
-last_updated: 2026-11-27
+version: 1.2.0
+last_updated: 2026-12-02
 ---
 
 # Project Manager Checklist
@@ -50,6 +50,8 @@ last_updated: 2026-11-27
 
 ## Assignment and Sequencing
 
+- [ ] Apply the [agent work procedure](../../software-delivery-governance/work/agent-work-procedure.md). Record authorized operations and baselines, bind the writer to its execution, and establish independent observation and a recovery route.
+
 - [ ] Work is assigned only after prerequisites are satisfied.
 - [ ] No two active work items may concurrently modify the same authoritative artifact.
 - [ ] Independent work is parallelized when useful.
@@ -71,6 +73,8 @@ last_updated: 2026-11-27
 - [ ] A resumed DA rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
 
 ## Acceptance and Completion
+
+- [ ] Reconcile the actual candidate with the assignment. Record contributor independence, current decisions from every required authority, and dispositions of blocking findings.
 
 - [ ] The executing agent has reported the work ready.
 - [ ] The designated authority has accepted the result.

@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.1.0
+version: 2.2.0
 last_updated: 2026-12-02
 ---
 
 # VERSION
 
-2.1.0
+2.2.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -23,6 +23,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.2.0 | 2026-12-02 | Added the agent work procedure and revision-specific acceptance record. |
 | 2.1.0 | 2026-12-02 | Defined component-internal handler placement and role responsibilities, handler DI dispatch, outcome responses, and project ontology creation/refinement. |
 | 2.0.0 | 2026-12-02 | Added Enterprise Architect authority for CEO-directed suite technology decisions, deferred technology gaps, package major-version guidance, an EA-owned technology decision record, technology-conformance code review, and handoff/escalation timing. |
 | 1.11.0 | 2026-11-27 | Logical Software Integrity gates, validator, tests, and CI enforcement; removed stale application-specific cross-repository build dependencies. |
