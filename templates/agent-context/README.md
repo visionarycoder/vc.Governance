@@ -2,15 +2,15 @@
 title: Agent Context Templates
 address: governance/templates/agent-context
 owner: agent/pm
-version: 1.5.0
-last_updated: 2026-11-24
+version: 1.6.0
+last_updated: 2026-12-02
 ---
 
 # Agent Context Templates
 
 Blank, non-normative starting shapes for an agent's durable context, as described in [durable context and rehydration](../../docs/software-delivery-governance/infrastructure/durable-context-and-rehydration.md).
 
-These files are **templates only**. Real logs, manifests, and checkpoints are runtime state, stay outside this repository, and are stored per agent address (for example `state/agent/sa/`).
+These files are **templates only**. Real logs, manifests, and checkpoints are runtime state, are hosted by the application suite, and are stored per agent address (for example `state/agent/sa/`).
 
 | File | Use |
 |------|-----|

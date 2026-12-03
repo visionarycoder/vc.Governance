@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [durable-context-and-rehydration]
 tags: [context-management, durable-context, governance, rehydration]
-version: 1.0.0
-last_updated: 2026-11-24
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # Durable Context and Rehydration
@@ -21,7 +21,7 @@ An agent's durable context is stored under its address so that any replacement r
 3. **Addressable.** Durable context is located by address through [address resolution](address-resolution.md). Agents never depend on storage paths. Entries reference other things by address only.
 4. **Ownership of writes.** Only the owning agent appends to its log. The PM may additionally append `recovery` events. No other agent writes to it.
 5. **Tamper evidence.** Each entry carries a hash of its predecessor. A broken chain is a governance incident and escalates to the PM, and recovery falls back to Rebuild.
-6. **Retained outside the repository.** Event logs, manifests, and checkpoints are runtime state and are not committed to the governance repository. Governance artifacts remain in git. A checkpoint hash may be committed as a tamper anchor.
+6. **Retained by the application suite.** The suite hosts per-agent event logs, manifests, and checkpoints in its own durable runtime storage. Its repository holds the suite’s governed Markdown and may carry a checkpoint hash as a tamper anchor.
 7. **Mechanism is implementation-defined.** Governance mandates the properties above, not a storage backend, format, or runtime. JSONL is the reference format.
 
 ## What must be durable

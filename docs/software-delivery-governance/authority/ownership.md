@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [ownership]
 tags: [governance, ownership]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-02
 ---
 
 # Ownership
@@ -20,3 +20,5 @@ owner(artifact-address) -> agent-address
 ```
 
 Ownership cannot be delegated by an agent. The CEO may explicitly delegate authority through a durable decision. An owner may use subagents, but remains accountable and retains ownership authority.
+
+For governed Markdown, the owner authorizes the content and the suite [Scribe](../roles/scribe.md) performs the write. Preserve both identities in the record of the change.
