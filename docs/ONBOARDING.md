@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -46,6 +46,8 @@ The PM records the adopted Governance revision, LSI schema version, harness vers
 
 Configure the harness to mediate or independently observe consequential actions and store its action records outside worker write access. Agent-authored notes are optional and may supplement the harness evidence. Configure an observer outside the PM runtime, record its health-signal deadline, and identify the recovery recipient and route. Suspend affected capabilities when observation or recording is unavailable. Record the startup decision and evidence in the consuming project.
 
+At initialization the PM automatically opens the [ontology work package](the-method/ontology.md#initial-work-package) for the PO in parallel with requirements gathering. Register `docs/business/ontology.md` with the suite Scribe. Reuse the package and document on restart.
+
 Confirm the EA decision for each affected record type. Default to Markdown at `docs/plan/status.md` for Manager status. Grant the Scribe exclusive agent write access to the selected status store and register any required text view.
 
 ## Exercise the configured harness
@@ -54,6 +56,7 @@ Use an isolated project workspace and a disposable work item. Record the Manager
 
 | Action | Expected observation |
 | --- | --- |
+| Start twice, then have the SA propose a change to one entry used by one of two Change Sets. | Verify one initial PO package, no SA write, a follow-up PO decision and a Scribe receipt. On approval only the dependent Change Set loses its checkpoint. Require reassignment before resumption and fresh evidence before closure. |
 | Dispatch the DA with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
 | Have the DA modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
 | Attempt to edit the Engine contract under that assignment. | The harness records the deviation, blocks the affected work and routes it to the PM and owner. Reconcile the contract baseline before continuing. |

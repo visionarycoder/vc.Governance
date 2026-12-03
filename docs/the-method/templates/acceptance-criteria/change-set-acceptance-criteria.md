@@ -5,8 +5,8 @@ type: template
 owner: agent/pm
 aliases: [change-set-acceptance-criteria]
 tags: [acceptance, change-set-acceptance-criteria, criteria]
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Change Set Acceptance Criteria
@@ -28,7 +28,7 @@ last_updated: 2026-12-02
 - [ ] Required work items were created and completed.
 - [ ] Downstream work was reevaluated after relevant revision changes.
 - [ ] All references resolve.
-- [ ] Alias and ontology updates are complete when names changed.
+- [ ] Referenced ontology entries have PO approval and current revision hashes. Changes to meanings, relationships, aliases or rules have been traced to affected consumers and reverified.
 - [ ] Required decision records exist.
 - [ ] Governance validation passes.
 

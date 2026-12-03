@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
@@ -72,6 +72,12 @@ address@revision:lowercase-sha256\n
 ```
 
 The checkpoint fingerprint is `sha256:<hex>` over the concatenated lines. If it differs from current inputs while state is `valid`, validation fails. When an input changes, the PM marks dependent checkpoints `invalidated`, records affected work/evidence, pauses that work, and issues a revised assignment before resumption. Verification evidence is rerun against the revised baseline.
+
+## Ontology dependencies
+
+Record each approved [ontology](../../the-method/ontology.md) entry needed by the Change Set as a protected input with its stable address, revision and SHA-256 digest of the authoritative entry revision. Include referenced rules and relationships used by the decision. Hash the exact stored UTF-8 entry bytes, excluding unrelated entries. Keep the requirement's own input and record `depends-on` links from consumers to entries in the [dependency graph](../artifacts/provenance-and-dependency-graph.md). Reconcile reverse links against the authoritative references.
+
+When the PO approves a change, the PM follows direct and transitive dependencies through requirements, designs, contracts, implementation and tests. Pause affected work, invalidate its checkpoints, reviews and verification evidence, and route impact analysis to the respective owners. Pin the new revisions and reassign before work resumes. Require fresh affected reviews and verification before closure. Unrelated entries retain their revisions and unrelated work continues. An unapproved proposal cannot replace an approved input.
 
 ## Syndromes and bounded correction
 
