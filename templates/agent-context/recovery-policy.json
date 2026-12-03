@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "workerHeartbeatSeconds": 60,
+  "missedHeartbeatThreshold": 3,
+  "firstNudgeSeconds": 180,
+  "secondNudgeSeconds": 300,
+  "workerRecoverySeconds": 600,
+  "maxWorkerRecoveryAttempts": 3,
+  "pmHeartbeatSeconds": 30,
+  "pmRecoverySeconds": 120,
+  "auditorHeartbeatSeconds": 30,
+  "maxSupervisorRecoveryAttempts": 3
+}

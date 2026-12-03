@@ -47,6 +47,7 @@
     <File Path="templates/agent-context/manifest.json" />
     <File Path="templates/agent-context/event.jsonl" />
     <File Path="templates/agent-context/checkpoint.json" />
+    <File Path="templates/agent-context/recovery-policy.json" />
     <File Path="templates/logical-software-integrity/change-set.lsi.json" />
   </Folder>
   <Folder Name="/tools/">

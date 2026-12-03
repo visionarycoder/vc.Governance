@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.2.0
+version: 2.3.0
 last_updated: 2026-12-03
 ---
 
@@ -87,5 +87,6 @@ last_updated: 2026-12-03
 
 ## Integrity
 
+- [Runtime enforcement](work/agent-work-procedure.md#runtime-enforcement), [recovery configuration](infrastructure/agent-recovery.md#recovery-policy) and [operational qualification](validation/integration-requirements.md#qualification-evidence) govern suite readiness.
 - [Logical Software Integrity](validation/logical-software-integrity.md) defines machine-enforceable Change Set gates.
 - [LSI integration requirements](validation/integration-requirements.md) records follow-up contracts for `vc.Agentic` and `vc.Ifx`.

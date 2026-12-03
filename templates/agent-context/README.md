@@ -2,18 +2,19 @@
 title: Agent Context Templates
 address: governance/templates/agent-context
 owner: agent/pm
-version: 1.6.0
-last_updated: 2026-12-02
+version: 1.7.0
+last_updated: 2026-12-03
 ---
 
 # Agent Context Templates
 
 Blank, non-normative starting shapes for an agent's durable context, as described in [durable context and rehydration](../../docs/software-delivery-governance/infrastructure/durable-context-and-rehydration.md).
 
-These files are **templates only**. Real logs, manifests, and checkpoints are runtime state, are hosted by the application suite, and are stored per agent address (for example `state/agent/sa/`).
+The context examples are templates. The recovery policy supplies approved defaults for suite adoption. Real logs, manifests, and checkpoints are runtime state, are hosted by the application suite, and are stored per agent address (for example `state/agent/sa/`).
 
 | File | Use |
 |------|-----|
+| [recovery-policy.json](recovery-policy.json) | Default thresholds and retry limits for [agent recovery](../../docs/software-delivery-governance/infrastructure/agent-recovery.md#recovery-policy). |
 | `manifest.json` | Identity snapshot for a new agent address. A cache that can always be rebuilt from the log. |
 | `event.jsonl` | One example event per type. Real logs are append-only, one JSON object per line. |
 | `checkpoint.json` | Derived snapshot at a given event sequence. Disposable. |

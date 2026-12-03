@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -15,6 +15,20 @@ last_updated: 2026-12-03
 The application suite hosts its coding harness and agent runtimes and controls the authoritative project records. Its harness fulfills the PM role. Owners authorize suite Markdown and [status record](../artifacts/status-records.md) updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
 
 Apply the [mandatory LSI development gates](../validation/logical-software-integrity.md#mandatory-development-gates) before enabling writes, accepting a candidate, integrating, closing or releasing work. A worker may request a transition. Only the harness applies it after checking independently obtained evidence. Never treat the submitted manifest or a reviewer assertion alone as proof.
+
+## Runtime enforcement
+
+Before normal work require [qualification](../validation/integration-requirements.md#qualification-evidence) of the exact suite configuration. The suite may use one harness with subagents, several harnesses on one host or workers across platforms. Bind each runtime to its own identity and the same suite authority records. Allow exactly one active PM generation across the suite. If a participant cannot confirm current authority, it must suspend consequential actions. A common host, agent name or session restart grants no authority.
+
+| Enforcement point | Required check and effect |
+| --- | --- |
+| Dispatch and delegation | The suite authenticates the harness, runtime and execution from its own dispatch records. Bind the assignment, PM generation, contributor lineage, owner grant, approved inputs and permitted operations. Deny missing, conflicting, stale or expanded scope. |
+| Mutation or external action | Resolve the actual target, including both endpoints of a rename. At the point of effect confirm current authority, expected revision, approved plan, applicable ownership and writer constraints, and absence of blocking holds. Deny before changing state if any check fails. Cover direct writes, queued requests, generated files, delegated work and tools. |
+| Verification and review | Obtain the candidate and run evidence independently. Reject contributor approval, unsourced claims and mismatched revisions under the [LSI gates](../validation/logical-software-integrity.md#mandatory-development-gates). |
+| Status, approval and release | Check the authorized transition and required evidence against the current target. Enforce the Scribe's exclusive writes, record owner and authorizer separately, and reject obsolete or replayed grants. |
+| Reconciliation | Compare actual effects with authorized actions. Preserve unauthorized attempts and discrepancies, pause affected work and notify the PM and Governance Auditor. Follow [independent recovery](../infrastructure/agent-recovery.md#pm-continuity) if the PM is unavailable. |
+
+Record the request and decision durably before applying an effect. Capture the resulting revision or observed failure afterward in append-only evidence outside worker control. Include a unique action ID, trusted time, originating identity, assignment, operation, target, expected revision, decision and reason. A repeated ID with the same request returns its recorded result. Reject conflicting reuse. Reconcile an interrupted effect before retrying. Missing authority, mediation or evidence blocks the operation. A prompt, a worker log or a later diff alone cannot enforce a write boundary.
 
 ## Define and assign
 
@@ -34,7 +48,7 @@ At each consequential action, the harness checks the active assignment, executio
 
 At review submission and again before closure, compare the starting baseline with the actual candidate independently of the worker's change list. Include added, modified, deleted, renamed, and newly created untracked deliverables. Reconcile status receipts against the actual store revisions and approved transitions. Check both ends of a rename and reconcile observed external actions with their authorization. Preserve the observed changes and report any mismatch as a blocker to the PM and affected owner. Pause the affected work until its disposition is recorded and the candidate is reconciled again. For example, a Manager assignment that changes an Engine contract requires the Engine contract owner's decision and a revised assignment before that change can be accepted.
 
-If the consuming harness cannot mediate or independently observe a required action, or cannot durably record it, suspend that capability and block the affected work. Before dispatch, activate the independent Governance Auditor and suite supervisor under [PM continuity](../infrastructure/agent-recovery.md#pm-continuity). Loss of PM oversight or evidence integrity must surface through that route even when the PM cannot send a message. Record the gap, reconcile the last trustworthy baseline with actual state, and obtain the responsible owner's disposition before resuming.
+If the consuming harness cannot enforce a required decision, independently observe its effects or durably record them, suspend that capability and block the affected work. Before dispatch, activate the independent Governance Auditor and suite supervisor under [PM continuity](../infrastructure/agent-recovery.md#pm-continuity). Loss of PM oversight or evidence integrity must surface through that route even when the PM cannot send a message. Record the gap, reconcile the last trustworthy baseline with actual state, and obtain the responsible owner's disposition before resuming.
 
 ## Pause, recover, and reassign
 
