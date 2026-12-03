@@ -6,13 +6,39 @@ owner: agent/ceo
 status: active
 aliases: [logical-software-integrity, lsi]
 tags: [governance, integrity, traceability, verification]
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Logical Software Integrity
 
 Logical Software Integrity (LSI) is a Change Set gate over authoritative requirements, design, implementation, verification, and recovery evidence. It extends existing ownership, revision, Change Set, verification, and durable-context mechanisms. It does not change VBD decomposition or transfer authority between roles.
+
+## Mandatory development gates
+
+Apply these checks to every development Change Set, including fixes, generated code, test infrastructure and resumed work. The suite PM harness controls transitions. A contributor can submit a candidate and findings. Contributors cannot select their reviewers, supply authoritative run results, approve their own output or advance the gate. External reviewers are independently dispatched agents outside the producing agent's control. They may run in the same suite.
+
+| Before | Required independent observation | If missing or inconsistent |
+| --- | --- | --- |
+| Enabling writes | Resolve approved requirement and design revisions, scope, trace links, AA or TA plan approval, disjoint production and test assignments, required review roles and the harness observation channel. | Withhold write authority. |
+| Ready for Review | The harness reads the baseline and complete candidate directly, computes the actual diff and candidate digest, and reconciles all changes with authorized scope and contributor history. Freeze the reviewed snapshot. | Reject unobserved or out-of-scope changes and preserve the discrepancy. |
+| Verification | An independent runner builds the frozen candidate and executes the TA-approved test set. Compare expected and executed test identities, outcomes and coverage. Record missing, skipped, disabled or substituted checks as discrepancies. | Withhold passing evidence until resolved and rerun. |
+| Acceptance | Each required reviewer independently retrieves the frozen content and approved inputs, checks their domain, and submits a decision directly to the harness. Verify every cited artifact and run against the independent source. | Reject missing, stale, conflicting or unsupported decisions. |
+| Integration, closure or release | Recheck the exact candidate, protected inputs, test baseline, observed run, required decisions and absence of blockers against the current target at the point of use. Require a valid verified manifest and the separate harness evidence below. Preserve the existing release authorities. | Deny the transition. A changed candidate requires fresh verification and review against its new digest. |
+
+### Candidate and evidence boundary
+
+Freeze the complete proposed integration tree, including source, tests, configuration, build inputs and generated deliverables. Record its immutable tree identity and the approved baseline. For multiple repositories, bind every repository and tree in the same snapshot. No contributor-controlled path is exempt from comparison.
+
+The suite keeps the versioned LSI manifest, run evidence and approvals in a harness-controlled record history outside that tree. This can be a separate record revision in the same suite. Before finalization, bind the reviewed manifest inputs and trace links to the candidate. The harness records the verified disposition as a separate revision referencing the frozen candidate, reviewed manifest revision and evidence. Record the final manifest digest in the closure receipt. Updating this history never edits the candidate. A change to reviewed inputs, links, tests or deliverables invalidates the affected evidence. Reconcile the tree actually integrated against the approved snapshot.
+
+### Independent evidence
+
+Use the existing suite records. Bind each observation to the Change Set, assignment, execution ID, authenticated actor and delegation lineage, baseline revision, protected-input fingerprint, candidate digest, test revision, run ID and immutable output references with digests. Include the approved check configuration and actual build artifact digest. Keep evidence outside contributor write authority. The harness obtains actor identities from dispatch and results directly from the controlled runner. A developer's report, a copied log or a role label is never sufficient.
+
+Each reviewer records the criterion, specific artifact and location examined, observed result, decision and supporting evidence. Compare assertions with independently retrieved content and recorded outcomes. The PO checks use cases and features, EA checks technology decisions, SA checks System Design, each affected AA checks Detailed Design, and TA checks test design conformance, coverage and results. Reviewers cannot edit the candidate they approve. The Test Developer cannot accept their own tests. Neither a restart nor a different role erases contribution history.
+
+The PM rejects any decision whose author, authority, source or evidence cannot be established. Preserve contradictions as blocking syndromes, pause the affected work, notify the accountable owner and follow bounded correction and escalation. A new run cannot silently erase a failed observation. Only the PM may resume after recorded disposition and reconciliation. If the harness cannot independently observe or protect a required step, leave the work blocked.
 
 ## Gate contract
 
@@ -55,7 +81,7 @@ Correction is limited to its listed artifact scope and no more than three attemp
 
 ## Evidence and trust boundary
 
-The validator checks manifest shape, exact revision/hash references, bidirectional traceability, reviewer separation, syndrome disposition, correction bounds, and checkpoint freshness. It does not authenticate identities or independently reproduce a build. The consuming CI provider must bind the manifest revision and verification run to authenticated actors and immutable run evidence. Protect required checks so local CLI output alone cannot authorize integration.
+The validator checks manifest shape, exact revision/hash references, bidirectional traceability, declared author and verifier differences, syndrome disposition, correction bounds, and checkpoint freshness. It does not authenticate identities or independently reproduce a build. The consuming CI provider must bind the manifest revision and verification run to authenticated actors and immutable run evidence. Protect required checks so local CLI output alone cannot authorize integration.
 
 ## Ownership and sequence
 
@@ -66,7 +92,7 @@ The PM owns assignment, manifest association, pause/resume, and Change Set seque
 3. Implement within scope. Record findings as syndromes; pause when an input revision changes.
 4. Review implementation against product requirements, system and detailed designs, and EA technology decisions; independently verify against exact revisions and hashes; close or escalate findings.
 5. Invalidate dependent checkpoints on revision/dependency changes. Rehydrate from authoritative artifacts and replay only after PM reassignment.
-6. Set `gate` to `verified` only when checks pass. Product acceptance remains with the PO.
+6. The harness records `gate` as `verified` only after all mandatory observations and role decisions pass. Validate the resulting manifest before integration. Product acceptance remains with the PO.
 
 ## Existing mechanism reuse
 

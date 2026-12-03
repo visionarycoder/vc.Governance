@@ -6,13 +6,15 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.3.0
+version: 1.4.0
 last_updated: 2026-12-03
 ---
 
 # Agent Work Procedure
 
 The application suite hosts its coding harness and agent runtimes and controls the authoritative project records. Its harness fulfills the PM role. Owners authorize suite Markdown and [status record](../artifacts/status-records.md) updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
+
+Apply the [mandatory LSI development gates](../validation/logical-software-integrity.md#mandatory-development-gates) before enabling writes, accepting a candidate, integrating, closing or releasing work. A worker may request a transition. Only the harness applies it after checking independently obtained evidence. Never treat the submitted manifest or a reviewer assertion alone as proof.
 
 ## Define and assign
 
