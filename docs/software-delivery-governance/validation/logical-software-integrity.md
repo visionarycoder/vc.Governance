@@ -26,6 +26,12 @@ Apply these checks to every development Change Set, including fixes, generated c
 | Acceptance | Each required reviewer independently retrieves the frozen content and approved inputs, checks their domain, and submits a decision directly to the harness. Verify every cited artifact and run against the independent source. | Reject missing, stale, conflicting or unsupported decisions. |
 | Integration, closure or release | Recheck the exact candidate, protected inputs, test baseline, observed run, required decisions and absence of blockers against the current target at the point of use. Require a valid verified manifest and the separate harness evidence below. Preserve the existing release authorities. | Deny the transition. A changed candidate requires fresh verification and review against its new digest. |
 
+### Candidate and evidence boundary
+
+Freeze the complete proposed integration tree, including source, tests, configuration, build inputs and generated deliverables. Record its immutable tree identity and the approved baseline. For multiple repositories, bind every repository and tree in the same snapshot. No contributor-controlled path is exempt from comparison.
+
+The suite keeps the versioned LSI manifest, run evidence and approvals in a harness-controlled record history outside that tree. This can be a separate record revision in the same suite. Before finalization, bind the reviewed manifest inputs and trace links to the candidate. The harness records the verified disposition as a separate revision referencing the frozen candidate, reviewed manifest revision and evidence. Record the final manifest digest in the closure receipt. Updating this history never edits the candidate. A change to reviewed inputs, links, tests or deliverables invalidates the affected evidence. Reconcile the tree actually integrated against the approved snapshot.
+
 ### Independent evidence
 
 Use the existing suite records. Bind each observation to the Change Set, assignment, execution ID, authenticated actor and delegation lineage, baseline revision, protected-input fingerprint, candidate digest, test revision, run ID and immutable output references with digests. Include the approved check configuration and actual build artifact digest. Keep evidence outside contributor write authority. The harness obtains actor identities from dispatch and results directly from the controlled runner. A developer's report, a copied log or a role label is never sufficient.
