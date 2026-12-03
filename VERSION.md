@@ -19,6 +19,8 @@ This is the version of the **vc.Governance** repository: the software delivery g
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
 - When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed.
 
+The repository owner directed that this evolution remain in the 2.x series. Version 2.9.0 continues that series despite the authority changes above. Existing suites must follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting it.
+
 ## Change history
 
 | Version | Date | Summary |
