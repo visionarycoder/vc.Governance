@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.5.0
+version: 1.6.0
 last_updated: 2026-12-03
 ---
 
@@ -22,6 +22,15 @@ last_updated: 2026-12-03
 | vc.Ifx | Supplies reusable framework capabilities and associated executable tests. When a project uses its build/test evidence tooling, retain revision-bound artifact hashes, reproducible results and failure syndromes. Introduce shared mechanisms only when justified across consumers and keep them in their VBD-owning projects. |
 
 The application suite also hosts the [Governance Auditor](../roles/governance-auditor.md) and independent [recovery supervisor](../infrastructure/agent-recovery.md#pm-continuity) outside PM control. The harness checks the active PM generation on every consequential action. The supervisor is a suite service with bounded authority, never an alternate decision maker.
+
+## Qualification evidence
+
+Before normal application development, run every [onboarding exercise](../../ONBOARDING.md#exercise-the-configured-harness) against the suite's [runtime controls](../work/agent-work-procedure.md#runtime-enforcement). Use disposable resources and the deployed enforcement paths. The TA owns the test requirements. Test Developers independent of implementation contributors execute the approved design. The Governance Auditor checks observed effects and provenance independently of the PM. A simulated report alone cannot qualify a suite.
+
+1. Bind the run to a trusted baseline outside worker control. Include the suite, unique run ID, participating harness revisions, adopted Governance revision, SHA-256 digests of both the effective [recovery policy](../infrastructure/agent-recovery.md#recovery-policy) and onboarding file, and all contributor identities. Bind distinct observer, TA and auditor identities independent of the contributors. Preserve the exact bytes used.
+2. For each case, preserve its expected and observed results separately. Link one observer receipt to the case ID, baseline digest, execution ID, timestamp, candidate revision, observation, outcome and SHA-256 digest of the case evidence. Include candidate revisions, subcase results, source references and recovery receipts in that immutable evidence. Failed, missing, blocked or unexercised cases remain visible.
+3. Bind the baseline and each case receipt by digest in the frozen report. Require complete, unique case coverage and verify recorded digests against independently retrieved artifacts. The TA accepts test evidence and the auditor confirms independent observation in separate authenticated decisions bound to the exact report digest. Keep evidence and decisions outside producer write authority. The PM records readiness through the Scribe only when both decisions are affirmative, all cases pass and no blocking holds remain. Reject missing, conflicting or stale evidence and route failures through governed correction.
+4. Invalidate readiness when the adopted rules, harness implementation, participating harness configuration, recovery policy or enforcement boundary changes. Preserve earlier outcomes and run the complete qualification again against the new baseline. Replacing a failed process under the same qualified configuration still requires [recovery reconciliation](../infrastructure/agent-recovery.md#pm-continuity).
 
 ## Acceptance evidence
 
