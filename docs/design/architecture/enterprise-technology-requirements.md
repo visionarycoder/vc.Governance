@@ -6,8 +6,8 @@ owner: agent/ea
 status: active
 tags: [enterprise-technology-requirements, architecture, design, technology-stack]
 aliases: [enterprise-technology-requirements]
-version: 1.2.3
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Enterprise Technology Requirements
@@ -29,6 +29,8 @@ At project start, the CEO selects the initial technology choices and framework o
 | Containerization | Docker with Linux containers | 24.x |
 
 The table records technology choices and package major versions only. At project start, the CEO confirms the applicable technology choices and major versions; the EA records them in suite guidance. A service such as Azure App Configuration is a technology selection and is not implied by the generic configuration entry above. If selected, its package major version is recorded by the EA.
+
+The application data storage choice applies separately from [delivery status records](../../software-delivery-governance/artifacts/status-records.md). Status uses Markdown until a scoped EA decision selects another store.
 
 ## Technology gaps and decisions
 

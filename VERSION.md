@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 3.0.0
-last_updated: 2026-12-02
+version: 4.0.0
+last_updated: 2026-12-03
 ---
 
 # VERSION
 
-3.0.0
+4.0.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -23,6 +23,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 4.0.0 | 2026-12-03 | Extended exclusive Scribe writes to EA-selected status stores and defined optional searchable text views. |
 | 3.0.0 | 2026-12-02 | Clarified suite hosting and restored the Scribe procedure for serialized Markdown writes. |
 | 2.3.0 | 2026-12-02 | Added consuming project startup and acceptance exercises and clarified harness ownership of operational evidence. |
 | 2.2.0 | 2026-12-02 | Added the agent work procedure and revision-specific acceptance record. |

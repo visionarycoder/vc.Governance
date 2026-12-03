@@ -5,8 +5,8 @@ tags: [design, method/project-design, orchestration, project, project-design, pr
 address: method/project-design
 owner: agent/pm
 status: active
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 # Project Design
 
@@ -26,7 +26,7 @@ last_updated: 2026-12-02
 2. effort-estimation
 3. project-network
 4. scheduling-and-risk
-5. Create one governed work item per file.
+5. Create one [authoritative work item](../../software-delivery-governance/work/work-items.md) per stable address. Use one file per work item for Markdown and resolve other addresses to the selected store’s native records.
 6. Assign each work item to the correct persistent agent address.
 7. Sequence work to prevent conflicting modification of authoritative artifacts.
 8. Monitor work, messages, blocks, and completion.

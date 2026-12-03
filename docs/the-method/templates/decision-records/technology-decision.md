@@ -12,8 +12,8 @@ created: 2026-12-02
 approved:
 supersedes: []
 change-set:
-version: 1.0.0
-last_updated: 2026-12-02
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Technology Decision
@@ -55,6 +55,16 @@ The CEO defines initial technology choices at project start. At development star
 | | | | | |
 
 Record framework/runtime major versions and technology selections (for example, hosting platform, configuration service, database, or messaging service). For package dependencies, record only the EA-approved major version.
+
+## Status storage and output
+
+Markdown applies by default. For an alternative, complete a row per affected record type. Specify whether a searchable text view is required. The SA and AA document integration and field mappings in their respective designs.
+
+| Record type and suite scope | Authoritative store | Human-readable, grep-friendly text view required (yes/no) | Output requirements if yes |
+| --- | --- | --- | --- |
+| | | | |
+
+See [status records](../../../software-delivery-governance/artifacts/status-records.md).
 
 ## Package Version Policy
 

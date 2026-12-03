@@ -6,13 +6,13 @@ owner: agent/sa
 status: active
 tags: [manager-status, implementation, standards]
 aliases: [manager-status]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Manager Status Tracker
 
-Add a row for each manager in `docs/plan/status.md`:
+Track every Manager in the boundary map using the suite’s [authoritative status records](../../software-delivery-governance/artifacts/status-records.md). The default Markdown layout uses one row per Manager in `docs/plan/status.md`. The example below shows the visible fields. Use the file revision and resolve each ID under `status/manager/`.
 
 ```markdown
 | ID | State | Assignee | Updated | Notes |
@@ -22,4 +22,4 @@ Add a row for each manager in `docs/plan/status.md`:
 | M4 | Pass | agent/research | 2026‑11‑25 | Research manager contract & service added.
 ```
 
-Keep this file in sync with the solution to provide a single source of truth for manager completion.
+The PM authorizes completion after verification. Submit updates by address and revision through the Scribe.

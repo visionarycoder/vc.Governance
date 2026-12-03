@@ -5,8 +5,8 @@ tags: [design, method/project-design, orchestration, project, risk, scheduling, 
 address: method/project-design/scheduling-risk
 owner: agent/pm
 status: active
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 # Scheduling and Risk
 
@@ -23,4 +23,4 @@ Sequence and monitor approved work while protecting architecture, ownership, and
 - Create work items only after sufficient authority and context exist.
 
 ## Work-item rule
-Each work item is one file and acts as the worker agent's primary context root.
+Each [work item](../../software-delivery-governance/work/work-items.md) is the worker agent’s primary context root. Resolve its stable address to one Markdown file per work item or to a native record in the selected store.

@@ -2,8 +2,8 @@
 title: build-validation-decision
 address: decision/build-validation
 owner: agent/pm
-version: 1.1.0
-last_updated: 2026-11-25
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Build Validation Decision
@@ -39,7 +39,7 @@ Automated validation reduces human error and ensures consistent gating.
 
 ## Required Changes
 - Add or update the CI workflow to invoke the validator.
-- Update status.md accordingly.
+- Submit the authorized status change to the Scribe using its record address and expected revision.
 
 ## Provenance
 - Requested by: `agent/pm`

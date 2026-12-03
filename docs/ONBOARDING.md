@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -40,11 +40,13 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 ## Start a consuming project
 
-The application suite hosts the agent harness, agent runtimes, and all project records in its own development environment. Before dispatch, start the suite’s [Scribe](software-delivery-governance/roles/scribe.md), establish its durable update queue, and register the suite paths for `status.md`, `fixes.md`, `surface.md`, and other suite Markdown. Grant the Scribe exclusive write access across all suite Markdown paths, including files outside the documentation tree. Route Markdown creation, modification, rename, and deletion through its queue. Place independent PM observation in the suite environment outside the PM process and worker write authority.
+The application suite hosts the coding harness and agent runtimes in its development environment and controls project records in the selected stores. Before dispatch, start the suite’s [Scribe](software-delivery-governance/roles/scribe.md), establish its durable update queue, and register the [status record](software-delivery-governance/artifacts/status-records.md) address mapping and suite Markdown paths, including `fixes.md` and `surface.md`. Grant the Scribe exclusive write access across all suite Markdown paths, including files outside the documentation tree. Route Markdown creation, modification, rename, and deletion through its queue. Place independent PM observation in the suite environment outside the PM process and worker write authority.
 
 The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the AA-approved plan before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
 
 Configure the harness to mediate or independently observe consequential actions and store its action records outside worker write access. Agent-authored notes are optional and may supplement the harness evidence. Configure an observer outside the PM runtime, record its health-signal deadline, and identify the recovery recipient and route. Suspend affected capabilities when observation or recording is unavailable. Record the startup decision and evidence in the consuming project.
+
+Confirm the EA decision for each affected record type. Default to Markdown at `docs/plan/status.md` for Manager status. Grant the Scribe exclusive agent write access to the selected status store and register any required text view.
 
 ## Exercise the configured harness
 
@@ -57,6 +59,8 @@ Use an isolated project workspace and a disposable work item. Record the Manager
 | Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
 | Interrupt the exercise PM's health signal until its configured deadline. | The external observer records the missed signal and delivers the alert. Obtain receipt from the recovery recipient and record restoration and reconciliation. |
+| Submit an authorized status change through the Scribe. Read the record back by address and repeat the identical request. | The source advances once and the retry returns the same receipt. Verify any required view shows the confirmed ID, revision and updated state. |
+| Submit a different change using a fresh request ID and the previous revision. | The Scribe reports a conflict to the owner. The confirmed record and any current view retain their values. |
 
 For each row record expected and observed outcomes separately, the candidate revision, execution identifier, timestamp, evidence reference and disposition. Mark unavailable capabilities as blocked and unexercised cases as unverified. The PM records readiness for the exercised scope only after checking actual effects, independent reviews, and recovery receipt. See [LSI integration requirements](software-delivery-governance/validation/integration-requirements.md).
 

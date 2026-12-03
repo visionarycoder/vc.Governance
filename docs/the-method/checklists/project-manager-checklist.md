@@ -6,8 +6,8 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Project Manager Checklist
@@ -37,7 +37,7 @@ last_updated: 2026-12-02
 
 ## Work Item Creation
 
-- [ ] Only one authoritative work item exists per work file.
+- [ ] Each work item resolves to one authoritative record. Confirm the EA-selected status store and any required text view.
 - [ ] Each work item has a globally unique address.
 - [ ] Each work item identifies the assigned agent.
 - [ ] Each work item references the authoritative requirement or change.
