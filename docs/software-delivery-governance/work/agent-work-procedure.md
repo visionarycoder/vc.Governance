@@ -6,17 +6,17 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.1.0
-last_updated: 2026-12-02
+version: 1.2.0
+last_updated: 2026-12-03
 ---
 
 # Agent Work Procedure
 
-The application suite hosts its coding harness, all agent runtimes, and all project records. Its harness fulfills the PM role. Owners authorize suite Markdown updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
+The application suite hosts its coding harness and agent runtimes and controls the authoritative project records. Its harness fulfills the PM role. Owners authorize suite Markdown and [status record](../artifacts/status-records.md) updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
 
 ## Define and assign
 
-Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent, current runtime, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and exact paths or unambiguous bounded locations. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve ownership and overlapping assignments before granting write access.
+Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent, current runtime, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and logical record addresses or bounded file paths. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve ownership and overlapping assignments before granting write access.
 
 Assign a unique execution identifier for this assignment. The harness binds the persistent agent address, runtime identity, parent, execution identifier, and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
 
@@ -28,7 +28,7 @@ An assigned Developer may inspect the Surface Area, read existing code, and prep
 
 At each consequential action, the harness checks the active assignment, execution identifier, ownership, and permitted operation. Record the work item, actor, runtime, parent where applicable, operation, target, time, outcome, and associated revision or evidence reference. Cover artifact writes, delegation, approvals, external side effects, rejected attempts, and lifecycle transitions. The harness maintains this record outside the worker's write authority.
 
-At review submission and again before closure, compare the starting baseline with the actual candidate independently of the worker's change list. Include added, modified, deleted, renamed, and newly created untracked deliverables. Check both ends of a rename and reconcile observed external actions with their authorization. Preserve the observed changes and report any mismatch as a blocker to the PM and affected owner. Pause the affected work until its disposition is recorded and the candidate is reconciled again. For example, a Manager assignment that changes an Engine contract requires the Engine contract owner's decision and a revised assignment before that change can be accepted.
+At review submission and again before closure, compare the starting baseline with the actual candidate independently of the worker's change list. Include added, modified, deleted, renamed, and newly created untracked deliverables. Reconcile status receipts against the actual store revisions and approved transitions. Check both ends of a rename and reconcile observed external actions with their authorization. Preserve the observed changes and report any mismatch as a blocker to the PM and affected owner. Pause the affected work until its disposition is recorded and the candidate is reconciled again. For example, a Manager assignment that changes an Engine contract requires the Engine contract owner's decision and a revised assignment before that change can be accepted.
 
 If the consuming harness cannot mediate or independently observe a required action, or cannot durably record it, suspend that capability and block the affected work. Before dispatch, establish a health signal and a missed-signal deadline observed outside the PM runtime, with a route to the CEO or designated recovery operator. Loss of PM oversight or evidence integrity must surface through that route even when the PM cannot send a message. Record the gap, reconcile the last trustworthy baseline with actual state, and obtain the responsible owner's disposition before resuming.
 

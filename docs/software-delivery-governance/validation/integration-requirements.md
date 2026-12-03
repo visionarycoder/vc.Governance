@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.2.0
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # LSI Integration Requirements
@@ -18,7 +18,7 @@ last_updated: 2026-12-02
 | --- | --- |
 | vc.Governance | Defines assignment, authority, workflow, LSI schema, pause and escalation rules, and acceptance criteria. Its validator checks manifest consistency. |
 | vc.Agentic | Supplies reusable instructions for agents to load the adopted Governance procedure, maintain trace links, report findings, stop at correction bounds, and request review. Skills direct agents to evidence held by the consuming project. |
-| Application suite and its PM harness | Host the agents and all project records, including Markdown maintained by the suite Scribe and independent evidence held by the harness. Pin the Governance revision and LSI schema per run. Bind actor, reviewer, role, run and delegation lineage to trusted dispatch records. Reconcile scope, invalidate stale checkpoints, pause and reassign work, verify reviewer independence and preserve the observed run ID, source revision, outcome and immutable evidence reference. Bind CI evidence to the authenticated verification run. |
+| Application suite and its PM harness | Host the agents and control project records across selected stores. Route Markdown and status writes through the suite Scribe and retain independent harness evidence. Pin the Governance revision and LSI schema per run. Bind actor, reviewer, role, run and delegation lineage to trusted dispatch records. Reconcile scope, invalidate stale checkpoints, pause and reassign work, verify reviewer independence and preserve the observed run ID, source revision, outcome and immutable evidence reference. Bind CI evidence to the authenticated verification run. |
 | vc.Ifx | Supplies reusable framework capabilities and associated executable tests. When a project uses its build/test evidence tooling, retain revision-bound artifact hashes, reproducible results and failure syndromes. Introduce shared mechanisms only when justified across consumers and keep them in their VBD-owning projects. |
 
 ## Acceptance evidence

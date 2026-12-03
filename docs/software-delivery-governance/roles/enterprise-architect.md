@@ -6,8 +6,8 @@ owner: agent/ea
 status: active
 aliases: [enterprise-architect]
 tags: [enterprise-architect, governance, technology-stack]
-version: 1.2.1
-last_updated: 2026-12-02
+version: 1.3.0
+last_updated: 2026-12-03
 ---
 
 # Enterprise Architect
@@ -19,3 +19,5 @@ The EA participates in technology selections at the suite level. Guidance identi
 Do not resolve every possible technology gap in advance. A gap may remain undecided until a requirement, System Design, or Detailed Design needs a choice. For a new technology need after handoff, the SA escalates to the EA under the standard authority path. For a blocking technology decision, the EA's response target is one hour. The PM reminds the EA at 30 minutes; if the EA has not responded within one hour, escalate to the CEO. A response that identifies work in progress or a need for CEO direction counts as a response; the PM tracks the decision to resolution under the standard escalation path.
 
 The SA follows EA guidance when creating the System Design. The AA follows it when creating Detailed Designs. Developers follow the resulting design and technology constraints during implementation. During code review, the EA validates that the implementation conforms to the approved technology decisions. This is a conformance review; it does not authorize component-level technology selections. A newly needed or conflicting technology choice follows the standard escalation path.
+
+The EA selects the suite’s [status record store](../artifacts/status-records.md) when an alternative to Markdown is needed and records the affected record types and text-view requirement in the technology decision.

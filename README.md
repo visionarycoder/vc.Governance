@@ -2,21 +2,21 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 3.0.0
-last_updated: 2026-12-02
+version: 4.0.0
+last_updated: 2026-12-03
 ---
 
 # Software Delivery Governance
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 3.0.0** (see [VERSION.md](VERSION.md))
+**Current version: 4.0.0** (see [VERSION.md](VERSION.md))
 
 ## Purpose
 
 `vc.Governance` is a documentation-and-tooling repository that defines how software is delivered under the Volatility-Based Decomposition (VBD) method. It is **process-only**: it contains no product code. It specifies who holds authority, how work and artifacts are governed, what standards implementations must meet, and provides tooling that keeps the Markdown knowledge base consistent.
 
-The application suite under development hosts its agents and all project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes suite Markdown updates authorized by their owners.
+The application suite under development hosts its agents and controls its project records. Its [Scribe](docs/software-delivery-governance/roles/scribe.md) serializes all Markdown updates and writes to the selected [status record store](docs/software-delivery-governance/artifacts/status-records.md). Markdown is the default.
 
 ## Agent harnesses
 

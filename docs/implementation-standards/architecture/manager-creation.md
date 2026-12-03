@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [manager-creation, implementation, standards]
 aliases: [manager-creation]
-version: 1.0.0
-last_updated: 2026-11-27
+version: 1.1.0
+last_updated: 2026-12-03
 ---
 
 # Manager Creation Rule
@@ -33,7 +33,7 @@ All domain managers – **Analysis**, **Trading**, and **Research** – must be 
 
 ## Governance check
 - CI must scan the solution and confirm that for each manager listed in the boundary‑map an `<Domain>.Contract` and `<Domain>.Service` exist.
-- Status.md must contain a row for `M1 – Pass`, `M2 – Pass`, `M4 – Pass`.
+- Verify a passing [Manager status](manager-status.md) for each required Manager against the authoritative store.
 - Code‑review checklist must include *"Verify Manager contracts exist"*.
 
 ## Rationale

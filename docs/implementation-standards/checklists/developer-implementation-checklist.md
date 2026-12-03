@@ -6,15 +6,15 @@ owner: agent/sa
 status: active
 tags: [developer-implementation-checklist, implementation, standards]
 aliases: [developer-implementation-checklist]
-version: 1.3.0
-last_updated: 2026-12-02
+version: 1.4.0
+last_updated: 2026-12-03
 ---
 
 # Developer Implementation Checklist
 
 ## Before implementation
 
-- [ ] Load the assigned work-item file.
+- [ ] Resolve the assigned work item by address and load the assigned revision.
 - [ ] Resolve the requirement, design, contract, and Surface Area addresses.
 - [ ] Confirm artifact ownership.
 - [ ] Inspect the existing implementation and relevant suite surface.
