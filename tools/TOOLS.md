@@ -2,13 +2,13 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.7.0
-last_updated: 2026-12-03
+version: 1.7.1
+last_updated: 2026-12-04
 ---
 
 # Governance Tools Repository
 
-This repository contains the command‑line tools used by the **vc.Governance** platform.  The tools are organized as separate .NET projects and are referenced from a single solution file (`GovernanceTools.slnx`).
+This repository contains the command‑line tools used by the **vc.Governance** platform.  The .NET tools share `GovernanceTools.slnx`. Run `python3 tools/check_instructions.py` from the repository root to check ownership handoffs, lifecycle transitions, qualification numbering, release versions and local document targets. Review wording changes against the owning rule when a check fails.
 
 ---
 

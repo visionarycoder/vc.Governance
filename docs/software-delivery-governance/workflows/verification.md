@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [verification]
 tags: [governance, verification]
-version: 1.5.0
-last_updated: 2026-12-03
+version: 1.5.1
+last_updated: 2026-12-04
 ---
 
 # Verification
@@ -30,4 +30,4 @@ Verification results are pinned to exact requirement/input revisions and hashes 
 
 The PM assigns test work to a Test Developer who did not contribute to the production behavior under test. Production Developers may run existing tests but must not write or alter their own tests. The TA approves the Test Developer's implementation plan against the SA-approved verification design before writes. The Test Developer implements tests and infrastructure, runs them and submits results. The TA reviews the implementation and coverage against the approved test requirements. A changed expected outcome requires a traceable baseline and a revised verification design through the same conformance gate. Resolve product ambiguity with the PO first. The TA independently accepts the resulting test evidence. A production change does not automatically justify changing a regression test. Route failures by cause to the responsible implementation, component design, System Design, requirement, verification design, or Test Developer through the TA.
 
-Apply the same separation to delivery tooling and recovery mechanisms. The TA owns the test environment definition, required checks and acceptance evidence. DevOps provides shared execution capacity and pipeline integration. Assign tests to Test Developers independent of the application and DevOps implementation contributors.
+Apply the same separation to delivery tooling and recovery mechanisms. The TA specifies test environment requirements, accepts suitability and owns required checks and acceptance evidence. The Infrastructure AA designs shared execution capacity. The Infrastructure Developer provisions it. DevOps binds accepted resources to the pipeline. Assign tests to Test Developers independent of the application and DevOps implementation contributors.

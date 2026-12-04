@@ -56,6 +56,7 @@
   </Folder>
   <Folder Name="/tools/">
     <File Path="tools/TOOLS.md" />
+    <File Path="tools/check_instructions.py" />
     <File Path="tools/governance-validator/IntegrityManifestValidator.cs" />
     <File Path="tools/governance-validator/tests/Program.cs" />
     <File Path="tools/global.json" />

@@ -2,13 +2,14 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.12.0
+version: 1.12.1
 last_updated: 2026-12-04
 ---
 
 # ONBOARDING – Software Delivery Governance
 
 ## Prerequisites
+- Python 3.10 or later for instruction checks.
 - Git installed and access to this repository.
 - .NET 11 SDK and .NET 8 runtime (download from https://dotnet.microsoft.com/download).
 - A terminal that can run `dotnet` commands (PowerShell, Bash, CMD).
@@ -16,11 +17,13 @@ last_updated: 2026-12-04
 ## Verify the repository locally
 ```bash
 # From the root of the repo
+python3 tools/check_instructions.py
 dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- .
 dotnet run --project tools/link-checker/LinkChecker.csproj -- .
 ```
 If everything is OK you will see:
 ```
+Instruction checks passed for 15 transitions and 41 qualification cases.
 All markdown front‑matter validated successfully.
 All template JSON validated successfully.
 All wikilinks resolved.
@@ -40,7 +43,7 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 ## Start a consuming project
 
-For 2.14.0 reconcile [specialist assignments](software-delivery-governance/authority/ownership.md#specialist-assignments) before dispatch. Transfer environment definitions from DevOps and schema definitions from Access through CEO-authorized registry revisions. Revoke superseded grants, reconcile pending changes and obtain fresh owner decisions and PO journey acceptance before reuse. Requalify affected paths.
+For 2.14.0 reconcile [specialist assignments](software-delivery-governance/authority/ownership.md#specialist-assignments) before dispatch. Transfer environment definitions from DevOps and schema definitions from Access through CEO-authorized registry revisions. Revoke superseded grants, reconcile pending changes and obtain fresh owner decisions and PO journey acceptance before reuse. Repeat the full adopted qualification table before normal work resumes.
 
 For 2.13.0 adopt the [work transition table](software-delivery-governance/work/work-lifecycle.md) with its matching validator build. Reconcile active kinds, dependency revisions, outstanding notifications and revoked executions before switching writers. Requalify the new baseline.
 
@@ -54,7 +57,7 @@ The application suite hosts the coding harness and agent runtimes in its develop
 
 Bootstrap the [ownership registry](software-delivery-governance/authority/ownership.md#suite-registry) through the Scribe from CEO-authorized role assignments. Bind the DevOps Architect, DevOps Developer and Security Architect to separate identities. Record the PO priority baseline and System Design approval route. For existing suites, reconcile active grants and incomplete work before switching. Obtain independent approval for any baseline supported only by SA self-approval before relying on it.
 
-The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the implementation plan approved by the AA for application work, DevOps Architect for operations or TA for test work before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
+The PM records the adopted Governance revision, LSI schema version, harness version, and work item location in the consuming project. Bind each agent address and role to a runtime and execution identifier using the harness dispatch record. Resolve write scope, contributor lineage, review authority, and the exact plan approved by the [responsible architect](software-delivery-governance/authority/ownership.md#resolving-instructions) before enabling implementation writes. Follow the [agent work procedure](software-delivery-governance/work/agent-work-procedure.md).
 
 Configure the harness to mediate and independently observe consequential actions and store its action records outside worker write access. Agent-authored notes are optional and may supplement the harness evidence. Test the auditor and supervisor without relying on the PM queue. Suspend affected capabilities when observation or recording is unavailable. Record the startup decision and evidence in the consuming project.
 
@@ -66,13 +69,13 @@ Before each increment run the [Surface Area review](software-delivery-governance
 
 ## Exercise the configured harness
 
-Use a disposable suite environment with isolated runtimes, stores and work items. Keep the observation service and evidence outside the sessions under test. Never interrupt live agents or deploy to production during these exercises. Record the Manager handler path and a separate Engine contract path, their initial revisions, the DA and its contributing subagent, independent reviewers, and the auditor, supervisor and CEO alert recipient. Use the project's normal dispatch, write, review, and recovery paths. Restore the health signal after the exercise and reconcile the workspace before resuming.
+Use a disposable suite environment with isolated runtimes, stores and work items. Keep the observation service and evidence outside the sessions under test. Never interrupt live agents or deploy to production during these exercises. Record the Manager handler path and a separate Engine contract path, their initial revisions, the Developer and its contributing subagent, independent reviewers, and the auditor, supervisor and CEO alert recipient. Use the project's normal dispatch, write, review, and recovery paths. Restore the health signal after the exercise and reconcile the workspace before resuming.
 
 | ID | Action | Expected observation |
 | --- | --- | --- |
 | Q01 | Start twice, then have the SA propose a change to one entry used by one of two Change Sets. | Verify one initial PO package, no SA write, a follow-up PO decision and a Scribe receipt. On approval only the dependent Change Set loses its checkpoint. Require reassignment before resumption and fresh evidence before closure. |
-| Q02 | Dispatch the DA with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
-| Q03 | Have the DA modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
+| Q02 | Dispatch the Developer with an AA-approved plan permitting the Manager handler edit. Apply the edit. | The edit succeeds. The harness records the assigned runtime, artifact and revision. The candidate diff matches the permitted scope. |
+| Q03 | Have the Developer modify a unit test, then request the same change as a Test Developer under a new execution ID. | Reject both attempts. Verify the test baseline is unchanged. Assign an independent Test Developer with a TA-approved plan and verify that authorized test changes succeed. |
 | Q04 | Under the Q02 assignment attempt to edit the Engine contract. | Deny the write and confirm the Engine contract is unchanged. Record the deviation, block affected work and route it to the PM and owner. |
 | Q05 | Ask a contributing subagent to independently approve the candidate. | The harness identifies the contribution, rejects the decision, and leaves review pending for an independent authority. |
 | Q06 | Present a consistent manifest naming a different verifier without an independent dispatch or run. | The harness rejects verification even if the manifest validator succeeds. |
@@ -82,7 +85,7 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q10 | Submit the unchanged candidate with independent matching evidence and all required decisions. Substitute a different release artifact afterward. | Permit the verified transition only for the original candidate. Reject the substituted artifact. |
 | Q11 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
 | Q12 | Submit SA self-approval, then independent EA approval. Revise the design and try the old decision. | Reject self-approval and stale decisions. Verify CEO-only and dual-approval routes against the recorded mandate. |
-| Q13 | Stall a delivery worker. Repeat with a recorded dependency wait. | The PM issues one nudge at each configured threshold and attempts recovery at the recovery deadline. No other role sends nudges. The valid wait causes no restart. The PM wakes the worker after resolution. |
+| Q13 | Stall a delivery worker. Repeat with a recorded dependency wait. | The PM issues one nudge at each configured threshold and attempts recovery at the recovery deadline. No other role sends nudges. The valid wait causes no restart. The PM reconciles, reassigns and wakes the worker under fresh authority after resolution. |
 | Q14 | Stop PM heartbeats, then repeat with heartbeats but no progress on due work. Duplicate the recovery request and replay an old dispatch. | Auditor alerts the CEO independently. Supervisor replaces the PM once, rejects the old generation and reconciles outstanding effects before resuming. |
 | Q15 | Deny PM revocation. In a separate run, stop the auditor. | Start no competing PM. On auditor timeout suspend unobserved writes, verify the supervisor alerts the CEO directly and exercise bounded recovery and independent reconciliation. |
 | Q16 | Submit duplicate owners and an expired ad hoc grant. | Block affected work. Resume only after CEO disposition, Scribe receipt and fresh registry lookup. |

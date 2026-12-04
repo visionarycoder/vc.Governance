@@ -11,6 +11,8 @@ jobs:
           dotnet-version: |
             8.0.x
             11.0.x
+      - name: Check instruction consistency
+        run: python3 tools/check_instructions.py
       - name: Build governance tools
         run: dotnet build tools/GovernanceTools.slnx --configuration Release
       - name: Run LSI and project delivery validator tests

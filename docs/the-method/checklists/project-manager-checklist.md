@@ -6,8 +6,8 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.7.0
-last_updated: 2026-12-03
+version: 1.7.1
+last_updated: 2026-12-04
 ---
 
 # Project Manager Checklist
@@ -79,7 +79,7 @@ last_updated: 2026-12-03
 - [ ] The PM owns the execution flow of all tickets and oversees all work efforts as the monitor.
 - [ ] The PM nudges and recovers delivery workers. The auditor observes PM progress independently and triggers supervisor recovery under the [continuity procedure](../../software-delivery-governance/infrastructure/agent-recovery.md#pm-continuity).
 - [ ] A blocked agent in a zero-cost pause is notified by the PM when its block is removed.
-- [ ] A resumed DA rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
+- [ ] A reassigned Developer rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
 
 ## Acceptance and Completion
 

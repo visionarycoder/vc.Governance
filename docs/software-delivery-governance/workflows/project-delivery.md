@@ -4,7 +4,7 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.1.0
+version: 1.1.1
 last_updated: 2026-12-04
 ---
 
@@ -19,9 +19,9 @@ Use the suite ID and CEO launch revision as the restart key. Complete dependenci
 | Step | Authority and action | Evidence |
 | --- | --- | --- |
 | 1. Authorize | CEO supplies product direction, original scope, initial technology constraints, funding or resource limits, role assignments, isolated workspace and direct alert route. Specify installers, permitted actions, expiry and cleanup. | CEO launch decision and original input references |
-| 2. Establish controls | Under that grant the suite operator provisions the workspace and starts the Scribe, independent auditor and supervisor from approved inputs. EA confirms technology and stores. Infrastructure AA defines the isolated setup and the authorized Infrastructure Developer installs it under the launch grant. | Workspace inventory, EA baseline, queue and store receipts, observer and recovery health |
+| 2. Establish controls | Under that grant the suite operator starts the Scribe, independent auditor and supervisor from approved inputs. Use the workspace provisioned by the authorized Infrastructure Developer under the Infrastructure AA design and EA-approved technology and stores. | Workspace inventory, EA baseline, queue and store receipts, observer and recovery health |
 | 3. Register | PM registers the [ownership baseline](../authority/ownership.md#suite-registry) through the Scribe, including the registry itself, protected evidence sources, review identities, PM generation, address mappings and adopted revisions. Auditor compares grants with the launch decision. | Registry revision and independent audit receipt |
-| 4. Start discovery | PM opens the PO [ontology package](../../the-method/ontology.md#initial-work-package) and requirements discovery together. Preserve CEO inputs and record product handoff and priorities. | Two distinct work addresses and PO handoff |
+| 4. Start discovery | PM opens the PO [ontology package](../../the-method/ontology.md#initial-work-package) and requirements discovery together. Preserve CEO inputs and record product handoff and priorities. | Two intake addresses and PO handoff. Dispatch after readiness |
 | 5. Qualify | TA defines exercises, independent Test Developers execute [all onboarding cases](../../ONBOARDING.md#exercise-the-configured-harness), and independent observers preserve results. TA and Governance Auditor decide separately on the same frozen report. | [Qualification evidence](../validation/integration-requirements.md#qualification-evidence), both approvals and reconciliation |
 | 6. Record readiness | PM checks all prior receipts, current assignments and absence of holds, retires temporary permissions and records readiness through the Scribe. | Scribe receipt for the ready decision |
 
@@ -56,7 +56,7 @@ Record **applicable** with a requirement revision, measurable criterion, test de
 Before implementation the SA specifies interactions in System Design and obtains independent approval. The PM sequences them in the project network. The TA owns scenarios and expected results under the [verification workflow](verification.md). AAs supply published contract references as each becomes available. The **planned** check requires the review above and a plan for every selected active outcome. Contract development may start before publication. Apply the [publication gate](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) separately before dependent implementation.
 
 1. Trace each use case to its requirements, ordered interactions, components, contract versions, external dependencies, environment, test data and cleanup. Respect VBD call rules. Identify the earliest feasible complete business use case. Schedule it first or record the dependency, owner and earliest feasible milestone. Exercise a real entry point through the participating components to an observable result.
-2. Plan success, failure and recovery checks with expected effects, including persisted state. Record temporary substitutes, their owner and removal condition. DevOps provisions the approved environment. Independent Test Developers execute against the frozen candidate and actual provider and consumer revisions. Record the published contracts, participating builds, observed results, run receipts and TA decision. Retire substitutes from the acceptance path.
+2. Plan success, failure and recovery checks with expected effects, including persisted state. Record temporary substitutes, their owner and removal condition. The Infrastructure Developer provisions the approved environment. DevOps binds the accepted target to the pipeline. The TA decides test suitability. Independent Test Developers execute against the frozen candidate and actual provider and consumer revisions. Record the published contracts, participating builds, observed results, run receipts and TA decision. Retire substitutes from the acceptance path.
 3. Require **integrated** before accepting the affected feature or promoting the release. Reconcile planned and observed versions, evidence and approvals. A substitute, skipped check, missing dependency or failed scenario leaves the interaction open. Route discrepancies by cause through verification. Change to a protected dependency invalidates affected results and downstream decisions. Reassign, rerun and reapprove before resuming.
 
 ## Reconcile and close

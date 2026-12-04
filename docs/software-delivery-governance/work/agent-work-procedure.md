@@ -6,15 +6,15 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.7.0
-last_updated: 2026-12-03
+version: 1.7.1
+last_updated: 2026-12-04
 ---
 
 # Agent Work Procedure
 
 The application suite hosts its coding harness and agent runtimes and controls the authoritative project records. Its harness fulfills the PM role. Owners authorize suite Markdown and [status record](../artifacts/status-records.md) updates through the [Scribe](../roles/scribe.md), the suite’s exclusive writer for those records. Apply this procedure to each authoritative work item. Keep the records with the project's existing work item, Change Set, decisions, messages, and verification evidence. Artifact owners make decisions in their domains. The PM enforces sequencing and records the resulting state.
 
-Apply the [mandatory LSI development gates](../validation/logical-software-integrity.md#mandatory-development-gates) before enabling writes, accepting a candidate, integrating, closing or releasing work. A worker may request a transition. Only the harness applies it after checking independently obtained evidence. Never treat the submitted manifest or a reviewer assertion alone as proof.
+Apply the [mandatory LSI development gates](../validation/logical-software-integrity.md#mandatory-development-gates) before enabling writes, accepting a candidate, integrating, closing or releasing work. A worker may request a transition. The harness checks independently obtained evidence and routes the authorized request to the Scribe for the sole durable write. Never treat the submitted manifest or a reviewer assertion alone as proof.
 
 ## Runtime enforcement
 
@@ -38,11 +38,11 @@ Assign a unique execution identifier for this assignment. The harness binds the 
 
 ## Authorize implementation
 
-Before granting writes to any Developer, DevOps Developer or Test Developer, the harness verifies the [increment review and five plan answers](../workflows/implementation.md#plan-evidence) against the current inputs. Deny missing, stale or rejected plans and enforce [debt priorities](../workflows/clone-detection.md#technical-debt-priorities) at dispatch and at the point of effect. Allow authorized assessment and correction of the blocking condition. Keep planning artifacts separate from permission to write implementation artifacts. For application implementation the AA approves the plan. For delivery automation and operational work the DevOps Architect approves the plan. For tests and test infrastructure the TA approves the Test Developer's plan. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
+Before granting writes to any Developer, DevOps Developer or Test Developer, the harness verifies the [increment review and five plan answers](../workflows/implementation.md#plan-evidence) against the current inputs. Deny missing, stale or rejected plans and enforce [debt priorities](../workflows/clone-detection.md#technical-debt-priorities) at dispatch and at the point of effect. Allow authorized assessment and correction of the blocking condition. Keep planning artifacts separate from permission to write implementation artifacts. Resolve the plan approver and implementer from [ownership](../authority/ownership.md#resolving-instructions), including database, infrastructure and client assignments. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
 
 For component service writes, the harness checks [publication receipts](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) for the component's own contract and each consumed contract against the approved revisions and resolved artifacts. Missing, mismatched or revoked inputs block dependent implementation. A contract-only assignment grants no service writes.
 
-Exclude test writes from both application and DevOps implementation assignments. Before assigning test work, compare the Test Developer and all contributors against all application and DevOps contributors for the behavior under test. Reject overlap even across execution IDs, role changes, generators or delegated work. Deny test changes from production assignments, including changes embedded in production files or build configuration. Reconcile actual changes and contributor history again before accepting evidence. Route test needs to the TA through the PM.
+Exclude test writes from all production assignments, including specialist and DevOps work. Before assigning test work, compare the Test Developer and all contributors against all production contributors, including specialist and DevOps contributors, for the behavior under test. Reject overlap even across execution IDs, role changes, generators or delegated work. Deny test changes from production assignments, including changes embedded in production files or build configuration. Reconcile actual changes and contributor history again before accepting evidence. Route test needs to the TA through the PM.
 
 ## Observe work and reconcile scope
 

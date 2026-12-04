@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [data-access-standards, implementation, standards]
 aliases: [data-access-standards]
-version: 1.2.0
+version: 1.2.1
 last_updated: 2026-12-04
 ---
 
@@ -27,6 +27,6 @@ The Database Developer supplies versioned scripts and the Access AA confirms map
 - Avoid hidden query execution and unbounded result materialization.
 - Use asynchronous data APIs when available and appropriate.
 - Define timeout, retry, and cancellation behavior.
-- Do not expose provider-specific types through component contracts unless explicitly approved.
+- Keep EF expressions, provider types and deferred queries inside Access. Apply filtering, projection and bounds before materializing contract results. Transport approved filter data across boundaries without returning IQueryable or database contexts.
 - Make schema and compatibility changes through governed Change Sets.
 - Test queries against realistic data volume when performance matters.

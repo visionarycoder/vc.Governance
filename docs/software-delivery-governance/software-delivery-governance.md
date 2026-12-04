@@ -6,11 +6,13 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.6.0
+version: 2.6.1
 last_updated: 2026-12-04
 ---
 
 # Software Delivery Governance
+
+Start with [instruction precedence and decision ownership](authority/ownership.md#resolving-instructions).
 
 > [!abstract] Purpose
 > Defines authority, ownership, orchestration, artifact governance, communication, validation, recovery, and delivery workflows for the software delivery system.

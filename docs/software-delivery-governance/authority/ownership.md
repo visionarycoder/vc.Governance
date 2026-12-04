@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [ownership]
 tags: [governance, ownership]
-version: 1.4.0
+version: 1.4.1
 last_updated: 2026-12-04
 ---
 
@@ -42,6 +42,21 @@ Before creation, assignment, modification, review, reassignment and closure, res
 The CEO may designate an existing owner or establish a temporary agent by durable decision. Record its unique address, purpose, bounded artifacts and actions, reporting and review authorities, independence constraints, activation and expiry or completion condition, and successor or handback procedure. The PM registers the grant through the Scribe before dispatch. Apply ordinary LSI, review and recovery rules. A temporary role cannot self-approve or bypass existing authority.
 
 On expiry or revocation, stop assignments, invalidate outstanding access, reconcile in-flight changes and transfer each address by recorded CEO decision. Preserve evidence and history. Block unresolved transfers and return them to the CEO.
+
+## Resolving instructions
+
+Apply the suite’s adopted Governance revision. The registry resolves who holds each grant. The work lifecycle and its matching transition table govern state changes. The assignment narrows permitted operations. Skills, templates, examples and local tool output cannot add authority, waive evidence or broaden scope. If applicable rules disagree, suspend the affected operation, preserve both references and use [authority and escalation](authority-and-escalation.md). Do not select the least restrictive interpretation.
+
+| Artifact or action | Design or decision | Execution |
+| --- | --- | --- |
+| Application code and specialist deliverables | Assigned AA approves the plan after SA conformance review of Detailed Design | Assigned Developer |
+| Shared environment resources, including runners | Infrastructure AA | Infrastructure Developer |
+| Deployment, migration execution and pipeline automation | DevOps Architect | DevOps Developer under the release authorization |
+| Verification design, test suitability and evidence | TA after SA verification design review | Independent Test Developer implements tests, fixtures and test harnesses |
+| Product behavior, user journeys and user acceptance | PO after product handoff | PO decides from user feedback and independent evidence |
+| Suite Markdown, status, registry and Surface Area writes | Registered owner or CEO-authorized delegate approves content. PM controls work transitions. | Scribe commits authorized requests |
+
+Separate resource provisioning from test fixture setup and deployment even when all three run in the same pipeline. Use the [work procedure](../work/agent-work-procedure.md) for plan approval, independent review and recovery.
 
 ## Specialist assignments
 
