@@ -10,6 +10,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validate C# namespaces and filenames
+        shell: pwsh
+        run: |
+          ./tools/Test-CSharpLayout.ps1
+          ./tools/Test-CSharpLayoutFixtures.ps1
       - name: Check governance rules and references
         run: python3 tools/check_instructions.py
   validate:

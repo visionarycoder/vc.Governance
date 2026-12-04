@@ -1,4 +1,5 @@
-using vc.Governance;
+
+namespace vc.Governance.Tests;
 
 internal static class WorkLifecycleTests
 {

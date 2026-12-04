@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 
+namespace vc.Governance.Tests;
+
 internal static class ProjectDeliveryTests
 {
     public static int Run()
