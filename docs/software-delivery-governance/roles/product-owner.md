@@ -6,8 +6,8 @@ owner: agent/po
 status: active
 aliases: [product-owner]
 tags: [governance, product-owner]
-version: 1.4.0
-last_updated: 2026-12-03
+version: 1.5.0
+last_updated: 2026-12-04
 ---
 
 # Product Owner
@@ -21,3 +21,5 @@ The PO defines the expected user-visible outcome and resolves disputed product b
 During code review and product acceptance, the PO validates that the implemented use cases and features support the approved requirements. The PO does not make technology-stack decisions; those are owned by the EA after the CEO's initial project direction.
 
 The PO owns business priority for features, use cases and requirement changes within CEO strategy. Record ordered outcomes, rationale and the applicable revision. Resolve ties that affect product value and review changes with the PM. Escalate strategic conflicts to the CEO.
+
+The PO owns user journeys and user acceptance testing (UAT). Record the actor, starting conditions, steps, alternate paths, accessibility needs, observable outcomes and business acceptance criteria against the use case. Identify participating users and retain their feedback, discrepancies and disposition. The TA owns verification design and independently accepts technical evidence from Test Developers. The PO records acceptance or rejection for each required journey against the exact candidate, evidence and criteria revision. Missing or rejected outcomes block feature acceptance. Route changes through the requirement change workflow and reassess affected journeys.

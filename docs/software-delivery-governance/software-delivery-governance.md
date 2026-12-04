@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.5.0
-last_updated: 2026-12-03
+version: 2.6.0
+last_updated: 2026-12-04
 ---
 
 # Software Delivery Governance
@@ -25,6 +25,7 @@ last_updated: 2026-12-03
 - product-owner
 - project-manager
 - [Governance Auditor](roles/governance-auditor.md)
+- [Database, infrastructure and client assignments](authority/ownership.md#specialist-assignments)
 - [DevOps Architect](roles/devops-architect.md)
 - [DevOps Developer](roles/devops-developer.md)
 - [Security Architect](roles/security-architect.md)

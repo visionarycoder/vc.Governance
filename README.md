@@ -2,15 +2,15 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 2.13.0
-last_updated: 2026-12-03
+version: 2.14.0
+last_updated: 2026-12-04
 ---
 
 # Software Delivery Governance
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 2.13.0** (see [VERSION.md](VERSION.md))
+**Current version: 2.14.0** (see [VERSION.md](VERSION.md))
 
 The [work lifecycle](docs/software-delivery-governance/work/work-lifecycle.md) defines the executable transition table consumed by suite adapters. Rebuild the validator when adopting a changed table and requalify the consuming harness.
 

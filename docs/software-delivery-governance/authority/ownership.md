@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [ownership]
 tags: [governance, ownership]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.4.0
+last_updated: 2026-12-04
 ---
 
 # Ownership
@@ -42,3 +42,17 @@ Before creation, assignment, modification, review, reassignment and closure, res
 The CEO may designate an existing owner or establish a temporary agent by durable decision. Record its unique address, purpose, bounded artifacts and actions, reporting and review authorities, independence constraints, activation and expiry or completion condition, and successor or handback procedure. The PM registers the grant through the Scribe before dispatch. Apply ordinary LSI, review and recovery rules. A temporary role cannot self-approve or bypass existing authority.
 
 On expiry or revocation, stop assignments, invalidate outstanding access, reconcile in-flight changes and transfer each address by recorded CEO decision. Preserve evidence and history. Block unresolved transfers and return them to the CEO.
+
+## Specialist assignments
+
+During discovery and whenever scope changes, the SA identifies each managed schema, environment and interactive client in System Design. The PM reconciles these with CEO grants and records each applicable pair below under existing [AA](../roles/application-architect.md) and [Developer](../roles/developer.md) roles. Record the reason for each excluded category. Use the approved resource ID as the component ID in distinct AA and Developer addresses. Bind design, implementation and execution artifacts separately. The Scribe records the grant revision, scope, named assignees, reviewers and handoff evidence before dispatch.
+
+| Trigger | Design owner | Implementation and handoff |
+| --- | --- | --- |
+| Suite manages a persistent schema | Database Architect (Database AA) owns the physical model, keys, constraints, indexes, compatibility window, migration sequence and recovery design. | Database Developer implements versioned definitions, migration scripts, resumable backfills and recovery scripts. Supply the reviewed artifact digest and reconciliation instructions to DevOps. |
+| Suite manages an environment | Infrastructure AA owns environment selection, topology, capacity, isolation, configuration baseline, provisioning, drift correction, reset and retirement. | Infrastructure Developer implements infrastructure as code, provisions approved targets, records actual revisions and drift, and executes authorized retirement with cleanup evidence. Supply the accepted target revision to DevOps. |
+| Application has an interactive client | Client AA owns the client Detailed Design for each platform, including navigation, presentation, state lifetime, accessibility and Manager contracts consumed. | Client Developer implements the presentation and Manager calls. Supply the client build, Manager version and journey mapping for independent verification. |
+
+For a simple schema the Access AA may also hold the Database Architect assignment under a recorded grant. Keep physical schema and Access design addresses distinct. Access owns resource behavior and mapping. A schema shared across components has one Database Architect. The SA resolves cross-component compatibility and ordering. Database ownership never grants another component direct resource access.
+
+Apply the ordinary SA design review, AA plan approval and independent verification to each pair. A contributor cannot approve their own implementation or verification. Split work spanning scopes into linked assignments. Recheck the current registry and accepted input revisions before consuming a handoff. On drift, hold affected work and revalidate dependent evidence. Route design disputes to the SA and ownership disputes to the CEO.

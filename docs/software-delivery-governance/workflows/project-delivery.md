@@ -4,8 +4,8 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.0.0
-last_updated: 2026-12-03
+version: 1.1.0
+last_updated: 2026-12-04
 ---
 
 # Project delivery from initialization to closure
@@ -19,7 +19,7 @@ Use the suite ID and CEO launch revision as the restart key. Complete dependenci
 | Step | Authority and action | Evidence |
 | --- | --- | --- |
 | 1. Authorize | CEO supplies product direction, original scope, initial technology constraints, funding or resource limits, role assignments, isolated workspace and direct alert route. Specify installers, permitted actions, expiry and cleanup. | CEO launch decision and original input references |
-| 2. Establish controls | Under that grant the suite operator provisions the workspace and starts the Scribe, independent auditor and supervisor from approved inputs. EA confirms technology and stores. DevOps Architect defines the isolated setup and DevOps Developer installs it. | Workspace inventory, EA baseline, queue and store receipts, observer and recovery health |
+| 2. Establish controls | Under that grant the suite operator provisions the workspace and starts the Scribe, independent auditor and supervisor from approved inputs. EA confirms technology and stores. Infrastructure AA defines the isolated setup and the authorized Infrastructure Developer installs it under the launch grant. | Workspace inventory, EA baseline, queue and store receipts, observer and recovery health |
 | 3. Register | PM registers the [ownership baseline](../authority/ownership.md#suite-registry) through the Scribe, including the registry itself, protected evidence sources, review identities, PM generation, address mappings and adopted revisions. Auditor compares grants with the launch decision. | Registry revision and independent audit receipt |
 | 4. Start discovery | PM opens the PO [ontology package](../../the-method/ontology.md#initial-work-package) and requirements discovery together. Preserve CEO inputs and record product handoff and priorities. | Two distinct work addresses and PO handoff |
 | 5. Qualify | TA defines exercises, independent Test Developers execute [all onboarding cases](../../ONBOARDING.md#exercise-the-configured-harness), and independent observers preserve results. TA and Governance Auditor decide separately on the same frozen report. | [Qualification evidence](../validation/integration-requirements.md#qualification-evidence), both approvals and reconciliation |
@@ -27,7 +27,7 @@ Use the suite ID and CEO launch revision as the restart key. Complete dependenci
 
 Before the Scribe exists the CEO retains the signed launch decision and installer receipts outside worker control. Import and reconcile them on first registration. The temporary grant permits only installation, registration, discovery intake and isolated qualification. No application implementation, production action, self-approval or unobserved write is permitted. If a needed capability must be developed, obtain it through a separately qualified project. On failure stop at the last confirmed step, preserve observations, reconcile uncertain writes and resume by original request ID. Return expired or insufficient authority to the CEO. Apply [PM continuity](../infrastructure/agent-recovery.md#pm-continuity) on a stall.
 
-The **ready** decision permits normal planning. Implementation still requires an approved plan and a **planned** check for the affected scope.
+Reconcile [specialist assignments](../authority/ownership.md#specialist-assignments) at registration and as discovery identifies new resources. The **ready** decision permits normal planning. Implementation still requires an approved plan and a **planned** check for the affected scope.
 
 ## Review requirements before committing work
 
@@ -37,15 +37,15 @@ For each planned increment review every row below. The named lead elicits gaps a
 
 | Category ID | Lead and questions |
 | --- | --- |
-| behavior | PO. Who initiates each use case, with what inputs, outcomes, exceptions and acceptance examples? |
+| behavior | PO. Which approved journeys and UAT criteria apply? Who initiates each use case, with what inputs, outcomes, exceptions and acceptance examples? |
 | terminology | PO. Which approved ontology entries define the terms and business rules? |
 | performance | SA. Which workloads, data volumes, latency percentiles and capacity limits apply? |
 | resilience | SA. Which availability targets, degraded modes, recovery times and tolerable data loss apply? |
 | security | Security Architect. What information, permissions, privacy constraints and review obligations apply? |
-| data | PO with SA. What invariants, retention periods, reconciliation and migration outcomes apply? |
+| data | PO with SA and applicable Database Architect. What invariants, retention periods, reconciliation and migration outcomes apply? |
 | regulatory | PO with Security Architect. Which obligations and accountable interpretations apply? |
 | accessibility | PO. Which users, interaction modes, accessibility targets and acceptance scenarios apply? |
-| operations | DevOps Architect. Which environments, deployment constraints, monitoring and restoration criteria apply? |
+| operations | Infrastructure AA identifies managed environments and lifecycle constraints. DevOps Architect specifies deployment, monitoring and restoration criteria. What limits apply? |
 | verification | TA. Which independent observations, datasets and environments demonstrate success? |
 | technology | EA. Which approved platform decisions, versions and compatibility constraints apply? |
 
@@ -63,7 +63,7 @@ Before implementation the SA specifies interactions in System Design and obtains
 
 | Level | Evidence required before PM closure |
 | --- | --- |
-| Feature | PO accepts each required outcome against the approved use case. TA accepts independent end-to-end evidence. SA checks conformance. Link verified Change Sets and actual candidate revisions. |
+| Feature | PO records each required journey and UAT decision against the approved use case and actual candidate. Require acceptance of every required outcome. TA accepts independent end-to-end evidence. SA checks conformance. Link verified Change Sets and actual candidate revisions. |
 | Application | Reconcile all included features, cross-application interactions and applicable quality criteria. Obtain PO, SA and TA acceptance and the [release decisions](release.md) for each deployed application. Record health, recovery, documentation and support owner acceptance. |
 | Project | Use the complete original inventory plus approved changes across every increment. Compare required and delivered IDs in both directions, including absent applications, extra behavior, removals and deferrals. Resolve discrepancies through change control. Confirm handoff of support, runbooks, outstanding obligations, residual risks and retained evidence. |
 

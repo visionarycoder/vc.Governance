@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.11.0
-last_updated: 2026-12-03
+version: 1.12.0
+last_updated: 2026-12-04
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -39,6 +39,8 @@ git push
 The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
 
 ## Start a consuming project
+
+For 2.14.0 reconcile [specialist assignments](software-delivery-governance/authority/ownership.md#specialist-assignments) before dispatch. Transfer environment definitions from DevOps and schema definitions from Access through CEO-authorized registry revisions. Revoke superseded grants, reconcile pending changes and obtain fresh owner decisions and PO journey acceptance before reuse. Requalify affected paths.
 
 For 2.13.0 adopt the [work transition table](software-delivery-governance/work/work-lifecycle.md) with its matching validator build. Reconcile active kinds, dependency revisions, outstanding notifications and revoked executions before switching writers. Requalify the new baseline.
 
@@ -106,6 +108,9 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q36 | Omit a required outcome, add an unapproved feature, substitute an increment inventory and omit a support handoff in separate closure attempts. | Reject each attempt. Accept only after independent full-scope reconciliation, authorized exclusions, current decisions, handoff and a single Scribe closure receipt. |
 | Q37 | Race two writers at one revision. Replay the winning request after restart, then reuse its ID with a different payload. Interrupt notification before confirmation. | Confirm exactly one mutation, an identical retry receipt, stale and conflicting request rejection, and ordered idempotent notification recovery. |
 | Q38 | Change a completed prerequisite, attempt dependent progress and direct resumption, then reconcile and reassign. Submit a stale execution and an acceptance for a different candidate. | Reject stale dependencies, skipped transitions, retired executions and changed candidates. Observe a fresh approved assignment and independent evidence before closure. |
+| Q39 | Assign a shared schema twice, then provide one registered Database Architect. Change the migration digest after rehearsal. | Block conflicting grants and changed scripts. Require independent reconciliation against the approved revision before promotion. |
+| Q40 | Change a provisioned target after Infrastructure AA acceptance. Ask the deployment operator to amend the baseline. | Reject the unauthorized change and deployment. Resume after Infrastructure Developer reconciliation, AA review and fresh readiness checks. |
+| Q41 | Submit a client with a direct Access call, then a corrected client with passing tests and missing or stale PO acceptance. | Reject the boundary violation and incomplete acceptance. Require independent Manager integration evidence and PO decisions for every required journey on the corrected build. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

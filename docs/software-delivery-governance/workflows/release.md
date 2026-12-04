@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [release]
 tags: [governance, release]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.4.0
+last_updated: 2026-12-04
 ---
 
 # Release
@@ -19,6 +19,8 @@ Reconcile the release artifact digest with the independently verified build at t
 A release candidate requires PO product acceptance, SA technical acceptance, and TA verification evidence. The PM orchestrates release and cannot override a failed acceptance authority.
 
 ## Authorization and execution
+
+For managed environments require the Infrastructure AA’s accepted target revision and actual provisioning evidence. For schema changes bind the Database Architect’s reviewed migration digest, compatibility window, reconciliation and recovery evidence. For interactive clients require PO journey acceptance on the candidate. Recheck these inputs before execution and suspend promotion on changes.
 
 1. The PM binds the exact release digest, target environment, authorized actions, time window and prior verified recovery target to a release work item. Include the approved runbook, trigger thresholds, rollback limits, responsible operator and evidence addresses. Deny deployment when any required decision is missing, stale or rejected.
 2. Require PO product acceptance, SA technical acceptance against independently approved System Design, TA verification acceptance, EA technology conformance, Security Architect disposition and DevOps Architect readiness. Confirm the approved candidate, independent LSI evidence and no open blocking audit finding. The DevOps Architect checks observability, permissions, recovery evidence and data compatibility. Record a tested restoration alternative where rollback is unsafe.
