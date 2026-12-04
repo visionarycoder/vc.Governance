@@ -29,7 +29,7 @@ check(len(edges) == len(expected) and set(edges) == expected, lifecycle,
       "Documented lifecycle and executable transitions disagree")
 onboarding = docs / "ONBOARDING.md"
 cases = re.findall(r"^\| (Q\d+) \|", read(onboarding), re.M)
-check(len(cases) >= 41 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
+check(len(cases) >= 49 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
       onboarding, "Missing or reordered qualification cases")
 version = read(root / "VERSION.md").split("# VERSION\n", 1)[1].strip().splitlines()[0]
 for path in [root / "README.md", root / "VERSION.md"]:

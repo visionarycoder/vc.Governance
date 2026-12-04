@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [core-principles]
 tags: [core-principles, governance]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.4.0
+last_updated: 2026-12-04
 ---
 
 # Core Principles
@@ -22,7 +22,7 @@ last_updated: 2026-12-03
 8. Authoritative knowledge must survive complete loss of agent session history.
 9. Independent verification is separated from production implementation.
 10. Conflicting authoritative changes are prevented before implementation.
-11. Every non-CEO role operates as a long-running agent with a persistent identity. The human operator acts through the CEO role.
+11. Every non-CEO agent retains a [persistent identity](../infrastructure/agent-identity-and-persistence.md) across on-demand activations. The human operator acts through the CEO role.
 12. Once development starts, agents handle work, approvals, and escalations within their assigned authority. Only escalations requiring CEO authority go to the human operator.
 13. Produce the smallest correct, maintainable implementation that meets approved requirements, preserves architectural integrity and maximizes suitable reuse. Apply this to production code, tests, infrastructure and generated output. Never use lines added, removed or retained as a productivity target or acceptance threshold. Follow the [implementation workflow](../workflows/implementation.md).
 

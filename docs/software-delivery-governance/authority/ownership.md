@@ -30,7 +30,7 @@ The PM maintains one suite-owned registry at `governance/ownership-registry`. Th
 | Required field | Meaning |
 | --- | --- |
 | Artifact address | Canonical stable identity after alias resolution |
-| Owner | Exactly one active agent address |
+| Owner | Exactly one registered, non-retired agent address, including while sleeping |
 | Authority reference | Governing role and scope or durable CEO decision |
 | Revision and validity | Expected previous revision, effective start, expiry if temporary, superseded record |
 | Audit evidence | Request, authorizer, Scribe receipt and change reason |

@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.7.1
+version: 1.8.1
 last_updated: 2026-12-04
 ---
 
@@ -32,9 +32,9 @@ Record the request and decision durably before applying an effect. Capture the r
 
 ## Define and assign
 
-Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent, current runtime, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and logical record addresses or bounded file paths. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve the [registry](../authority/ownership.md#suite-registry), PO priority, security impact, deployment impact and overlapping assignments before granting write access. Identify applicable reviews and record reasons for exclusions. Escalate unclear ownership directly to the CEO.
+Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent address, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and logical record addresses or bounded file paths. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve the [registry](../authority/ownership.md#suite-registry), PO priority, security impact, deployment impact and overlapping assignments before granting write access. Identify applicable reviews and record reasons for exclusions. Escalate unclear ownership directly to the CEO.
 
-Assign a unique execution identifier for this assignment. The harness binds the persistent agent address, runtime identity, parent, execution identifier, and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
+At dispatch, issue a fresh execution identifier for this assignment. The harness binds the suite, [persistent agent address](../infrastructure/agent-identity-and-persistence.md), activation ID, runtime identity, parent, execution identifier and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
 
 ## Authorize implementation
 
@@ -46,7 +46,7 @@ Exclude test writes from all production assignments, including specialist and De
 
 ## Observe work and reconcile scope
 
-At each consequential action, the harness checks the active assignment, execution identifier, ownership, and permitted operation. Record the work item, actor, runtime, parent where applicable, operation, target, time, outcome, and associated revision or evidence reference. Cover artifact writes, delegation, approvals, external side effects, rejected attempts, and lifecycle transitions. The harness maintains this record outside the worker's write authority.
+At each consequential action, the harness checks the current activation, active assignment, execution identifier, ownership, and permitted operation. Record the work item, actor, runtime, parent where applicable, operation, target, time, outcome, and associated revision or evidence reference. Cover artifact writes, delegation, approvals, external side effects, rejected attempts, and lifecycle transitions. The harness maintains this record outside the worker's write authority.
 
 At review submission and again before closure, compare the starting baseline with the actual candidate independently of the worker's change list. Include added, modified, deleted, renamed, and newly created untracked deliverables. Reconcile status receipts against the actual store revisions and approved transitions. Check both ends of a rename and reconcile observed external actions with their authorization. Preserve the observed changes and report any mismatch as a blocker to the PM and affected owner. Pause the affected work until its disposition is recorded and the candidate is reconciled again. For example, a Manager assignment that changes an Engine contract requires the Engine contract owner's decision and a revised assignment before that change can be accepted.
 
@@ -54,7 +54,7 @@ If the consuming harness cannot enforce a required decision, independently obser
 
 ## Pause, recover, and reassign
 
-Maintain one active writer for each assignment and sequence concurrent modifications to the same authoritative artifact. On pause, reassignment, or recovery, invalidate the prior execution identifier before granting another writer access. Check the identifier at the point a write or decision takes effect, including queued results. Reject late writes from a superseded runtime and record the rejection. The PM reconciles in-flight actions and discrepancies before issuing a new identifier. The replacement retains the persistent agent address and contributor history. An unresolved external action stays blocked until the actual outcome is established.
+Allow at most one active writer for each assignment and sequence concurrent modifications to the same authoritative artifact. On sleep, pause, reassignment, or recovery, invalidate the prior execution identifier before granting another writer access. Check the identifier at the point a write or decision takes effect, including queued results. Reject late writes from a superseded runtime and record the rejection. The PM reconciles in-flight actions and discrepancies before issuing a new identifier. The replacement retains the persistent agent address and contributor history. An unresolved external action stays blocked until the actual outcome is established.
 
 ## Review and close
 

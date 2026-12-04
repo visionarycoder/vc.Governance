@@ -92,6 +92,7 @@ Start with [instruction precedence and decision ownership](authority/ownership.m
 
 ## Integrity
 
+- [Virtual actors](infrastructure/agent-identity-and-persistence.md) retain ownership and receive messages by [address](infrastructure/address-resolution.md) while sleeping.
 - [Runtime enforcement](work/agent-work-procedure.md#runtime-enforcement), [recovery configuration](infrastructure/agent-recovery.md#recovery-policy) and [operational qualification](validation/integration-requirements.md#qualification-evidence) govern suite readiness.
 - [Logical Software Integrity](validation/logical-software-integrity.md) defines machine-enforceable Change Set gates.
 - [LSI integration requirements](validation/integration-requirements.md) records follow-up contracts for `vc.Agentic` and `vc.Ifx`.

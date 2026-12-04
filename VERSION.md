@@ -28,8 +28,8 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 | 2.15.0 | 2026-12-04 | Required instruction consistency at acceptance for every change across the three framework repositories. Added a dedicated CI check and merge queue coverage. |
 | 2.14.1 | 2026-12-04 | Reconciled ownership, bootstrap, recovery, release evidence and store guidance. Added instruction consistency checks. |
 | 2.14.0 | 2026-12-04 | Assigned database, infrastructure and client specialists and clarified PO journey and UAT ownership. Existing suites must migrate grants under the approved 2.x policy. |
-| 2.13.0 | 2026-12-03 | Embedded work transition rules and added dependency, recovery, client acceptance, environment and data migration guidance. |
-| 2.12.0 | 2026-12-03 | Added bounded suite initialization, requirements completeness, integration planning and end-to-end evidence, and scope reconciliation through project closure. Added four delivery checks and onboarding cases Q33–Q36. |
+| 2.13.0 | 2026-12-04 | Embedded work transition rules and added dependency, recovery, client acceptance, environment and data migration guidance. Added bounded suite initialization, requirements completeness, integration planning and end-to-end evidence, and scope reconciliation through project closure. Added four delivery checks and onboarding cases Q41–Q44. |
+| 2.12.0 | 2026-12-04 | Defined virtual actors, durable delivery, on-demand activation, sleep, recovery and qualification across suite harnesses. |
 | 2.11.0 | 2026-12-03 | Required contract publication before service work, minimum implementation plans, independent duplicate analysis, architect-led IFX reuse, debt priorities and audited increment closure. Defined local SQLite defaults and Scribe views for new suites. |
 | 2.10.0 | 2026-12-03 | Defined runtime enforcement, configurable recovery deadlines and independent operational qualification before suite development. |
 | 2.9.0 | 2026-12-03 | Added independent System Design approval, audit and PM continuity, ownership registration, CEO appointments, PO priorities, DevOps delivery and security oversight. |

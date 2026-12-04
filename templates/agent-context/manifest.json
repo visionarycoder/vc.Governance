@@ -1,4 +1,5 @@
 {
+  "suite": "<suite-id>",
   "address": "agent/<role>",
   "role": "<role-name>",
   "authority_ref": "role/<role-name>",
@@ -7,5 +8,5 @@
   "last_checkpoint": null,
   "active_work": [],
   "open_messages": [],
-  "status": "active"
+  "status": "registered"
 }
