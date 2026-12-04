@@ -29,12 +29,21 @@ check(len(edges) == len(expected) and set(edges) == expected, lifecycle,
       "Documented lifecycle and executable transitions disagree")
 onboarding = docs / "ONBOARDING.md"
 cases = re.findall(r"^\| (Q\d+) \|", read(onboarding), re.M)
-check(len(cases) >= 49 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
+check(len(cases) >= 53 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
       onboarding, "Missing or reordered qualification cases")
 version = read(root / "VERSION.md").split("# VERSION\n", 1)[1].strip().splitlines()[0]
 for path in [root / "README.md", root / "VERSION.md"]:
     check(f"version: {version}\n" in read(path), path, "Repository version mismatch")
 check(f"**Current version: {version}**" in read(root / "README.md"), root / "README.md", "Stale version")
+
+# Check the coordinated runtime contract is linked from adoption and acceptance.
+runtime = gov / "infrastructure/durable-context-and-rehydration.md"
+for term in ("## Agent runtime directory", "## Shared events and local state",
+             "## Multi-human coordination", ".agentic/local/", "last-write-wins"):
+    check(term in read(runtime), runtime, f"Missing runtime contract: {term}")
+for path in (onboarding, gov / "infrastructure/address-resolution.md",
+             gov / "artifacts/status-records.md", gov / "roles/ceo.md"):
+    check("durable-context-and-rehydration.md#" in read(path), path, "Missing runtime contract reference")
 
 # Check the ownership table and concrete workflow handoffs independently.
 rules = {

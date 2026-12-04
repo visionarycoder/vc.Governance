@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.15.0
+version: 2.16.0
 last_updated: 2026-12-04
 ---
 
 # VERSION
 
-2.15.0
+2.16.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.16.0 | 2026-12-04 | Defined the `.agentic` runtime directory, portable immutable records, single multi-human runtime authority, replay and migration rules, and Q50–Q53 qualification. |
 | 2.15.0 | 2026-12-04 | Required instruction consistency at acceptance for every change across the three framework repositories. Added a dedicated CI check and merge queue coverage. |
 | 2.14.1 | 2026-12-04 | Reconciled ownership, bootstrap, recovery, release evidence and store guidance. Added instruction consistency checks. |
 | 2.14.0 | 2026-12-04 | Assigned database, infrastructure and client specialists and clarified PO journey and UAT ownership. Existing suites must migrate grants under the approved 2.x policy. |

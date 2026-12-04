@@ -6,13 +6,13 @@ owner: agent/ceo
 status: active
 aliases: [agent-identity-and-persistence]
 tags: [agent-identity-and-persistence, governance]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-04
 ---
 
 # Agent Identity and Persistence
 
-Every non-CEO agent is a **virtual actor**. The suite keeps its identity, ownership, obligations and mailbox available by [address](global-addressing.md) even when no model session is running. The human operator acts through the CEO role. The suite can run fewer workers than it has registered agents.
+Every non-CEO agent is a **virtual actor**. The suite keeps its identity, ownership, obligations and mailbox available by [address](global-addressing.md) even when no model session is running. Authorized humans act through the single logical CEO authority as defined in [multi-human coordination](durable-context-and-rehydration.md#multi-human-coordination). The suite can run fewer workers than it has registered agents.
 
 ## Identity and authority
 
@@ -24,7 +24,7 @@ Every non-CEO agent is a **virtual actor**. The suite keeps its identity, owners
 | Execution ID | One dispatch of an assignment within an activation. Renew on redispatch. |
 | Message ID and correlation ID | One durable request or response and its conversation. Keep the same message ID on retry. |
 
-Keep the role, authority reference, address history and lifecycle in the suite directory. Keep the current binding and its revocation history in trusted harness records. A session, machine, model or work item cannot identify the owner. Recheck [ownership](../authority/ownership.md), holds, current PM generation, execution scope and contributor lineage at each delivery effect, including queued effects. Independent oversight uses the standing CEO mandate.
+Keep the role, authority reference and address history in the suite's approved portable registration records and lifecycle in its authoritative runtime. Use the [agent runtime directory](durable-context-and-rehydration.md#agent-runtime-directory). Keep the current binding and its revocation history in trusted harness records. A session, machine, model or work item cannot identify the owner. Recheck [ownership](../authority/ownership.md), holds, current PM generation, execution scope and contributor lineage at each delivery effect, including queued effects. Independent oversight uses the standing CEO mandate.
 
 ## Lifecycle
 

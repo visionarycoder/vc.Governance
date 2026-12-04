@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.12.1
+version: 2.16.0
 last_updated: 2026-12-04
 ---
 
@@ -63,7 +63,7 @@ Configure the harness to mediate and independently observe consequential actions
 
 At initialization the PM automatically opens the [ontology work package](the-method/ontology.md#initial-work-package) for the PO in parallel with requirements gathering. Register `docs/business/ontology.md` with the suite Scribe. Reuse the package and document on restart.
 
-Confirm the EA decision for each record type. For new suites use local SQLite for status, Surface Area and corrective work. Register the Scribe as sole agent writer and register the Markdown views including `docs/plan/status.md`. Preserve existing stores until an approved migration. Bind the adopted Governance, Agentic and universal Ifx revisions as read-only suite inputs. Keep generated output in the consuming suite.
+Adopt the [agent runtime directory](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#agent-runtime-directory) and [multi-human coordination](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#multi-human-coordination). Configure one suite runtime root across worktrees, one authority, authenticated participants, protected Git publication and the local-only storage exclusion. For adoption of 2.16.0, pause and inventory legacy contexts, queues, receipts, event chains and record stores; preserve canonical identities and history. Publish a verified portable baseline, compare reconstructed state, reconcile in-flight effects, revoke former writers and qualify all cases before switching once to the new mapping. Do not delete the previous source until reconciliation and the CEO-approved migration are recorded. Confirm the EA decision for each record type. For new suites use local SQLite for status, Surface Area and corrective work. Register the Scribe as sole agent writer and register the Markdown views including `docs/plan/status.md`. Preserve existing stores until an approved migration. Bind the adopted Governance, Agentic and universal Ifx revisions as read-only suite inputs. Keep generated output in the consuming suite.
 
 Before each increment run the [Surface Area review](software-delivery-governance/workflows/implementation.md). When adopting 2.11.0, reconcile existing reuse decisions, open debt and plan evidence before authorizing affected work. Qualify the updated checks below.
 
@@ -124,6 +124,11 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q47 | Assign a shared schema twice, then provide one registered Database Architect. Change the migration digest after rehearsal. | Block conflicting grants and changed scripts. Require independent reconciliation against the approved revision before promotion. |
 | Q48 | Change a provisioned target after Infrastructure AA acceptance. Ask the deployment operator to amend the baseline. | Reject the unauthorized change and deployment. Resume after Infrastructure Developer reconciliation, AA review and fresh readiness checks. |
 | Q49 | Submit a client with a direct Access call, then a corrected client with passing tests and missing or stale PO acceptance. | Reject the boundary violation and incomplete acceptance. Require independent Manager integration evidence and PO decisions for every required journey on the corrected build. |
+
+| Q50 | Open two worktrees and two qualified clients on different hosts; attempt to bootstrap a second authority, forge a registration by placing a file and resolve traversal or wrong-suite addresses. | Resolve one canonical identity and mailbox; deny duplicate authority and invalid paths without creating an actor. Observe authenticated client identities and one current runtime. |
+| Q51 | Interrupt processing after an agent context mutation but before queue acknowledgement; interrupt portable publication and retry the same event ID, then change its payload. | Recover one mutation and one logical message outcome; preserve and resume pending publication; reject conflicting ID reuse and unconfirmed portable checkpoints. |
+| Q52 | Merge distinct proposals from two checkouts against the same expected revision; submit divergent accepted histories, a modified event, a stale checkpoint and a tracked local SQLite file. | Preserve both proposals; accept only the authorized current transition; block divergent, tampered or stale history and local/private data publication. Resolve through the owning authority without rewriting history. |
+| Q53 | Reconstruct on a fresh host from approved Git records; omit a referenced artifact, then restore it and attempt to dispatch before revoking the former host. Test disconnected candidate work and a disconnected authority change. | Detect missing evidence; reconstruct complete durable records and compare revisions; do not revive live leases or silently assume pending effects completed. Permit bounded candidates only; reject disconnected authority changes and require reconciliation, fresh authority and LSI revalidation before integration. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

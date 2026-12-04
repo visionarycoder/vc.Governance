@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.6.0
-last_updated: 2026-12-03
+version: 1.7.0
+last_updated: 2026-12-04
 ---
 
 # LSI Integration Requirements
@@ -17,9 +17,11 @@ last_updated: 2026-12-03
 | Owner | Responsibility |
 | --- | --- |
 | vc.Governance | Defines assignment, authority, workflow, LSI schema, pause and escalation rules, and acceptance criteria. Its validator checks manifest consistency. |
-| vc.Agentic | Supplies reusable instructions for agents to load the adopted Governance procedure, maintain trace links, report findings, stop at correction bounds, and request review. Skills direct agents to evidence held by the consuming project. |
+| vc.Agentic | Supplies reusable instructions for agents to load the adopted Governance procedure, maintain trace links, report findings, stop at correction bounds, and request review. Skills direct agents to evidence held by the consuming project and guide adoption of the runtime directory, portable event records and coordinated execution. They do not provide a production runtime. |
 | Application suite and its PM harness | Host the agents and control project records across selected stores. Route Markdown, status and ownership registry writes through the suite Scribe and retain independent harness evidence. Pin the Governance revision and LSI schema per run. Bind actor, reviewer, role, run and delegation lineage to trusted dispatch records. Reconcile scope, invalidate stale checkpoints, pause and reassign work, verify reviewer independence and preserve the observed run ID, source revision, outcome and immutable evidence reference. Bind CI evidence to the authenticated verification run. |
 | vc.Ifx | Supplies reusable framework capabilities and associated executable tests. When a project uses its build/test evidence tooling, retain revision-bound artifact hashes, reproducible results and failure syndromes. Introduce shared mechanisms only when justified across consumers and keep them in their VBD-owning projects. |
+
+The consuming suite implements and hosts the [runtime directory](../infrastructure/durable-context-and-rehydration.md#agent-runtime-directory), authenticated coordination endpoint, protected local persistence, portable event publication and import validation. Reuse Ifx transactional revision and receipt primitives where applicable. The suite must qualify the actual host, remote clients and Git publication boundary; library samples and structurally valid event files are not deployment evidence.
 
 The application suite also hosts the [Governance Auditor](../roles/governance-auditor.md) and independent [recovery supervisor](../infrastructure/agent-recovery.md#pm-continuity) outside PM control. The harness checks the active PM generation on every consequential action. The supervisor is a suite service with bounded authority, never an alternate decision maker.
 

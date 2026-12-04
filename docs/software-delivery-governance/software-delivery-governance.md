@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.6.1
+version: 2.7.0
 last_updated: 2026-12-04
 ---
 
@@ -52,6 +52,7 @@ Start with [instruction precedence and decision ownership](authority/ownership.m
 - agent-identity-and-persistence
 - [Agent recovery and PM continuity](infrastructure/agent-recovery.md)
 - context-management
+- [Agent runtime directory and multi-human coordination](infrastructure/durable-context-and-rehydration.md#agent-runtime-directory)
 
 ## Artifacts
 - artifact-lifecycle
