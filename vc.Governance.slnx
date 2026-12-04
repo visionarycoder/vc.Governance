@@ -56,6 +56,8 @@
   </Folder>
   <Folder Name="/tools/">
     <File Path="tools/TOOLS.md" />
+    <File Path="tools/Test-CSharpLayout.ps1" />
+    <File Path="tools/Test-CSharpLayoutFixtures.ps1" />
     <File Path="tools/check_instructions.py" />
     <File Path="tools/governance-validator/IntegrityManifestValidator.cs" />
     <File Path="tools/governance-validator/tests/Program.cs" />

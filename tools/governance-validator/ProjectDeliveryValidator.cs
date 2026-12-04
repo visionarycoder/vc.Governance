@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 
+namespace vc.Governance;
+
 public static class ProjectDeliveryValidator
 {
     private static readonly string[] Stages = ["ready", "planned", "integrated", "closed"];
