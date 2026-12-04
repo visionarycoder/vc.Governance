@@ -2,8 +2,8 @@
 title: Agent Context Templates
 address: governance/templates/agent-context
 owner: agent/pm
-version: 1.7.0
-last_updated: 2026-12-03
+version: 1.8.0
+last_updated: 2026-12-04
 ---
 
 # Agent Context Templates
@@ -18,6 +18,8 @@ The context examples are templates. The recovery policy supplies approved defaul
 | `manifest.json` | Identity snapshot for a new agent address. A cache that can always be rebuilt from the log. |
 | `event.jsonl` | One example event per type. Real logs are append-only, one JSON object per line. |
 | `checkpoint.json` | Derived snapshot at a given event sequence. Disposable. |
+
+Scope each store to one suite. Match the suite and canonical address before loading a [virtual actor](../../docs/software-delivery-governance/infrastructure/agent-identity-and-persistence.md). A new manifest starts registered. Before sleep capture pending effect references, holds, next checks and the next safe action. Refresh these from authoritative records on wake. A cached status or old runtime ID cannot restore execution authority.
 
 ## Event fields
 

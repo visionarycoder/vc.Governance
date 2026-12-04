@@ -6,8 +6,8 @@ owner: agent/governance-auditor
 status: active
 aliases: [governance-auditor]
 tags: [governance, governance-auditor]
-version: 1.1.0
-last_updated: 2026-12-03
+version: 1.2.0
+last_updated: 2026-12-04
 ---
 
 # Governance Auditor
@@ -19,3 +19,5 @@ Inspect the ownership registry, assignments, observed changes, contributor linea
 A blocking finding prevents the affected transition. The responsible owner corrects the problem through governed work. The auditor independently checks the correction and records resolution. The PM may resume only after the original hold has a linked disposition. Findings about the auditor itself go directly to the CEO for independent review. Escalate disputed or unresolved findings to the CEO. For PM failure use [PM continuity](../infrastructure/agent-recovery.md#pm-continuity). The suite supervisor reports loss of auditor coverage directly to the CEO and suspends unobserved actions until coverage and evidence are reconciled.
 
 At [increment closure](../workflows/clone-detection.md#increment-closure), reconcile independent scans, technical decisions, actual migrations, exceptions, Surface Area revisions and regression evidence. Block unsupported closure without selecting code changes or accepting delivery.
+
+Compare the suite directory, mailbox, deadlines and dispatch history. Detect competing activations, stranded eligible work, missed checks and effects after revocation. Exclude verified sleep from worker heartbeat expectations. Maintain independent coverage between model calls and apply [PM continuity](../infrastructure/agent-recovery.md#pm-continuity) if PM action is overdue.
