@@ -6,7 +6,7 @@ owner: agent/scribe
 status: active
 aliases: [scribe]
 tags: [scribe, governance]
-version: 1.4.1
+version: 1.5.0
 last_updated: 2026-12-04
 ---
 
@@ -30,3 +30,7 @@ The Scribe serializes [ownership registry](../authority/ownership.md) changes in
 Before activating a replacement Scribe, revoke the prior writer at the storage boundary. Recover pending requests and receipts from suite-owned state and reconcile any in-flight write before resuming. The suite's harness keeps independent action evidence outside agent and Scribe write authority. Attribute content to its contributors and record the Scribe separately as the writer. Apply the existing [agent work procedure](../work/agent-work-procedure.md) to delegation, review, and recovery.
 
 The Scribe can [sleep](../infrastructure/agent-identity-and-persistence.md) after handing off its queue and publication obligations durably. Monitor new requests and due publications outside its session. Verify exclusive writer authority and reconcile receipts before processing them on wake.
+
+## Portable records
+
+Apply the [agent runtime directory and shared event contract](../infrastructure/durable-context-and-rehydration.md#shared-events-and-local-state). Publish authorized portable transitions and views from the committed source revision through the durable queue; preserve actual authorizer, Scribe receipt, event ID and publication confirmation. Do not publish private runtime state, overwrite accepted events, or resolve divergent decisions by choosing a branch. Independent audit and supervisor records retain their separate write boundary.

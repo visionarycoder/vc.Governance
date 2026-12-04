@@ -2,7 +2,7 @@
 title: Agent Context Templates
 address: governance/templates/agent-context
 owner: agent/pm
-version: 1.8.0
+version: 1.9.0
 last_updated: 2026-12-04
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-04
 
 Blank, non-normative starting shapes for an agent's durable context, as described in [durable context and rehydration](../../docs/software-delivery-governance/infrastructure/durable-context-and-rehydration.md).
 
-The context examples are templates. The recovery policy supplies approved defaults for suite adoption. Real logs, manifests, and checkpoints are runtime state, are hosted by the application suite, and are stored per agent address (for example `state/agent/sa/`).
+The context examples are templates. The recovery policy supplies approved defaults for suite adoption. Real local logs and checkpoints are hosted by the application suite (for example `.agentic/local/agents/sa/`). The registered manifest and approved portable events belong under `.agentic/shared/`. Use the [runtime directory](../../docs/software-delivery-governance/infrastructure/durable-context-and-rehydration.md#agent-runtime-directory); the examples below describe the local stream, not the Git merge format. Exclude `.agentic/local/` from Git, including database sidecars, and validate the staged portable record set before acceptance.
 
 | File | Use |
 |------|-----|
