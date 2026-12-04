@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, solution-and-project-organization, standards]
 aliases: [solution-and-project-organization]
-version: 1.4.0
-last_updated: 2026-12-03
+version: 1.4.2
+last_updated: 2026-12-04
 ---
 
 # Solution and Project Organization
@@ -18,7 +18,7 @@ last_updated: 2026-12-03
 - A project is a build unit and normally produces one assembly.
 - Add a project only for a concrete boundary, deployment, dependency, reuse, test, or ownership reason.
 - Organize namespaces by feature or governed component, not by technical type collections.
-- Match namespace and folder structure unless a documented constraint prevents it.
+- Use the exact project RootNamespace followed by the case-sensitive directory segments below the project. When moving a file, update its namespace, imports, qualified references, generators and metadata lookups in the same change. Start owned namespaces with `vc.`. Use one file-scoped namespace and one top-level type per C# file. Nested declarations stay with their owner. Name the file after the type, ignoring generic parameters when it is the only type of that name in its namespace. If different arities coexist, keep the non-generic name and suffix each generic filename. Use `Identity.cs` and `IdentityOfT.cs` for `Identity` and `Identity<T>`. For multiple parameters use their declared names joined by `And`, as in `QuerySpecOfTAndTResult.cs`. Re-evaluate siblings on addition or removal. Only actual partial declarations may use a descriptive suffix such as `Identity.Serialization.cs`. Keep a primary file for the type. Compiler-generated sources and pure top-level executable statements are exempt. Files that contain only global imports or assembly attributes declare no type. Run `pwsh -NoProfile -File tools/Test-CSharpLayout.ps1` from the repository root before submitting changes.
 - Keep production, unit-test, integration-test, benchmark, and tooling projects separate when their dependencies or lifecycle differ.
 - Project references must follow the approved dependency direction and the closed call hierarchy defined in architecture-and-vbd-boundaries.
 
@@ -40,7 +40,7 @@ The PM sequences initialization before concurrent project additions. Route share
 
 - The CEO provides initial product and technology direction. The [PO](../../software-delivery-governance/roles/product-owner.md) owns feature requirements, use cases and user input documentation when development starts, reviews feature coverage and owns product acceptance. The EA owns top-level technology decisions after handoff and reviews conformance.
 - The SA owns the suite structure. The AA defines component projects in detailed design. Developers implement the approved design.
-- The [TA](../../software-delivery-governance/roles/test-architect.md) independently owns test requirements, coverage, infrastructure and verification design and accepts test evidence. The SA reviews verification design for conformance and the Test Developer implements the approved tests and infrastructure. Creating test folders grants no approval.
+- The [TA](../../software-delivery-governance/roles/test-architect.md) independently owns test requirements, coverage, test harnesses and verification design and accepts test evidence. The SA reviews verification design for conformance and the Test Developer implements the approved tests and test harnesses. Shared resources follow the [environment ownership rules](../../software-delivery-governance/authority/ownership.md#resolving-instructions). Creating test folders grants no approval.
 
 ## Suggested project roles
 

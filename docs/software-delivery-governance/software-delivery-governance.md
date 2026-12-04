@@ -6,11 +6,13 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.5.0
+version: 2.6.1
 last_updated: 2026-12-04
 ---
 
 # Software Delivery Governance
+
+Start with [instruction precedence and decision ownership](authority/ownership.md#resolving-instructions).
 
 > [!abstract] Purpose
 > Defines authority, ownership, orchestration, artifact governance, communication, validation, recovery, and delivery workflows for the software delivery system.
@@ -25,6 +27,7 @@ last_updated: 2026-12-04
 - product-owner
 - project-manager
 - [Governance Auditor](roles/governance-auditor.md)
+- [Database, infrastructure and client assignments](authority/ownership.md#specialist-assignments)
 - [DevOps Architect](roles/devops-architect.md)
 - [DevOps Developer](roles/devops-developer.md)
 - [Security Architect](roles/security-architect.md)
@@ -69,6 +72,8 @@ last_updated: 2026-12-04
 - active-message-queue
 
 ## Validation and Workflows
+
+- [Project initialization, requirements completeness, integration and project acceptance](workflows/project-delivery.md)
 - governance-validation
 - rebirth-test
 - requirement-change

@@ -6,8 +6,8 @@ owner: agent/po
 status: active
 aliases: [ontology, project-ontology]
 tags: [method, ontology, requirements]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2026-12-04
 ---
 
 # Project Ontology
@@ -18,7 +18,7 @@ The application suite maintains one authoritative ontology at `docs/business/ont
 
 ## Initial work package
 
-1. At project initialization the PM automatically creates a work package for the PO alongside requirements gathering. On restart, resume the existing package. Use the CEO's initial direction, original user input, use cases and feature requirements. Preserve the CEO's initial product authority through handoff.
+1. During isolated initialization the PM registers PO ontology and requirements intake together. Dispatch both work packages only after readiness. On restart, resume the existing package. Use the CEO's initial direction, original user input, use cases and feature requirements. Preserve the CEO's initial product authority through handoff.
 2. The PO extracts the nouns, verbs, distinctions and rules needed to express current behavior. Link each entry to its source revision. Record conflicting statements and unknowns without inventing answers.
 3. The PO approves resolved entries and submits them to the Scribe with the expected revision. The PM checks the receipt, source links, affected work and disposition of open questions before closing the package. A recorded deferral includes the trigger for revisiting it. Block only work that needs an unresolved meaning.
 4. On later discoveries, the PM creates a follow-up package for the PO or links the proposal to an existing package for the same issue. Include the proposed wording, source, affected entries, consumers and reason. The PO records approval, rejection or deferral and rationale.

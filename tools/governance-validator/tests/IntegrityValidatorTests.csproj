@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <RootNamespace>vc.Governance.Tests</RootNamespace>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,6 +10,7 @@
     <ProjectReference Include="../GovernanceValidator.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="../../../templates/project-delivery/*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../templates/logical-software-integrity/change-set.lsi.json" Link="change-set.lsi.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
