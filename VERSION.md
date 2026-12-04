@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.14.1
+version: 2.15.0
 last_updated: 2026-12-04
 ---
 
 # VERSION
 
-2.14.1
+2.15.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.15.0 | 2026-12-04 | Required instruction consistency at acceptance for every change across the three framework repositories. Added a dedicated CI check and merge queue coverage. |
 | 2.14.1 | 2026-12-04 | Reconciled ownership, bootstrap, recovery, release evidence and store guidance. Added instruction consistency checks. |
 | 2.14.0 | 2026-12-04 | Assigned database, infrastructure and client specialists and clarified PO journey and UAT ownership. Existing suites must migrate grants under the approved 2.x policy. |
 | 2.13.0 | 2026-12-03 | Embedded work transition rules and added dependency, recovery, client acceptance, environment and data migration guidance. |

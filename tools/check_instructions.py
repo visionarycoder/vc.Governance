@@ -53,12 +53,19 @@ for name, patterns in rules.items():
     for pattern in patterns:
         check(re.search(pattern, read(gov / name)), gov / name, f"Review missing ownership rule {pattern}")
 
+acceptance = gov / "work/work-acceptance.md"
+check("## Instruction consistency" in read(acceptance), acceptance, "Missing acceptance criterion")
+check("work-acceptance.md#instruction-consistency" in read(root / "AGENTS.md"),
+      root / "AGENTS.md", "Missing instruction acceptance link")
+
 conflicts = re.compile(
     r"\bDevOps(?: Architect| Developer)? (?:provisions?\b|provides shared execution capacity|owns (?:shared compute|provisioning))"
     r"|\bTA owns the test environment definition|\bSA approves (?:its own|the) System Design"
     r"|\bproduction developers? (?:write|create|modify|implement|author)s? (?:their own |unit )?tests"
     r"|\b(?:resume|restore) the (?:revoked|suspended) execution\b", re.I)
-for path in docs.rglob("*.md"):
+entrypoints = [root / name for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md",
+                                       ".agents/README.md", ".github/copilot-instructions.md")]
+for path in [*entrypoints, *docs.rglob("*.md")]:
     body = re.sub(r"(?ms)^```.*?^```", "", read(path))
     for n, line in enumerate(body.splitlines(), 1):
         if conflicts.search(line):
