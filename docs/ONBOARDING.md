@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 1.10.0
+version: 1.11.0
 last_updated: 2026-12-03
 ---
 
@@ -39,6 +39,8 @@ git push
 The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
 
 ## Start a consuming project
+
+For 2.13.0 adopt the [work transition table](software-delivery-governance/work/work-lifecycle.md) with its matching validator build. Reconcile active kinds, dependency revisions, outstanding notifications and revoked executions before switching writers. Requalify the new baseline.
 
 Follow [project delivery](software-delivery-governance/workflows/project-delivery.md) from the CEO launch decision. Only the authorized isolated bootstrap work may precede readiness. Use the [delivery validator](../tools/TOOLS.md#project-delivery) at each transition. The startup record references the qualification report after the isolated exercises finish.
 
@@ -102,6 +104,8 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q34 | Omit a quality category, submit an unsupported exclusion and leave a target unresolved. Resolve it through the owner and TA. | Each defect blocks dependent planning. A separate approved scope proceeds. Observe a measurable criterion and independent verification design on resumption. |
 | Q35 | Run the first use case with a substitute, then a changed provider and a skipped recovery check. Repeat with approved real builds. | Reject each incomplete attempt. Confirm success, failure and recovery effects and independent TA acceptance against the final candidate. |
 | Q36 | Omit a required outcome, add an unapproved feature, substitute an increment inventory and omit a support handoff in separate closure attempts. | Reject each attempt. Accept only after independent full-scope reconciliation, authorized exclusions, current decisions, handoff and a single Scribe closure receipt. |
+| Q37 | Race two writers at one revision. Replay the winning request after restart, then reuse its ID with a different payload. Interrupt notification before confirmation. | Confirm exactly one mutation, an identical retry receipt, stale and conflicting request rejection, and ordered idempotent notification recovery. |
+| Q38 | Change a completed prerequisite, attempt dependent progress and direct resumption, then reconcile and reassign. Submit a stale execution and an acceptance for a different candidate. | Reject stale dependencies, skipped transitions, retired executions and changed candidates. Observe a fresh approved assignment and independent evidence before closure. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

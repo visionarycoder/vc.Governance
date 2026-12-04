@@ -1,0 +1,163 @@
+[
+  {
+    "from": "Absent",
+    "to": "Requested",
+    "actor": "PM",
+    "checks": [
+      "request"
+    ],
+    "notify": "PM"
+  },
+  {
+    "from": "Requested",
+    "to": "Defined",
+    "actor": "PM",
+    "checks": [
+      "scope",
+      "criteria",
+      "owners"
+    ],
+    "notify": "PM"
+  },
+  {
+    "from": "Defined",
+    "to": "Assigned",
+    "actor": "PM",
+    "checks": [
+      "assignment",
+      "reviewerList",
+      "dependencies"
+    ],
+    "notify": "Worker"
+  },
+  {
+    "from": "Assigned",
+    "to": "In Progress",
+    "actor": "Worker",
+    "checks": [
+      "plan",
+      "authority",
+      "dependencies"
+    ],
+    "notify": "PM"
+  },
+  {
+    "from": "In Progress",
+    "to": "Ready for Review",
+    "actor": "Worker",
+    "checks": [
+      "candidate",
+      "diff",
+      "lineage",
+      "dependencies"
+    ],
+    "notify": "Reviewers"
+  },
+  {
+    "from": "Ready for Review",
+    "to": "Accepted",
+    "actor": "PM",
+    "checks": [
+      "candidate",
+      "approvals",
+      "independentVerification",
+      "dependencies"
+    ],
+    "notify": "PM"
+  },
+  {
+    "from": "Accepted",
+    "to": "Completed",
+    "actor": "PM",
+    "checks": [
+      "candidate",
+      "approvals",
+      "independentVerification",
+      "dependencies",
+      "reconciliation"
+    ],
+    "notify": "Dependents"
+  },
+  {
+    "from": "Blocked",
+    "to": "Defined",
+    "actor": "PM",
+    "checks": [
+      "resolution",
+      "reconciliation",
+      "revocation"
+    ],
+    "notify": "PM"
+  },
+  {
+    "from": "Requested",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "Defined",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "Assigned",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "In Progress",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "Ready for Review",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "Accepted",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "revocation"
+    ],
+    "notify": "Owners"
+  },
+  {
+    "from": "Completed",
+    "to": "Blocked",
+    "actor": "PM",
+    "checks": [
+      "reason",
+      "invalidation",
+      "revocation"
+    ],
+    "notify": "Owners"
+  }
+]

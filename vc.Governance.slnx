@@ -52,6 +52,7 @@
     <File Path="templates/logical-software-integrity/change-set.lsi.json" />
     <File Path="templates/project-delivery/scope.json" />
     <File Path="templates/project-delivery/delivery.json" />
+    <File Path="templates/project-delivery/transitions.json" />
   </Folder>
   <Folder Name="/tools/">
     <File Path="tools/TOOLS.md" />

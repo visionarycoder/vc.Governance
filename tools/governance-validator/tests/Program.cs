@@ -74,6 +74,7 @@ if (!examplePassed)
 
 Console.WriteLine($"{cases.Length + 1 - failures}/{cases.Length + 1} LSI tests passed.");
 failures += ProjectDeliveryTests.Run();
+failures += WorkLifecycleTests.Run();
 return failures == 0 ? 0 : 1;
 
 static JsonObject CreateManifest()

@@ -1,0 +1,47 @@
+using vc.Governance;
+
+internal static class WorkLifecycleTests
+{
+    public static int Run()
+    {
+        int failed = 0, total = 0;
+        if (WorkLifecycle.DeliveryGate("planning", "Assigned") != "ready"
+            || WorkLifecycle.DeliveryGate("service", "Assigned") != "planned"
+            || WorkLifecycle.DeliveryGate("integration", "Completed") != "integrated"
+            || WorkLifecycle.DeliveryGate("service", "Blocked") != ""
+            || !WorkLifecycle.RequiresIntegrity("contract", "Accepted")
+            || WorkLifecycle.RequiresIntegrity("planning", "Accepted"))
+            throw new InvalidDataException("Incorrect delivery or integrity gate selection.");
+        var keys = "observation generation request scope criteria owners assignment reviewerList dependencies plan authority candidate diff lineage approvals independentVerification reconciliation resolution revocation reason invalidation planned publication lsi integrated".Split(' ');
+        var path = new[] { "Absent", "Requested", "Defined", "Assigned", "In Progress", "Ready for Review", "Accepted", "Completed" };
+        for (int i = 0; i < path.Length - 1; i++)
+        {
+            string role = i is 3 or 4 ? "Worker" : "PM";
+            Check(path[i], path[i + 1], role, true);
+            Check(path[i], path[i + 1], role == "PM" ? "Worker" : "PM", false);
+            Check(path[i], path[i + 1], role, false, held: true);
+            if (i > 0) Check(path[i], "Blocked", "PM", true, held: true);
+        }
+        Check("Blocked", "In Progress", "Worker", false);
+        Check("Blocked", "Defined", "PM", true);
+        Check("Completed", "Blocked", "PM", false, "invalidation");
+        Check("Assigned", "In Progress", "Worker", false, "publication");
+        Check("Assigned", "In Progress", "Worker", true, "publication", kind: "contract");
+        Check("Defined", "Assigned", "PM", false, "dependencies");
+        Check("Accepted", "Completed", "PM", false, "lsi");
+        Check("Ready for Review", "Accepted", "PM", false, "integrated", kind: "integration");
+        Check("Requested", "Completed", "PM", false);
+        Console.WriteLine($"{total - failed}/{total} work lifecycle tests passed.");
+        return failed;
+
+        void Check(string from, string to, string actor, bool expected, string? omit = null, bool held = false, string kind = "service")
+        {
+            total++;
+            var evidence = keys.Where(x => x != omit).ToDictionary(x => x, x => x + "@1");
+            bool passed;
+            try { passed = WorkLifecycle.Check(from, to, actor, kind, evidence, held).Length > 0; }
+            catch (InvalidDataException) { passed = false; }
+            if (passed != expected) { failed++; Console.Error.WriteLine($"FAIL {from} -> {to} ({actor}, {omit})"); }
+        }
+    }
+}

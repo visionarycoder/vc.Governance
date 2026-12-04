@@ -6,11 +6,15 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.4.0
+version: 1.5.0
 last_updated: 2026-12-03
 ---
 
 # Architecture and VBD Boundaries
+
+## Client acceptance
+
+For interactive clients the PO approves journeys, user-visible outcomes and accessibility criteria. The SA defines Manager boundaries. The client AA specifies navigation, local state lifetime, validation feedback, loading, empty, cancellation, failure and retry behavior. Keep business decisions in the governed components. The TA derives observable acceptance scenarios including keyboard interaction and responsive or platform-specific behavior where applicable. Independent Test Developers verify against the real Manager and record the target device, client version and observed outcome.
 
 ## Component types
 

@@ -6,7 +6,7 @@ owner: agent/devops-architect
 status: active
 tags: [build-and-continuous-integration, implementation, standards]
 aliases: [build-and-continuous-integration]
-version: 1.1.0
+version: 1.2.0
 last_updated: 2026-12-03
 ---
 
@@ -15,6 +15,8 @@ last_updated: 2026-12-03
 The DevOps Architect owns build and pipeline design. The assigned DevOps Developer implements it. The TA owns test requirements and test infrastructure. Preserve independent verification, security review and [release controls](../../software-delivery-governance/workflows/release.md).
 
 ## Build rules
+
+The DevOps Architect selects applicable development, integration, test, performance, staging and production environments. Document omitted stages and equivalent checks. Bind each environment to its provisioning revision, configuration owner, isolation boundary, approved dataset, reset procedure, health criteria and retirement owner. The DevOps Developer provisions and records actual revisions. The TA independently accepts test suitability. Promote the verified artifact by digest under release authority. Rehearse recovery before promotion and record data cleanup, access withdrawal and retention on retirement.
 
 - Builds must be repeatable from source and declared dependencies.
 - Pin SDK selection for governed repositories.
