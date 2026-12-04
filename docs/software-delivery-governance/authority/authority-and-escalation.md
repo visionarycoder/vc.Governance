@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [authority-and-escalation]
 tags: [authority-and-escalation, governance]
-version: 1.5.0
-last_updated: 2026-12-03
+version: 1.6.0
+last_updated: 2026-12-04
 ---
 
 # Authority and Escalation
@@ -42,4 +42,4 @@ After handoff, technology needs follow the standard escalation path through the 
 
 Use the [independent approval procedure](../../the-method/system-design/design-validation.md#completion) for System Design. The same EA response clock applies. The CEO can appoint a [temporary agent](ownership.md#ceo-defined-ad-hoc-agents) to fill an ownership gap. The general conflict paths above still apply to non-technology decisions. Conflicting implementations must not be used to resolve authority disputes. The authority decides first; implementation follows.
 
-Once development starts, long-running agents handle all work, approvals, and escalations within their assigned authority. The PM tracks delivery escalations. Audit and supervisor alerts reach the CEO independently of the PM.
+Once development starts, persistently addressed agents handle all work, approvals, and escalations within their assigned authority. The PM tracks delivery escalations. Audit and supervisor alerts reach the CEO independently of the PM.

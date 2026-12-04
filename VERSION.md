@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.11.0
-last_updated: 2026-12-03
+version: 2.12.0
+last_updated: 2026-12-04
 ---
 
 # VERSION
 
-2.11.0
+2.12.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.12.0 | 2026-12-04 | Defined virtual actors, durable delivery, on-demand activation, sleep, recovery and qualification across suite harnesses. |
 | 2.11.0 | 2026-12-03 | Required contract publication before service work, minimum implementation plans, independent duplicate analysis, architect-led IFX reuse, debt priorities and audited increment closure. Defined local SQLite defaults and Scribe views for new suites. |
 | 2.10.0 | 2026-12-03 | Defined runtime enforcement, configurable recovery deadlines and independent operational qualification before suite development. |
 | 2.9.0 | 2026-12-03 | Added independent System Design approval, audit and PM continuity, ownership registration, CEO appointments, PO priorities, DevOps delivery and security oversight. |
