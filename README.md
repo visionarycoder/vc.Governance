@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 2.17.0
+version: 2.18.0
 last_updated: 2026-12-04
 ---
 
@@ -10,13 +10,13 @@ last_updated: 2026-12-04
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 2.17.0** (see [VERSION.md](VERSION.md))
+**Current version: 2.18.0** (see [VERSION.md](VERSION.md))
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
 
 The [work lifecycle](docs/software-delivery-governance/work/work-lifecycle.md) defines the executable transition table consumed by suite adapters. Rebuild the validator when adopting a changed table and requalify the consuming harness.
 
-For a new or existing suite, follow [framework adoption and upgrade](docs/software-delivery-governance/workflows/framework-adoption.md). Start with [project delivery](docs/software-delivery-governance/workflows/project-delivery.md). Follow the initialization, requirements, integration and closure gates. Use the [validator and example records](tools/TOOLS.md#project-delivery) to reconcile an independently approved scope with the delivery evidence.
+For a new or existing suite, follow [framework adoption and upgrade](docs/software-delivery-governance/workflows/framework-adoption.md). Start with [project delivery](docs/software-delivery-governance/workflows/project-delivery.md). Use the [dispatch rules](docs/software-delivery-governance/workflows/project-delivery.md#dispatch-before-implementation) to prepare an independently approved plan after readiness. Follow the initialization, requirements, integration and closure gates. Use the [validator and example records](tools/TOOLS.md#project-delivery) to reconcile an independently approved scope with the delivery evidence.
 
 ## Purpose
 

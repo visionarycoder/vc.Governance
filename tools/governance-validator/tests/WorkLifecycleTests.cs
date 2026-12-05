@@ -19,10 +19,18 @@ internal static class WorkLifecycleTests
         {
             string role = i is 3 or 4 ? "Worker" : "PM";
             Check(path[i], path[i + 1], role, true);
+            Check(path[i], path[i + 1], role, true, "planned", kind: "planning");
+            if (WorkLifecycle.DeliveryGate("planning", path[i + 1]) != "ready")
+                throw new InvalidDataException("Planning requires readiness throughout its lifecycle.");
             Check(path[i], path[i + 1], role == "PM" ? "Worker" : "PM", false);
             Check(path[i], path[i + 1], role, false, held: true);
             if (i > 0) Check(path[i], "Blocked", "PM", true, held: true);
         }
+        foreach (string kind in new[] { "contract", "service", "implementation", "verification", "operations", "integration" })
+            Check("Defined", "Assigned", "PM", false, "planned", kind: kind);
+        Check("Defined", "Assigned", "PM", false, kind: "discovery");
+        Check("Assigned", "In Progress", "Worker", false, "authority", kind: "planning");
+        Check("Ready for Review", "Accepted", "PM", false, "independentVerification", kind: "planning");
         Check("Blocked", "In Progress", "Worker", false);
         Check("Blocked", "Defined", "PM", true);
         Check("Completed", "Blocked", "PM", false, "invalidation");

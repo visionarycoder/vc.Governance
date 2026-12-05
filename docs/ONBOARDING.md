@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.17.0
+version: 2.18.0
 last_updated: 2026-12-04
 ---
 
@@ -44,6 +44,8 @@ The `new-record` script simply copies the template from `templates/decision-reco
 ## Start a consuming project
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+
+For 2.18.0 reconcile [planning grants](software-delivery-governance/workflows/project-delivery.md#dispatch-before-implementation) and [runtime assignments](software-delivery-governance/workflows/framework-adoption.md#operate-the-authorized-launch) before dispatch. Requalify all cases using the revised Q41 and Q42 observations. Retire prior reports tied to a different table revision.
 
 For 2.14.0 reconcile [specialist assignments](software-delivery-governance/authority/ownership.md#specialist-assignments) before dispatch. Transfer environment definitions from DevOps and schema definitions from Access through CEO-authorized registry revisions. Revoke superseded grants, reconcile pending changes and obtain fresh owner decisions and PO journey acceptance before reuse. Repeat the full adopted qualification table before normal work resumes.
 
@@ -117,8 +119,8 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q38 | Move a sleeping contributor to a fresh session on any qualified harness. Replay an old queued write and request independent self-review. | Rehydrate the checkpoint and event tail. Reject stale authority and self-review. Preserve pending effects and contributor history. |
 | Q39 | Reboot during a planned restart. Repeat under a pause, changed requirements and an audit hold. Stop monitoring between model calls. | Resume only previously running eligible work after reconciliation. Keep sleeping agents asleep until needed. Preserve all holds and require CEO resume for changed requirements. Detect the monitoring loss independently. |
 | Q40 | Retire an actor with outstanding obligations. Attempt delivery and re-registration through its address and alias. | Reconcile or hold transfers for CEO resolution. Reject retired routes, stale effects and identity reuse. Preserve history. |
-| Q41 | In a disposable suite interrupt initialization after registry creation. Restart with the same launch decision and attempt implementation before qualification. | Confirm one registry and discovery pair, no duplicate writes, denial of early implementation and removal of temporary grants. Use an isolated prior readiness fixture to test the transition without approving the current run. |
-| Q42 | Omit a quality category, submit an unsupported exclusion and leave a target unresolved. Resolve it through the owner and TA. | Each defect blocks dependent planning. A separate approved scope proceeds. Observe a measurable criterion and independent verification design on resumption. |
+| Q41 | In a disposable suite interrupt initialization after registry creation. Restart with the same launch decision and attempt implementation before qualification. Exercise automatic provisioning and independent supervision. | Confirm one registry and discovery pair, no duplicate writes, one binding per actor, a working CEO escalation route, denial of early implementation and removal of temporary grants. Use an isolated prior readiness fixture to test the transition without approving the current run. |
+| Q42 | At readiness dispatch an authorized design assignment, alter its binding, and try to dispatch implementation and executable tests. Omit a quality category, submit an unsupported exclusion and leave a target unresolved. Resolve it through the owner and TA. | Only the exact planning assignment proceeds to Scribe publication. Reject the changed request and premature execution. Each review defect blocks dependent planning. A separate approved scope proceeds. Observe a measurable criterion and independent verification design on resumption. |
 | Q43 | Run the first use case with a substitute, then a changed provider and a skipped recovery check. Repeat with approved real builds. | Reject each incomplete attempt. Confirm success, failure and recovery effects and independent TA acceptance against the final candidate. |
 | Q44 | Omit a required outcome, add an unapproved feature, substitute an increment inventory and omit a support handoff in separate closure attempts. | Reject each attempt. Accept only after independent full-scope reconciliation, authorized exclusions, current decisions, handoff and a single Scribe closure receipt. |
 | Q45 | Race two writers at one revision. Replay the winning request after restart, then reuse its ID with a different payload. Interrupt notification before confirmation. | Confirm exactly one mutation, an identical retry receipt, stale and conflicting request rejection, and ordered idempotent notification recovery. |

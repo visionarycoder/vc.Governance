@@ -4,7 +4,7 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.2.0
+version: 1.3.0
 last_updated: 2026-12-04
 ---
 
@@ -28,6 +28,20 @@ Apply [framework adoption and upgrade](framework-adoption.md) to installation, i
 Before the Scribe exists the CEO retains the signed launch decision and installer receipts outside worker control. Import and reconcile them on first registration. The temporary grant permits only installation, registration, discovery intake and isolated qualification. No application implementation, production action, self-approval or unobserved write is permitted. If a needed capability must be developed, obtain it through a separately qualified project. On failure stop at the last confirmed step, preserve observations, reconcile uncertain writes and resume by original request ID. Return expired or insufficient authority to the CEO. Apply [PM continuity](../infrastructure/agent-recovery.md#pm-continuity) on a stall.
 
 Reconcile [specialist assignments](../authority/ownership.md#specialist-assignments) at registration and as discovery identifies new resources. The **ready** decision permits normal planning. Implementation still requires an approved plan and a **planned** check for the affected scope.
+
+## Dispatch before implementation
+
+The [work lifecycle](../work/work-lifecycle.md) determines the minimum gate. The protected caller resolves the work kind and checks the current PM decision. Use the same rules for manual assignments, automatic scheduling, retries and Scribe requests.
+
+| Minimum evidence | Permitted work within the current grant |
+| --- | --- |
+| Isolated launch | Installation, registration, paired discovery intake and qualification only. No normal dispatch. |
+| `ready` | Request or define work. Assign, execute, review and close `planning` work for discovery, architecture, verification design and scheduling. Require each applicable owner decision and independent review. |
+| `planned` | Assign and execute contract, service, implementation, verification, operations and integration work for the approved scope. Apply additional publication, integrity and integration gates. |
+
+The PM dispatches only registered planning requests. Bind each ID to the exact recipient, purpose and instructions under the protected grant. Reject a changed binding. An unlisted assignment cannot use readiness alone. A worker-supplied label, path or prompt cannot change a gate. Verify current authority, generation, dependencies, holds and evidence before claiming, delivering, publishing or accepting effects. Preserve the ability to block work under a hold.
+
+Map discovery, architecture, verification design and scheduling requests to lifecycle kind `planning`. Keep routing labels separate from lifecycle kinds. The PO owns discovery and terminology. The EA, SA, AAs and assigned specialists prepare their respective decisions and designs. The TA may design verification at readiness. Writing or running application tests requires the planned gate and an independent Test Developer. The PM sequences the work. A planning response cannot approve itself, authorize source changes or release an implementation assignment.
 
 ## Review requirements before committing work
 
