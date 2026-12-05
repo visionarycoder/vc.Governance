@@ -4,7 +4,7 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.1.1
+version: 1.2.0
 last_updated: 2026-12-04
 ---
 
@@ -14,7 +14,7 @@ The PM coordinates four decisions. Use the suite's existing records and Scribe r
 
 ## Initialize the suite
 
-Use the suite ID and CEO launch revision as the restart key. Complete dependencies in order. Independent tasks in a row may run concurrently. Record the evidence listed in each row before advancing.
+Apply [framework adoption and upgrade](framework-adoption.md) to installation, intake and recovery. Use the suite ID and CEO launch revision as the restart key. Complete dependencies in order. Independent tasks in a row may run concurrently. Record the evidence listed in each row before advancing.
 
 | Step | Authority and action | Evidence |
 | --- | --- | --- |

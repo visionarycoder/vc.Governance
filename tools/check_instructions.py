@@ -31,6 +31,11 @@ onboarding = docs / "ONBOARDING.md"
 cases = re.findall(r"^\| (Q\d+) \|", read(onboarding), re.M)
 check(len(cases) >= 53 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
       onboarding, "Missing or reordered qualification cases")
+check(f"and {len(cases)} qualification cases." in read(onboarding), onboarding, "Stale qualification count")
+adoption = gov / "workflows/framework-adoption.md"
+startup = json.loads(read(root / "templates/project-delivery/delivery.json"))["startup"]
+for field in startup:
+    check(f"`{field}`" in read(adoption), adoption, f"Unmapped startup receipt: {field}")
 version = read(root / "VERSION.md").split("# VERSION\n", 1)[1].strip().splitlines()[0]
 for path in [root / "README.md", root / "VERSION.md"]:
     check(f"version: {version}\n" in read(path), path, "Repository version mismatch")
