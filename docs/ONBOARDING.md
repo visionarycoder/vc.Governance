@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.16.0
+version: 2.17.0
 last_updated: 2026-12-04
 ---
 
@@ -23,7 +23,7 @@ dotnet run --project tools/link-checker/LinkChecker.csproj -- .
 ```
 If everything is OK you will see:
 ```
-Instruction checks passed for 15 transitions and 49 qualification cases.
+Instruction checks passed for 15 transitions and 53 qualification cases.
 All markdown front‑matter validated successfully.
 All template JSON validated successfully.
 All wikilinks resolved.
@@ -42,6 +42,8 @@ git push
 The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
 
 ## Start a consuming project
+
+For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
 
 For 2.14.0 reconcile [specialist assignments](software-delivery-governance/authority/ownership.md#specialist-assignments) before dispatch. Transfer environment definitions from DevOps and schema definitions from Access through CEO-authorized registry revisions. Revoke superseded grants, reconcile pending changes and obtain fresh owner decisions and PO journey acceptance before reuse. Repeat the full adopted qualification table before normal work resumes.
 
