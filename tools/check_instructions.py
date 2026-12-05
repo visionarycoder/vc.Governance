@@ -59,7 +59,11 @@ rules = {
         r"\| Product behavior[^\n]+\| PO ",
         r"\| Suite Markdown[^\n]+\| Scribe ",
     ],
-    "workflows/project-delivery.md": [r"Infrastructure Developer provisions", r"PO records each required journey"],
+    "workflows/project-delivery.md": [
+        r"Infrastructure Developer provisions", r"PO records each required journey",
+        r"\| `ready` \| [^\n]+execute, review and close `planning`",
+        r"\| `planned` \| Assign and execute contract, service, implementation, verification",
+    ],
     "workflows/verification.md": [r"TA specifies test environment requirements", r"Infrastructure Developer provisions"],
     "workflows/release.md": [r"Infrastructure AA", r"Database Architect", r"PO journey acceptance"],
 }

@@ -4,7 +4,7 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.0.0
+version: 1.1.0
 last_updated: 2026-12-04
 ---
 
@@ -28,6 +28,16 @@ Use the existing [delivery record](../../../templates/project-delivery/delivery.
 | Separate work items, original inventory and ownership transfer | `ontology`, `discovery`, `handoff` |
 | Frozen report, distinct TA and Governance Auditor decisions, recovered requests and retired permissions | `qualification`, `taApproval`, `auditApproval`, `reconciliation` |
 | PM decision after all preceding evidence is current and blocking holds are clear | `ready` |
+
+## Operate the authorized launch
+
+Provision identities, role bindings, planning requests and document grants from the protected launch inventory. Reconcile repeated provisioning against that inventory. Preserve assignment history and credentials. Register any local alias, such as `agent/auditor` for `agent/governance-auditor`, against one canonical identity. Keep supervisor, auditor and PM credentials separate.
+
+Apply [dispatch before implementation](project-delivery.md#dispatch-before-implementation). A grant for planning documents identifies the exact owner and Markdown destination. Only the Scribe publishes after validating the expected revision and current authority. Reject redirected paths and attempts to write outside the grant. Recheck work kind independently when recording journal transitions.
+
+Schedule eligible work within approved capacity. Supervise independently of PM dispatch. Record stalled or uncertain work and reconcile before retry. A scheduler cannot attest to another actor's liveness. Route escalations to the accountable authority and retain the request, actor, decision, scope and revision. Operator responses cannot replace protected grants, independent approvals or gate evidence.
+
+Qualify the exact installed release and configuration. Bind the installation record to the source revision, component lock and verified package digest. Synthetic exercises check compatibility only. Require independent observations of each adopted case on the deployed harness in an isolated environment before recording readiness.
 
 ## Intake before and after handoff
 
