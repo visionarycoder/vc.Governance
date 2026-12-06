@@ -2,8 +2,8 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.7.1
-last_updated: 2026-12-04
+version: 1.8.0
+last_updated: 2026-12-05
 ---
 
 # Governance Tools Repository
@@ -69,11 +69,12 @@ dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --
 | Gate | Required evidence, cumulative |
 | --- | --- |
 | `ready` | Both schema versions are 1. Supply suite ID and CEO launch reference in the baseline. The record binds the exact baseline bytes by lowercase SHA-256, matches the suite and launch, names startup receipts and has an empty blocking holds list. |
-| `planned` | Supply a current project or increment inventory, change history and approvals. Include all eleven review decisions, the approved designs, schedule, first required use case ID and one plan per required outcome. |
+| `design` | Supply a current scope with `ontologyDomains` on each required outcome. Each `ontologies` item names a standalone artifact path, covered `ontologyDomains`, `version`, lowercase `sha256` of the bytes and the Scribe `publication` ID. The validator reads the Markdown and checks the exact scope, version, approval status, noun and verb entries and digests. |
+| `planned` | Include all eleven review decisions, the approved designs, schedule, first required use case ID and one plan per required outcome. Terminology is mandatory. Record each used ontology address in `ontologyEntries` with its `revision` and `sha256`. |
 | `integrated` | Supply the candidate and one real run per required outcome. Match requirement and interaction revisions. Supply distinct passing receipts for success, failure and recovery against the same candidate. |
 | `closed` | Require the full project inventory. Match accepted feature keys (`application/feature`) and application IDs exactly. Record current release, support, reconciliation, audit and PM closure evidence. |
 
-Use unique object keys and stable IDs. Application and feature IDs exclude slashes. References use `address@positiveRevision` and resolve to immutable suite records. A reference may identify a frozen inventory of multiple builds or interactions. The candidate identifies the exact build set across applications. Record scenario receipts separately even when a single test run produces them. Use a new approved scope digest when discovery expands the launch inventory. Archive the earlier record and reconcile retained evidence against the new baseline.
+Pass the suite root as the final argument when the protected scope file is stored outside the suite. With no root argument, resolve artifacts relative to the scope file directory. Use unique object keys and stable IDs. Application and feature IDs exclude slashes. References use `address@positiveRevision` and resolve to immutable suite records. The protected harness authenticates the PO approval and Scribe publication for each artifact. A reference may identify a frozen inventory of multiple builds or interactions. The candidate identifies the exact build set across applications. Record scenario receipts separately even when a single test run produces them. Use a new approved scope digest when discovery expands the launch inventory. Archive the earlier record and reconcile retained evidence against the new baseline.
 
 Exit 0 means the supplied structure passed. Exit 1 indicates a failed check and exit 2 indicates incorrect argument count. The examples contain illustrative references. The consuming harness must independently retrieve the authorized scope, verify decisions, identities, candidate digests, receipts and holds against their sources, and enforce [LSI](../docs/software-delivery-governance/validation/logical-software-integrity.md). Never let a producer select a weaker gate or supply its own authoritative inventory. Check proposed decisions before the Scribe commits the transition and verify the resulting receipt before enabling dependent work. Reconcile uncertain writes before retry.
 

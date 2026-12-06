@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../../templates/project-delivery/*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../templates/project-delivery/docs/business/ontology.md" Link="docs/business/ontology.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../templates/logical-software-integrity/change-set.lsi.json" Link="change-set.lsi.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

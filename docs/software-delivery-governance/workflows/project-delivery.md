@@ -4,13 +4,13 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.3.0
-last_updated: 2026-12-04
+version: 1.4.0
+last_updated: 2026-12-05
 ---
 
 # Project delivery from initialization to closure
 
-The PM coordinates four decisions. Use the suite's existing records and Scribe receipts. The [delivery record](../../../templates/project-delivery/delivery.json) is an index into those records. A passing [structural check](../../../tools/TOOLS.md#project-delivery) alone grants no authority. Apply the [LSI gates](../validation/logical-software-integrity.md) to every affected Change Set.
+The PM coordinates delivery decisions and verifies each prerequisite. Use the suite's existing records and Scribe receipts. The [delivery record](../../../templates/project-delivery/delivery.json) is an index into those records. A passing [structural check](../../../tools/TOOLS.md#project-delivery) alone grants no authority. Apply the [LSI gates](../validation/logical-software-integrity.md) to every affected Change Set.
 
 ## Initialize the suite
 
@@ -27,7 +27,7 @@ Apply [framework adoption and upgrade](framework-adoption.md) to installation, i
 
 Before the Scribe exists the CEO retains the signed launch decision and installer receipts outside worker control. Import and reconcile them on first registration. The temporary grant permits only installation, registration, discovery intake and isolated qualification. No application implementation, production action, self-approval or unobserved write is permitted. If a needed capability must be developed, obtain it through a separately qualified project. On failure stop at the last confirmed step, preserve observations, reconcile uncertain writes and resume by original request ID. Return expired or insufficient authority to the CEO. Apply [PM continuity](../infrastructure/agent-recovery.md#pm-continuity) on a stall.
 
-Reconcile [specialist assignments](../authority/ownership.md#specialist-assignments) at registration and as discovery identifies new resources. The **ready** decision permits normal planning. Implementation still requires an approved plan and a **planned** check for the affected scope.
+Reconcile [specialist assignments](../authority/ownership.md#specialist-assignments) at registration and as discovery identifies new resources. The **ready** decision permits discovery and scheduling. Use the **design** check before dependent design and the **planned** check with an approved plan before implementation.
 
 ## Dispatch before implementation
 
@@ -36,12 +36,15 @@ The [work lifecycle](../work/work-lifecycle.md) determines the minimum gate. The
 | Minimum evidence | Permitted work within the current grant |
 | --- | --- |
 | Isolated launch | Installation, registration, paired discovery intake and qualification only. No normal dispatch. |
-| `ready` | Request or define work. Assign, execute, review and close `planning` work for discovery, architecture, verification design and scheduling. Require each applicable owner decision and independent review. |
+| `ready` | Request or define work. Assign, execute, review and close `planning` work for discovery and scheduling. Require each applicable owner decision and independent review. |
+| `design` | Assign, execute, review and publish System Design, Detailed Design and verification design for the approved scope after verifying its published ontology. |
 | `planned` | Assign and execute contract, service, implementation, verification, operations and integration work for the approved scope. Apply additional publication, integrity and integration gates. |
 
 The PM dispatches only registered planning requests. Bind each ID to the exact recipient, purpose and instructions under the protected grant. Reject a changed binding. An unlisted assignment cannot use readiness alone. A worker-supplied label, path or prompt cannot change a gate. Verify current authority, generation, dependencies, holds and evidence before claiming, delivering, publishing or accepting effects. Preserve the ability to block work under a hold.
 
-Map discovery, architecture, verification design and scheduling requests to lifecycle kind `planning`. Keep routing labels separate from lifecycle kinds. The PO owns discovery and terminology. The EA, SA, AAs and assigned specialists prepare their respective decisions and designs. The TA may design verification at readiness. Application test implementation requires the planned gate and an independent Test Developer. Production Developers may run existing tests under the [verification rules](verification.md). The PM sequences the work. A planning response cannot approve itself, authorize source changes or release an implementation assignment.
+Map discovery, architecture, verification design and scheduling requests to lifecycle kind `planning`. Keep routing labels separate from lifecycle kinds. The PO owns discovery and terminology. The EA, SA, AAs and assigned specialists prepare their respective decisions and designs. The TA designs verification after the same ontology prerequisite. Application test implementation requires the planned gate and an independent Test Developer. Production Developers may run existing tests under the [verification rules](verification.md). The PM sequences the work. A planning response cannot approve itself, authorize source changes or release an implementation assignment.
+
+For `design` and every downstream gate resolve the required business domains from the independently approved scope. Verify the current standalone ontology version and digest for each domain. Resolve publication to the authenticated PO approval and Scribe publication of the same bytes. Reject draft artifacts, unsupported receipts, missing domains and stale publications. Recheck at assignment, claim, resumption and publication. At `planned` require the reviewed ontology entry addresses, revisions and digests on each outcome plan. When a publication changes, rebind current evidence and apply [LSI dependency invalidation](../validation/logical-software-integrity.md#ontology-dependencies) to affected entries and designs.
 
 ## Review requirements before committing work
 
@@ -52,7 +55,7 @@ For each planned increment review every row below. The named lead elicits gaps a
 | Category ID | Lead and questions |
 | --- | --- |
 | behavior | PO. Which approved journeys and UAT criteria apply? Who initiates each use case, with what inputs, outcomes, exceptions and acceptance examples? |
-| terminology | PO. Which approved ontology entries define the terms and business rules? |
+| terminology | PO. Which published, approved ontology entries define the terms and business rules? This review is mandatory for each increment. |
 | performance | SA. Which workloads, data volumes, latency percentiles and capacity limits apply? |
 | resilience | SA. Which availability targets, degraded modes, recovery times and tolerable data loss apply? |
 | security | Security Architect. What information, permissions, privacy constraints and review obligations apply? |

@@ -1,1 +1,2 @@
 templates/project-delivery/*.json text eol=lf
+templates/project-delivery/docs/business/*.md text eol=lf

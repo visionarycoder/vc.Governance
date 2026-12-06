@@ -13,7 +13,8 @@
       "useCase": "Submit order",
       "requirement": "requirement/behavior@1",
       "source": "input/order@1",
-      "disposition": "required"
+      "disposition": "required",
+      "ontologyDomains": ["orders"]
     },
     "UC2": {
       "application": "sales",

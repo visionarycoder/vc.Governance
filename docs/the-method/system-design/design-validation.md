@@ -5,8 +5,8 @@ tags: [architecture, design, design-validation, method/system-design, system, va
 address: method/system-design/design-validation
 owner: agent/sa
 status: active
-version: 1.1.0
-last_updated: 2026-12-03
+version: 1.2.0
+last_updated: 2026-12-05
 ---
 # Design Validation
 
@@ -16,6 +16,7 @@ Challenge the proposed design before implementation work is created.
 ## Validate
 - Every component boundary has a stated volatility rationale.
 - The design satisfies the approved requirements without rewriting them.
+- The design's business nouns, verbs and rules resolve to the exact published [ontology entries](../ontology.md) approved by the PO for every business domain in scope. Resolve any gap that affects the design before approval.
 - Changed responsibilities have deterministic owners.
 - Cross-component interactions are explicit.
 - Contract impacts are identified.

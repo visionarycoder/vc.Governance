@@ -4,8 +4,8 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.1.0
-last_updated: 2026-12-04
+version: 1.2.0
+last_updated: 2026-12-05
 ---
 
 # Framework adoption and upgrade
@@ -33,7 +33,7 @@ Use the existing [delivery record](../../../templates/project-delivery/delivery.
 
 Provision identities, role bindings, planning requests and document grants from the protected launch inventory. Reconcile repeated provisioning against that inventory. Preserve assignment history and credentials. Register any local alias, such as `agent/auditor` for `agent/governance-auditor`, against one canonical identity. Keep supervisor, auditor and PM credentials separate.
 
-Apply [dispatch before implementation](project-delivery.md#dispatch-before-implementation). A grant for planning documents identifies the exact owner and Markdown destination. Only the Scribe publishes after validating the expected revision and current authority. Reject redirected paths and attempts to write outside the grant. Recheck work kind independently when recording journal transitions.
+Apply [dispatch before implementation](project-delivery.md#dispatch-before-implementation). A grant for planning documents identifies the exact owner and Markdown destination. Only the Scribe publishes after validating the expected revision and current authority. Reject redirected paths and attempts to write outside the grant. Recheck work kind and the approved ontology prerequisite independently when recording design journal transitions.
 
 Schedule eligible work within approved capacity. Supervise independently of PM dispatch. Record stalled or uncertain work and reconcile before retry. A scheduler cannot attest to another actor's liveness. Route escalations to the accountable authority and retain the request, actor, decision, scope and revision. Operator responses cannot replace protected grants, independent approvals or gate evidence.
 
@@ -51,7 +51,7 @@ Treat `docs/business/intake.json` as a discovery index. Reconcile it against the
 | Baselined requirement | The PM reconciles the independently approved [scope](../../../templates/project-delivery/scope.json) against original inputs and decisions. Bind the exact scope bytes to the delivery record. |
 | Superseded requirement | Preserve the prior revision, successor and [change decision](requirement-change.md). Invalidate dependent work. |
 
-For example, an existing game document may quote a request for two clients and propose local play. Preserve the quote and draft separately. Only the PO can accept the proposed behavior through the normal process. Record removals and deferrals under the existing outcome dispositions. These classifications add no delivery gates. The `ready` gate permits planning, `planned` precedes implementation, `integrated` precedes feature acceptance or promotion and `closed` reconciles full scope.
+For example, an existing game document may quote a request for two clients and propose local play. Preserve the quote and draft separately. Only the PO can accept the proposed behavior through the normal process. Record removals and deferrals under the existing outcome dispositions. The `ready` gate permits discovery and scheduling. The `design` check verifies the published PO ontology before dependent design work. The `planned` gate precedes implementation, `integrated` precedes feature acceptance or promotion and `closed` reconciles full scope.
 
 ## Upgrade and recover
 
