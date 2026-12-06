@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parents[1]
 docs = root / "docs"
@@ -40,6 +41,9 @@ version = read(root / "VERSION.md").split("# VERSION\n", 1)[1].strip().splitline
 for path in [root / "README.md", root / "VERSION.md"]:
     check(f"version: {version}\n" in read(path), path, "Repository version mismatch")
 check(f"**Current version: {version}**" in read(root / "README.md"), root / "README.md", "Stale version")
+validator_project = root / "tools/governance-validator/GovernanceValidator.csproj"
+check(ElementTree.parse(validator_project).findtext("./PropertyGroup/PackageVersion") == version,
+      validator_project, "Validator package version differs from VERSION.md")
 
 # Check the coordinated runtime contract is linked from adoption and acceptance.
 runtime = gov / "infrastructure/durable-context-and-rehydration.md"

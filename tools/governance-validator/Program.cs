@@ -2,6 +2,19 @@ using vc.Governance;
 using System.Text.RegularExpressions;
 using YamlDotNet.RepresentationModel;
 
+if (args is ["--help"] or ["-h"])
+{
+    Console.WriteLine("""
+        vc-governance-validator [root]
+        vc-governance-validator --integrity <manifest.json>
+        vc-governance-validator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]
+
+        The default root is the current directory. Exit 0 means validation passed,
+        1 means a check failed, and 2 means integrity or delivery arguments are missing or extra.
+        """);
+    return 0;
+}
+
 if (args.Length > 0 && args[0] == "--delivery")
 {
     if (args.Length is not (4 or 5))

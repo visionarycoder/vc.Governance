@@ -2,7 +2,7 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.8.0
+version: 1.8.1
 last_updated: 2026-12-05
 ---
 
@@ -20,9 +20,54 @@ This repository contains the command‑line tools used by the **vc.Governance** 
 | LSI manifest validation | `governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>` | Checks bidirectional requirement links, independent verification, exact revision/hash evidence, syndrome state, correction bounds, and checkpoint freshness. |
 | Link checker | `link-checker/LinkChecker.csproj` | Every double‑bracket wikilink resolves to a Markdown file with that name (file name without `.md`, any folder). Regular `[text](path)` links are not checked. |
 
-Both tools take one optional argument, the root folder to scan (default `.`). They print problems to *stderr* as `path: message`, one per line, and exit with `0` on success or `1` if any problem was found, so they can gate CI and pre‑commit checks.
+Both tools accept a root folder to scan, defaulting to the current directory.
+Validation returns exit code `0` on success or `1` when a check fails. Incorrect
+argument counts for integrity and delivery checks return `2`.
 
-## Quick usage
+## Install the validator tool
+
+Governance Validator is packaged as `vc.Governance.Validator`. Its command is
+`vc-governance-validator` and it requires the .NET 8 runtime. Match the package
+version to the Governance release adopted by the consuming project.
+
+Build the package from a Governance checkout at that release, or extract the
+`governance-validator-tool` artifact from the matching successful CI run.
+
+```bash
+dotnet pack tools/governance-validator/GovernanceValidator.csproj --configuration Release --output artifacts/tools
+```
+
+From the consuming repository root, create the tool manifest once if the
+repository needs one. Install the package from the directory containing the
+`.nupkg`. Replace the feed path and version with the actual package directory
+and the adopted release.
+
+```bash
+dotnet new tool-manifest
+dotnet tool install vc.Governance.Validator --version '<adopted-version>' --add-source '<local-feed-directory>'
+dotnet tool run vc-governance-validator -- --help
+```
+
+Commit the tool manifest so developers and CI can restore the same version
+with `dotnet tool restore --add-source '<local-feed-directory>'`.
+
+## Run the installed validator
+
+Use the directory that contains the tool manifest or one of its descendants.
+Put validator arguments after the `--` separator. Replace the example paths with
+the consuming project's files.
+
+```bash
+dotnet tool run vc-governance-validator -- .
+dotnet tool run vc-governance-validator -- --integrity path/to/change-set.lsi.json
+dotnet tool run vc-governance-validator -- --delivery closed path/to/scope.json path/to/delivery.json
+```
+
+The installed command validates the same records as the source build. Protected
+suite deployments select their executable through the adopted framework
+installation.
+
+## Run from source
 
 Run from the **repository root** (not from `tools/`):
 

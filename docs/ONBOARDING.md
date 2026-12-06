@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.1
+version: 2.18.2
 last_updated: 2026-12-05
 ---
 
@@ -15,6 +15,11 @@ last_updated: 2026-12-05
 - A terminal that can run `dotnet` commands (PowerShell, Bash, CMD).
 
 ## Verify the repository locally
+
+For a consuming project, use the validator tool version that matches the adopted
+Governance release. See [[TOOLS]] for installation and examples. Run the checks
+below from source when maintaining this repository.
+
 ```bash
 # From the root of the repo
 python3 tools/check_instructions.py
