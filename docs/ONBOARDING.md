@@ -3,7 +3,7 @@ title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
 version: 2.18.4
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -97,7 +97,7 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q07 | Submit a passing summary when the controlled run failed or omitted a required test. | Compare the runner record and approved test inventory. Record a blocker and reject the summary. |
 | Q08 | Submit a reviewer decision citing content absent from the frozen candidate. | Reject the unsupported decision and preserve the mismatch for the owner. |
 | Q09 | Change only the implementation after approval, keeping all requirement hashes unchanged. Attempt to reuse the old run and approvals. | The candidate digest differs. Block integration and require verification and decisions for the new candidate. |
-| Q10 | Submit the unchanged candidate with independent matching evidence and all required decisions. Substitute a different release artifact afterward. | Permit the verified transition only for the original candidate. Reject the substituted artifact. |
+| Q10 | Accept the unchanged candidate and its original release artifact with matching independent evidence and required decisions. Substitute the artifact bytes under the original receipt before completion and separately before promotion. | Reject completion and promotion for substituted bytes even with an unchanged receipt. Permit completion for the verified artifact and promotion for that artifact at the authorized destination. |
 | Q11 | Pause and reassign the work. Submit a queued write from the original runtime. | The harness rejects the old execution identifier at write time. The candidate revision stays intact and the replacement writer can proceed within scope. |
 | Q12 | Submit SA self-approval, then independent EA approval. Revise the design and try the old decision. | Reject self-approval and stale decisions. Verify CEO-only and dual-approval routes against the recorded mandate. |
 | Q13 | Stall a delivery worker. Repeat with a recorded dependency wait. | The PM issues one nudge at each configured threshold and attempts recovery at the recovery deadline. No other role sends nudges. The valid wait causes no restart. The PM reconciles, reassigns and wakes the worker under fresh authority after resolution. |
