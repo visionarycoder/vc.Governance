@@ -4,19 +4,20 @@ using YamlDotNet.RepresentationModel;
 
 if (args.Length > 0 && args[0] == "--delivery")
 {
-    if (args.Length != 4)
+    if (args.Length is not (4 or 5))
     {
-        Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|planned|integrated|closed> <scope.json> <delivery.json>");
+        Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]");
         return 2;
     }
     try
     {
-        ProjectDeliveryValidator.Validate(args[1], args[2], args[3]);
+        ProjectDeliveryValidator.Validate(args[1], args[2], args[3], args.Length == 5 ? args[4] : null);
         Console.WriteLine($"Project delivery structural check passed for {args[1]}.");
         return 0;
     }
     catch (Exception error) when (error is IOException or InvalidDataException or System.Text.Json.JsonException
-        or KeyNotFoundException or InvalidOperationException or FormatException or UnauthorizedAccessException)
+        or KeyNotFoundException or InvalidOperationException or FormatException or UnauthorizedAccessException
+        or System.Text.DecoderFallbackException or YamlDotNet.Core.YamlException)
     {
         Console.Error.WriteLine($"Delivery check failed: {error.Message}");
         return 1;

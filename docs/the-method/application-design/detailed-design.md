@@ -5,8 +5,8 @@ tags: [application, application-architect, design, detailed-design, method/appli
 address: method/application-design/detailed-design
 owner: agent/aa
 status: active
-version: 1.4.0
-last_updated: 2026-12-03
+version: 1.5.0
+last_updated: 2026-12-05
 ---
 # Detailed Design
 
@@ -15,6 +15,7 @@ last_updated: 2026-12-03
 
 ## Inputs
 - independently approved System Design, including applicable EA technology guidance.
+- Published, PO-approved [ontology](../ontology.md) entries for the component's business domains.
 - Assigned component boundary.
 - Requirements relevant to the component.
 - Existing contracts and Surface Area.
@@ -22,7 +23,7 @@ last_updated: 2026-12-03
 ## AA instructions
 1. Preserve the SA-defined component responsibility.
 2. Follow the applicable EA technology choices and major-version constraints passed through the System Design.
-3. Define the component's detailed structure and public contract shape. For applicable operations, specify internal handler interfaces, supported operation and type mappings, and unsupported-type outcomes in Detailed Design. Keep those mappings out of System Design.
+3. Define the component's detailed structure and public contract shape. Cite the approved ontology entries for contract nouns, operation verbs and business rules by address, revision and digest. For applicable operations, specify internal handler interfaces, supported operation and type mappings, and unsupported-type outcomes in Detailed Design. Keep those mappings out of System Design.
 4. Define implementation constraints for Developers, including technology guidance they must follow.
 5. Prefer compatible contract extension before proposing a new major version.
 6. Perform impact analysis for contract changes.
@@ -32,7 +33,7 @@ last_updated: 2026-12-03
 
 ## SA conformance gate
 
-After submission, the Solution Architect checks the revision against the approved System Design. The SA records approval or rejection, with findings and the applicable constraints. The SA does not draft, coauthor, or edit the Detailed Design.
+After submission, the Solution Architect checks the revision against the approved System Design and verifies that the cited ontology entries still resolve to the published PO-approved revisions for the affected domains. The SA records approval or rejection, with findings and the applicable constraints. The SA does not draft, coauthor, or edit the Detailed Design.
 
 If the SA rejects the submission, the AA refines the design and resubmits a new revision. Record how the new revision addresses prior findings. Repeat the review until a revision passes. The design remains pending throughout the cycle, and approval applies to the revision reviewed.
 

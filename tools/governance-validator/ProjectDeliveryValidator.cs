@@ -5,20 +5,18 @@ namespace vc.Governance;
 
 public static class ProjectDeliveryValidator
 {
-    private static readonly string[] Stages = ["ready", "planned", "integrated", "closed"];
-
-    public static void Validate(string stage, string scopePath, string deliveryPath)
+    public static void Validate(string stage, string scopePath, string deliveryPath, string? suiteRoot = null)
     {
         byte[] scope = File.ReadAllBytes(scopePath);
         using var baseline = JsonDocument.Parse(scope);
         using var record = JsonDocument.Parse(File.ReadAllBytes(deliveryPath));
-        Validate(stage, baseline.RootElement, record.RootElement, Convert.ToHexString(SHA256.HashData(scope)).ToLowerInvariant());
+        Validate(stage, baseline.RootElement, record.RootElement, Digest(scope),
+            Path.GetFullPath(suiteRoot ?? Path.GetDirectoryName(Path.GetFullPath(scopePath))!));
     }
 
-    private static void Validate(string stage, JsonElement scope, JsonElement record, string digest)
+    private static void Validate(string stage, JsonElement scope, JsonElement record, string digest, string suiteRoot)
     {
-        int level = Array.IndexOf(Stages, stage);
-        Require(level >= 0, "Unknown delivery gate.");
+        Require(stage is "ready" or "design" or "planned" or "integrated" or "closed", "Unknown delivery gate.");
         Unique(scope);
         Unique(record);
         Require(scope.GetProperty("schemaVersion").GetInt32() == 1 && record.GetProperty("schemaVersion").GetInt32() == 1,
@@ -31,13 +29,13 @@ public static class ProjectDeliveryValidator
         Require(Text(startup, "ontology") != Text(startup, "discovery"), "Discovery and ontology require separate work items.");
         Require(Text(startup, "taApproval") != Text(startup, "auditApproval"), "Separate qualification decisions required.");
         Require(record.GetProperty("holds").GetArrayLength() == 0, "Open blocking holds.");
-        if (level == 0) return;
+        if (stage == "ready") return;
 
         string kind = Text(scope, "kind");
         Require(kind is "increment" or "project", "Unknown baseline kind.");
-        if (level == 3) Require(kind == "project", "Closure requires the full project baseline.");
+        if (stage == "closed") Require(kind == "project", "Closure requires the full project baseline.");
         Receipts(scope, "originalInventory changeHistory scopeApproval");
-        var required = new HashSet<string>();
+        var required = new Dictionary<string, HashSet<string>>();
         var applications = new HashSet<string>();
         var features = new HashSet<string>();
         foreach (var item in scope.GetProperty("outcomes").EnumerateObject())
@@ -51,7 +49,7 @@ public static class ProjectDeliveryValidator
             if (disposition == "required")
             {
                 Receipt(item.Value, "requirement");
-                required.Add(item.Name);
+                required.Add(item.Name, OntologyBaseline.Domains(item.Value));
                 applications.Add(app);
                 features.Add(app + "/" + feature);
             }
@@ -64,6 +62,9 @@ public static class ProjectDeliveryValidator
             }
         }
         Require(required.Count > 0, "No required outcomes.");
+        var ontology = new OntologyBaseline(suiteRoot, record, required.Values.SelectMany(domains => domains).ToHashSet());
+        if (stage == "design") return;
+
         var reviews = record.GetProperty("reviews");
         Exact(reviews, "behavior terminology performance resilience security data regulatory accessibility operations verification technology".Split(' '), "review");
         foreach (var review in reviews.EnumerateObject())
@@ -79,7 +80,7 @@ public static class ProjectDeliveryValidator
             }
             else
             {
-                Require(review.Name is not ("behavior" or "verification"), $"Cannot exclude {review.Name}.");
+                Require(review.Name is not ("behavior" or "terminology" or "verification"), $"Cannot exclude {review.Name}.");
                 Require(!row.TryGetProperty("requirement", out _) && !row.TryGetProperty("criterion", out _)
                     && !row.TryGetProperty("testDesign", out _), $"Conflicting exclusion for {review.Name}.");
                 Text(row, "reason");
@@ -87,20 +88,21 @@ public static class ProjectDeliveryValidator
         }
 
         Receipts(record, "systemDesign designApproval verificationDesign schedule");
-        Require(required.Contains(Text(record, "firstUseCase")), "First use case must identify a required outcome.");
+        Require(required.ContainsKey(Text(record, "firstUseCase")), "First use case must identify a required outcome.");
         var plans = record.GetProperty("plans");
-        Exact(plans, required, "plan");
+        Exact(plans, required.Keys, "plan");
         foreach (var plan in plans.EnumerateObject())
         {
             Require(Text(plan.Value, "requirement") == Text(scope.GetProperty("outcomes").GetProperty(plan.Name), "requirement"),
                 $"Stale requirement: {plan.Name}.");
             Receipts(plan.Value, "requirement interactions dependencies environment data cleanup substitutePolicy");
+            ontology.ValidateReferences(plan.Value, required[plan.Name]);
             foreach (string scenario in new[] { "success", "failure", "recovery" }) Text(plan.Value, scenario);
         }
-        if (level == 1) return;
+        if (stage == "planned") return;
 
         var runs = record.GetProperty("runs");
-        Exact(runs, required, "integration");
+        Exact(runs, required.Keys, "integration");
         foreach (var run in runs.EnumerateObject())
         {
             var row = run.Value;
@@ -119,7 +121,7 @@ public static class ProjectDeliveryValidator
             }
         }
         Receipt(record, "candidate");
-        if (level == 2) return;
+        if (stage == "integrated") return;
 
         var featureDecisions = record.GetProperty("features");
         Exact(featureDecisions, features, "feature");
@@ -163,7 +165,7 @@ public static class ProjectDeliveryValidator
         foreach (string key in keys.Split(' ')) Receipt(row, key);
     }
 
-    private static void Receipt(JsonElement row, string key)
+    internal static void Receipt(JsonElement row, string key)
     {
         string value = Text(row, key);
         int separator = value.LastIndexOf('@');
@@ -172,15 +174,17 @@ public static class ProjectDeliveryValidator
                 System.Globalization.CultureInfo.InvariantCulture, out int revision) && revision > 0, $"Expected address@revision for {key}.");
     }
 
-    private static string Text(JsonElement row, string key)
+    internal static string Text(JsonElement row, string key)
     {
         if (!row.TryGetProperty(key, out var field) || field.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(field.GetString()))
             throw new InvalidDataException($"Missing or invalid {key}.");
         return field.GetString()!;
     }
 
-    private static void Require(bool condition, string message)
+    internal static void Require(bool condition, string message)
     {
         if (!condition) throw new InvalidDataException(message);
     }
+
+    internal static string Digest(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
 }

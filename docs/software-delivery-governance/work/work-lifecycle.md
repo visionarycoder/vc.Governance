@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [work-lifecycle]
 tags: [governance, work-lifecycle]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.3.0
+last_updated: 2026-12-05
 ---
 
 # Work Lifecycle
@@ -22,7 +22,7 @@ The [transition table](../../../templates/project-delivery/transitions.json) is 
 | Accept and complete | Reconcile the unchanged candidate with independent reviews and tests. Verify applicable LSI, publication, delivery and audit evidence. Recheck at closure. |
 | Block and resume | Immediately withhold access on uncertainty. PM records the reason and revocation even during a hold. Reopening completed work also requires invalidation. Reconcile, resolve, redefine and reassign under a fresh execution. Never restore a suspended execution. |
 
-Use `planning` only for prerequisite research, design and planning. Classify remaining work as `contract`, `service`, `implementation`, `verification`, `operations` or `integration`. Bind the classification to the approved assignment. From assignment onward require planned evidence for non-planning work and published dependencies for service work. Integration acceptance and completion require the integrated gate. Contract work can close independently of publication. Consumer assignments still require the publication receipt. Project closure requires the separate [full inventory decision](../workflows/project-delivery.md#reconcile-and-close).
+Use `planning` only for prerequisite research, design and planning. From assignment onward require the [design prerequisite](../workflows/project-delivery.md#dispatch-before-implementation) for design work. Classify remaining work as `contract`, `service`, `implementation`, `verification`, `operations` or `integration`. Bind the classification to the approved assignment. From assignment onward require planned evidence for non-planning work and published dependencies for service work. Integration acceptance and completion require the integrated gate. Contract work can close independently of publication. Consumer assignments still require the publication receipt. Project closure requires the separate [full inventory decision](../workflows/project-delivery.md#reconcile-and-close).
 
 The protected host checks live holds, contributor independence, authorization, authoritative inputs and the authenticated origin of each address@revision. Resolve a receipt that covers multiple decisions to the complete set. Refuse stale observations. Supply the harness observation and PM generation on every edge. Use one serialized writer per suite and an atomic expected-revision check. Store the notification target with the mutation. Deliver by receipt ID and retry unconfirmed deliveries without repeating the mutation. The PM wakes eligible dependents only after confirmation.
 

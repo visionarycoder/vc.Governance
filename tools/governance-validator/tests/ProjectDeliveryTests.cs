@@ -10,10 +10,18 @@ internal static class ProjectDeliveryTests
         var directory = Directory.CreateTempSubdirectory("project-delivery-");
         string scopePath = Path.Combine(directory.FullName, "scope.json");
         string recordPath = Path.Combine(directory.FullName, "delivery.json");
+        const string ontologyPath = "docs/business/ontology.md";
+        const string returnsPath = "docs/business/ontologies/returns.md";
+        string ontologyFile = Path.Combine(directory.FullName, ontologyPath);
+        string returnsFile = Path.Combine(directory.FullName, returnsPath);
+        Directory.CreateDirectory(Path.GetDirectoryName(returnsFile)!);
+        string ontologyText = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, ontologyPath));
         int failures = 0, total = 0;
         try
         {
-            Check("ready", null, r => { r.Remove("plans"); r.Remove("reviews"); });
+            Check("ready", null, r => { r.Remove("plans"); r.Remove("reviews"); r.Remove("ontologies"); },
+                s => s["outcomes"]!["UC1"]!.AsObject().Remove("ontologyDomains"));
+            Check("design", null, r => { r.Remove("plans"); r.Remove("reviews"); });
             Check("planned", null, r => { r.Remove("runs"); r.Remove("candidate"); });
             Check("integrated", null, r => r.Remove("closure"));
             Check("closed", null, _ => { });
@@ -22,6 +30,29 @@ internal static class ProjectDeliveryTests
             Check("ready", "scribe", r => r["startup"]!.AsObject().Remove("scribe"));
             Check("ready", "Separate qualification", r => r["startup"]!["taApproval"] = "startup/auditApproval@1");
             Check("ready", "holds", r => r["holds"] = new JsonArray("audit/hold"));
+            Check("design", "Missing ontology domains", _ => { }, s => s["outcomes"]!["UC1"]!.AsObject().Remove("ontologyDomains"));
+            Check("design", "Missing approved ontology publications", r => r.Remove("ontologies"));
+            Check("planned", "Missing approved ontology publications", r => r.Remove("ontologies"));
+            Check("design", "Invalid ontology artifact path", r => r["ontologies"]![0]!["path"] = "docs/design/system.md");
+            Check("design", "Missing ontology artifact", _ => File.Delete(ontologyFile));
+            Check("design", "Stale ontology artifact", _ => File.AppendAllText(ontologyFile, "Unpublished addition"));
+            Check("design", "Expected an approved Product Owner ontology", r =>
+                ReplaceOntology(r["ontologies"]![0]!, ontologyFile, ontologyText.Replace("status: approved", "status: draft")));
+            Check("design", "requires approved nouns and verbs", r =>
+                ReplaceOntology(r["ontologies"]![0]!, ontologyFile, ontologyText[..ontologyText.IndexOf("## ontology/", StringComparison.Ordinal)]));
+            Check("design", "publication", r => r["ontologies"]![0]!.AsObject().Remove("publication"));
+            Check("design", "exact approved business domains", _ => { }, AddReturnsDomain);
+            Check("design", null, PublishReturns, AddReturnsDomain);
+            Check("planned", "approved ontology nouns and verbs for returns", PublishReturns, AddReturnsDomain);
+            Check("planned", "Cannot exclude terminology", r => r["reviews"]!["terminology"] = new JsonObject
+            {
+                ["status"] = "notApplicable",
+                ["decision"] = "review/terminology@1",
+                ["reason"] = "The design contains the terms."
+            });
+            Check("planned", "Missing planned ontology entry references", r => r["plans"]!["UC1"]!.AsObject().Remove("ontologyEntries"));
+            Check("planned", "Stale ontology entry", r => r["plans"]!["UC1"]!["ontologyEntries"]!["ontology/orders/order"]!["revision"] = 2);
+            Check("planned", "approved ontology nouns and verbs", r => r["plans"]!["UC1"]!["ontologyEntries"]!.AsObject().Remove("ontology/orders/order"));
             Check("planned", "review IDs", r => r["reviews"]!.AsObject().Remove("data"));
             Check("planned", "Unresolved", r => r["reviews"]!["data"]!["status"] = "unresolved");
             Check("planned", "criterion", r => r["reviews"]!["performance"]!.AsObject().Remove("criterion"));
@@ -56,6 +87,8 @@ internal static class ProjectDeliveryTests
         void Check(string gate, string? expected, Action<JsonObject> edit, Action<JsonObject>? editScope = null)
         {
             total++;
+            File.Copy(Path.Combine(AppContext.BaseDirectory, ontologyPath), ontologyFile, true);
+            File.Delete(returnsFile);
             File.Copy(Path.Combine(AppContext.BaseDirectory, "scope.json"), scopePath, true);
             var record = JsonNode.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "delivery.json")))!.AsObject();
             if (editScope != null)
@@ -73,6 +106,26 @@ internal static class ProjectDeliveryTests
             if (expected == null ? actual == null : actual?.Contains(expected, StringComparison.Ordinal) == true) return;
             failures++;
             Console.Error.WriteLine($"FAIL {gate}, expected {expected ?? "pass"}, received {actual ?? "pass"}");
+        }
+
+        static void AddReturnsDomain(JsonObject scope) =>
+            scope["outcomes"]!["UC1"]!["ontologyDomains"]!.AsArray().Add("returns");
+
+        void PublishReturns(JsonObject record)
+        {
+            var publications = record["ontologies"]!.AsArray();
+            var publication = publications[0]!.DeepClone();
+            publication["path"] = returnsPath;
+            publication["publication"] = "publication/ontology/returns@1";
+            publication["ontologyDomains"] = new JsonArray("returns");
+            ReplaceOntology(publication, returnsFile, ontologyText.Replace("ontology/orders/", "ontology/returns/"));
+            publications.Add(publication);
+        }
+
+        static void ReplaceOntology(JsonNode publication, string file, string content)
+        {
+            File.WriteAllText(file, content);
+            publication["sha256"] = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
         }
     }
 }

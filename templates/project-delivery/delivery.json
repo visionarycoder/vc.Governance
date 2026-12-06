@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "suite": "orders",
-  "scopeSha256": "b5e8fa9beee47fb3f18e3ff1a53f35516c2c4ac42fa97813829af6da07f70b08",
+  "scopeSha256": "e97c20e6981c71cc4211411c5ab6ceaa3432275f1a71090141398f444f5778b9",
   "holds": [],
   "startup": {
     "launch": "decision/launch@1",
@@ -21,6 +21,15 @@
     "reconciliation": "startup/reconciliation@1",
     "ready": "startup/ready@1"
   },
+  "ontologies": [
+    {
+      "path": "docs/business/ontology.md",
+      "ontologyDomains": ["orders"],
+      "version": "1.0.0",
+      "sha256": "32d714d47ddd7b5a73ee7620866fb4d5769f3f23b2482955384b2b028fe964c8",
+      "publication": "publication/ontology/orders@1"
+    }
+  ],
   "reviews": {
     "behavior": {
       "status": "applicable",
@@ -110,6 +119,16 @@
       "data": "plan/UC1/data@1",
       "cleanup": "plan/UC1/cleanup@1",
       "substitutePolicy": "plan/UC1/substitutePolicy@1",
+      "ontologyEntries": {
+        "ontology/orders/order": {
+          "revision": 1,
+          "sha256": "cd469b8d69c432e920b7be250e8ee00ce8bd6f26b128a75e65d084ed02ec0274"
+        },
+        "ontology/orders/submit-order": {
+          "revision": 1,
+          "sha256": "3c80661ec79f446d0bb9b4fc93bc2308ff1895218d090a2b969954197d1641ae"
+        }
+      },
       "success": "Save one order and return its number.",
       "failure": "Reject an invalid quantity without a write.",
       "recovery": "Retry a lost acknowledgement and return the original number."
