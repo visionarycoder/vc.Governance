@@ -40,6 +40,11 @@ internal static class ProjectDeliveryTests
                 ReplaceOntology(r["ontologies"]![0]!, ontologyFile, ontologyText.Replace("status: approved", "status: draft")));
             Check("design", "requires approved nouns and verbs", r =>
                 ReplaceOntology(r["ontologies"]![0]!, ontologyFile, ontologyText[..ontologyText.IndexOf("## ontology/", StringComparison.Ordinal)]));
+            Check("design", "requires approved nouns and verbs", r =>
+                ReplaceOntology(r["ontologies"]![0]!, ontologyFile,
+                    ontologyText.Replace("## ontology/orders/order", "```text\n## ontology/orders/order") + "```\n"));
+            Check("design", "ontology source", r =>
+                ReplaceOntology(r["ontologies"]![0]!, ontologyFile, ontologyText.Replace("Source: requirement/behavior@1", "Source: requirement/behavior")));
             Check("design", "publication", r => r["ontologies"]![0]!.AsObject().Remove("publication"));
             Check("design", "exact approved business domains", _ => { }, AddReturnsDomain);
             Check("design", null, PublishReturns, AddReturnsDomain);

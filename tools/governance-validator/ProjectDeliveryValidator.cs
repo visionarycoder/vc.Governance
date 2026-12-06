@@ -165,9 +165,10 @@ public static class ProjectDeliveryValidator
         foreach (string key in keys.Split(' ')) Receipt(row, key);
     }
 
-    internal static void Receipt(JsonElement row, string key)
+    internal static void Receipt(JsonElement row, string key) => ReceiptValue(Text(row, key), key);
+
+    internal static void ReceiptValue(string value, string key)
     {
-        string value = Text(row, key);
         int separator = value.LastIndexOf('@');
         Require(separator > 0 && value.IndexOf('@') == separator && !value.Any(char.IsWhiteSpace)
             && int.TryParse(value.AsSpan(separator + 1), System.Globalization.NumberStyles.None,

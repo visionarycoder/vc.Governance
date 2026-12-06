@@ -13,13 +13,17 @@ internal static class WorkLifecycleTests
             || !WorkLifecycle.RequiresIntegrity("contract", "Accepted")
             || WorkLifecycle.RequiresIntegrity("planning", "Accepted"))
             throw new InvalidDataException("Incorrect delivery or integrity gate selection.");
-        var keys = "observation generation request scope criteria owners assignment reviewerList dependencies plan authority candidate diff lineage approvals independentVerification reconciliation resolution revocation reason invalidation planned publication lsi integrated".Split(' ');
+        var keys = "observation generation request scope criteria owners assignment reviewerList dependencies plan authority candidate diff lineage approvals independentVerification reconciliation resolution revocation reason invalidation design planned publication lsi integrated".Split(' ');
         var path = new[] { "Absent", "Requested", "Defined", "Assigned", "In Progress", "Ready for Review", "Accepted", "Completed" };
         for (int i = 0; i < path.Length - 1; i++)
         {
             string role = i is 3 or 4 ? "Worker" : "PM";
             Check(path[i], path[i + 1], role, true);
             Check(path[i], path[i + 1], role, true, "planned", kind: "planning");
+            Check(path[i], path[i + 1], role, true, kind: "planning", ontologyDesign: true);
+            Check(path[i], path[i + 1], role, i < 2, "design", kind: "planning", ontologyDesign: true);
+            if (WorkLifecycle.DeliveryGate("planning", path[i + 1], true) != (i < 2 ? "ready" : "design"))
+                throw new InvalidDataException("Design requires a published ontology from assignment onward.");
             if (WorkLifecycle.DeliveryGate("planning", path[i + 1]) != "ready")
                 throw new InvalidDataException("Planning requires readiness throughout its lifecycle.");
             Check(path[i], path[i + 1], role == "PM" ? "Worker" : "PM", false);
@@ -43,12 +47,13 @@ internal static class WorkLifecycleTests
         Console.WriteLine($"{total - failed}/{total} work lifecycle tests passed.");
         return failed;
 
-        void Check(string from, string to, string actor, bool expected, string? omit = null, bool held = false, string kind = "service")
+        void Check(string from, string to, string actor, bool expected, string? omit = null, bool held = false,
+            string kind = "service", bool ontologyDesign = false)
         {
             total++;
             var evidence = keys.Where(x => x != omit).ToDictionary(x => x, x => x + "@1");
             bool passed;
-            try { passed = WorkLifecycle.Check(from, to, actor, kind, evidence, held).Length > 0; }
+            try { passed = WorkLifecycle.Check(from, to, actor, kind, evidence, held, ontologyDesign).Length > 0; }
             catch (InvalidDataException) { passed = false; }
             if (passed != expected) { failed++; Console.Error.WriteLine($"FAIL {from} -> {to} ({actor}, {omit})"); }
         }
