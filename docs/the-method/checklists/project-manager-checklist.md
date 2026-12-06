@@ -6,8 +6,8 @@ owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.6.0
-last_updated: 2026-12-03
+version: 1.7.1
+last_updated: 2026-12-04
 ---
 
 # Project Manager Checklist
@@ -16,6 +16,8 @@ last_updated: 2026-12-03
 > Execution gates for the Project Manager when converting approved requirements and design changes into governed, sequenced work.
 
 ## Intake
+
+- [ ] Reconcile the [launch and readiness receipts](../../software-delivery-governance/workflows/project-delivery.md#initialize-the-suite) with the active suite, qualified baseline and current grants.
 
 - [ ] At startup, assign the [ontology work package](../ontology.md#initial-work-package) to the PO alongside requirements gathering.
 - [ ] Track new proposals, PO dispositions, Scribe receipts and affected dependencies. Keep unrelated work moving.
@@ -27,6 +29,8 @@ last_updated: 2026-12-03
 - [ ] Before increment start, confirm the affected AAs recorded the [Surface Area review](../../software-delivery-governance/workflows/implementation.md) against current inputs.
 
 ## Project Design
+
+- [ ] Resolve all eleven review categories for the selected scope. Verify approved integration plans and schedule the earliest complete business use case.
 
 - [ ] Required activities are derived from authoritative inputs.
 - [ ] Activity dependencies are identified.
@@ -75,9 +79,12 @@ last_updated: 2026-12-03
 - [ ] The PM owns the execution flow of all tickets and oversees all work efforts as the monitor.
 - [ ] The PM nudges and recovers delivery workers. The auditor observes PM progress independently and triggers supervisor recovery under the [continuity procedure](../../software-delivery-governance/infrastructure/agent-recovery.md#pm-continuity).
 - [ ] A blocked agent in a zero-cost pause is notified by the PM when its block is removed.
-- [ ] A resumed DA rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
+- [ ] A reassigned Developer rescans the Surface Area and leverages IFX shared code in place of new duplicated code.
 
 ## Acceptance and Completion
+
+- [ ] Check independent success, failure and recovery evidence against actual participating builds. Reject substitute-only results.
+- [ ] At [project closure](../../software-delivery-governance/workflows/project-delivery.md#reconcile-and-close), reconcile original scope and every approved change against accepted features, applications, releases and support handoffs. Obtain the auditor's reconciliation before recording closure.
 
 - [ ] Reconcile the actual candidate with the assignment. Record contributor independence, current decisions from every required authority, and dispositions of blocking findings.
 

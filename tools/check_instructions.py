@@ -1,0 +1,108 @@
+"""Check instruction invariants against the live tables and canonical documents."""
+import json
+from pathlib import Path
+import re
+import sys
+from xml.etree import ElementTree
+
+root = Path(__file__).resolve().parents[1]
+docs = root / "docs"
+gov = docs / "software-delivery-governance"
+errors = []
+
+
+def check(condition, path, message):
+    if not condition:
+        errors.append(f"{path.relative_to(root)}: {message}")
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+table = json.loads(read(root / "templates/project-delivery/transitions.json"))
+lifecycle = gov / "work/work-lifecycle.md"
+baseline = re.search(r"Baseline lifecycle: `([^`]+)`", read(lifecycle))
+states = ["Absent"] + (baseline[1].split(" -> ") if baseline else [])
+edges = [(row["from"], row["to"]) for row in table]
+expected = set(zip(states, states[1:])) | {(s, "Blocked") for s in states[1:]} | {("Blocked", "Defined")}
+check(len(edges) == len(expected) and set(edges) == expected, lifecycle,
+      "Documented lifecycle and executable transitions disagree")
+onboarding = docs / "ONBOARDING.md"
+cases = re.findall(r"^\| (Q\d+) \|", read(onboarding), re.M)
+check(len(cases) >= 53 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
+      onboarding, "Missing or reordered qualification cases")
+check(f"and {len(cases)} qualification cases." in read(onboarding), onboarding, "Stale qualification count")
+adoption = gov / "workflows/framework-adoption.md"
+startup = json.loads(read(root / "templates/project-delivery/delivery.json"))["startup"]
+for field in startup:
+    check(f"`{field}`" in read(adoption), adoption, f"Unmapped startup receipt: {field}")
+version = read(root / "VERSION.md").split("# VERSION\n", 1)[1].strip().splitlines()[0]
+for path in [root / "README.md", root / "VERSION.md"]:
+    check(f"version: {version}\n" in read(path), path, "Repository version mismatch")
+check(f"**Current version: {version}**" in read(root / "README.md"), root / "README.md", "Stale version")
+validator_project = root / "tools/governance-validator/GovernanceValidator.csproj"
+check(ElementTree.parse(validator_project).findtext("./PropertyGroup/PackageVersion") == version,
+      validator_project, "Validator package version differs from VERSION.md")
+
+# Check the coordinated runtime contract is linked from adoption and acceptance.
+runtime = gov / "infrastructure/durable-context-and-rehydration.md"
+for term in ("## Agent runtime directory", "## Shared events and local state",
+             "## Multi-human coordination", ".agentic/local/", "last-write-wins"):
+    check(term in read(runtime), runtime, f"Missing runtime contract: {term}")
+for path in (onboarding, gov / "infrastructure/address-resolution.md",
+             gov / "artifacts/status-records.md", gov / "roles/ceo.md"):
+    check("durable-context-and-rehydration.md#" in read(path), path, "Missing runtime contract reference")
+
+# Check the ownership table and concrete workflow handoffs independently.
+rules = {
+    "authority/ownership.md": [
+        r"\| Shared environment resources[^\n]+\| Infrastructure AA \| Infrastructure Developer \|",
+        r"\| Deployment,[^\n]+\| DevOps Architect \| DevOps Developer",
+        r"\| Verification design[^\n]+\| TA [^\n]+\| Independent Test Developer",
+        r"\| Product behavior[^\n]+\| PO ",
+        r"\| Suite Markdown[^\n]+\| Scribe ",
+    ],
+    "workflows/requirement-change.md": [
+        r"\bStakeholders and agents may submit\b",
+        r"\bPM records the proposal and routes it to the accountable owner\b",
+        r"\bAfter product handoff, the PO decides\b",
+        r"\bowner records the disposition and rationale against the exact proposed revision\b",
+        r"\bPM issues a separate implementation assignment\b",
+    ],
+    "workflows/project-delivery.md": [
+        r"Infrastructure Developer provisions", r"PO records each required journey",
+        r"\| `ready` \| [^\n]+execute, review and close `planning`",
+        r"\| `planned` \| Assign and execute contract, service, implementation, verification",
+    ],
+    "workflows/verification.md": [r"TA specifies test environment requirements", r"Infrastructure Developer provisions"],
+    "workflows/release.md": [r"Infrastructure AA", r"Database Architect", r"PO journey acceptance"],
+}
+for name, patterns in rules.items():
+    for pattern in patterns:
+        check(re.search(pattern, read(gov / name)), gov / name, f"Review missing ownership rule {pattern}")
+
+acceptance = gov / "work/work-acceptance.md"
+check("## Instruction consistency" in read(acceptance), acceptance, "Missing acceptance criterion")
+check("work-acceptance.md#instruction-consistency" in read(root / "AGENTS.md"),
+      root / "AGENTS.md", "Missing instruction acceptance link")
+
+conflicts = re.compile(
+    r"\bDevOps(?: Architect| Developer)? (?:provisions?\b|provides shared execution capacity|owns (?:shared compute|provisioning))"
+    r"|\bTA owns the test environment definition|\bSA approves (?:its own|the) System Design"
+    r"|\bproduction developers? (?:write|create|modify|implement|author)s? (?:their own |unit )?tests"
+    r"|\b(?:resume|restore) the (?:revoked|suspended) execution\b", re.I)
+entrypoints = [root / name for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md",
+                                       ".agents/README.md", ".github/copilot-instructions.md")]
+for path in [*entrypoints, *docs.rglob("*.md")]:
+    body = re.sub(r"(?ms)^```.*?^```", "", read(path))
+    for n, line in enumerate(body.splitlines(), 1):
+        if conflicts.search(line):
+            check(False, path, f"Review conflicting instruction at line {n}: {line.strip()}")
+        for link in re.findall(r"\]\(([^\s()]+)\)", line):
+            target = link.split("#")[0]
+            if target and ":" not in target:
+                check((path.parent / target).exists(), path, f"Broken reference at line {n}: {link}")
+if errors:
+    sys.exit("\n".join(errors))
+print(f"Instruction checks passed for {len(edges)} transitions and {len(cases)} qualification cases.")

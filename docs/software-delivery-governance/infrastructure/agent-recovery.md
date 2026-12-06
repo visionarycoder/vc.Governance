@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [agent-recovery]
 tags: [agent-recovery, governance]
-version: 1.4.0
-last_updated: 2026-12-03
+version: 1.5.1
+last_updated: 2026-12-04
 ---
 
 # Agent Recovery
@@ -31,12 +31,18 @@ Adopt [recovery-policy.json](../../../templates/agent-context/recovery-policy.js
 
 Use exactly the template keys once each. Require schema version 1 and positive integer values. Reject missing, duplicate, unknown or invalid settings before dispatch. Require `workerHeartbeatSeconds * missedHeartbeatThreshold <= firstNudgeSeconds < secondNudgeSeconds < workerRecoverySeconds` and `pmHeartbeatSeconds < pmRecoverySeconds`. The missed heartbeat threshold applies to workers and the auditor. The PM has its own explicit deadline. These clocks do not change technology decision deadlines.
 
+### Sleep and activation
+
+For delivery workers distinguish a [confirmed sleep](agent-identity-and-persistence.md#scheduling-and-deactivation) from a stalled activation. During sleep no heartbeat is due. A quiet mailbox needs no model call. On eligible work request one activation and track a finite activation deadline from first eligibility, including capacity waits. If activation fails or misses its deadline, notify the PM immediately and open a bounded worker incident. Do not nudge a nonexistent runtime. A normal wake consumes no recovery attempt. Never use sleep to erase an open incident or overdue obligation.
+
+PM and auditor heartbeat and progress deadlines apply continuously to the responsible services, even between model calls. The supervisor independently checks coverage. Record binding changes and deadlines outside agent sessions.
+
 ### Timing and escalation
 
 - Measure elapsed time with an independent monotonic clock. Start heartbeat timing at activation or the last observed heartbeat. Measure overdue progress from the recorded due time of an outstanding action. An idle queue has no overdue action. A heartbeat never proves progress. For worker and PM decisions use the longer lapse. Record loss of heartbeat separately even when a first nudge is scheduled later.
-- A registered long operation has an owner, independent progress signal and finite next check. Defer its progress deadline until that check while continuing to require heartbeat. Suspend both worker clocks for an authorized zero-cost dependency pause with a recorded next check. The PM checks the dependency and wakes the worker when cleared. Resume clocks on wake. An expired wait must be reconciled or escalated.
+- A registered long operation has an owner, independent progress signal and finite next check. Defer its progress deadline until that check while continuing to require heartbeat. Suspend both worker clocks only for an authorized zero-cost dependency pause with a recorded next check and no other runnable obligations. The PM checks the dependency. On clearance reconcile outstanding actions, resolve Blocked through Defined, and reassign under a fresh execution before waking the worker. Start its clocks at activation. An expired wait must be reconciled or escalated.
 - Act at or beyond each threshold. Timers are absolute from the relevant baseline. A delayed poll applies only the highest due action. Deduplicate by incident and action. Preserve elapsed time and deadlines across restart from trusted timestamps. If time or state is uncertain, pause for reconciliation.
-- Continue by prompting. At the recovery deadline choose Resume for intact state, Rehydrate for missing session context, Rebuild for invalid checkpoints or logs, or Rebirth for untrusted sessions. Select the least disruptive safe level. Revoke stale authority before replacement. Count each recovery attempt durably before dispatch. Prompts and duplicate requests do not count. Allow only one pending attempt. Reconcile uncertain effects before retry.
+- Continue by prompting. At the recovery deadline choose Resume for intact context under fresh execution authority, Rehydrate for missing session context, Rebuild for invalid checkpoints or logs, or Rebirth for untrusted sessions. Select the least disruptive safe level. Revoke stale authority before replacement. Count each recovery attempt durably before dispatch. Prompts and duplicate requests do not count. Allow only one pending attempt. Reconcile uncertain effects before retry.
 - Preserve the count across replacement runtimes. Close the incident only after independently observed health and progress or a confirmed legitimate wait. After the final failed attempt stop automated recovery. Escalate worker incidents to their responsible authority and unresolved ownership to the CEO. Supervisor exhaustion goes directly to the CEO. Never reset a count by restarting a session.
 
 ## Worker recovery

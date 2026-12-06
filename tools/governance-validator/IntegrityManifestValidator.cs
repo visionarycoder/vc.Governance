@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace vc.Governance.Tools.GovernanceValidator;
+namespace vc.Governance;
 
 public static class IntegrityManifestValidator
 {
@@ -260,82 +260,4 @@ public static class IntegrityManifestValidator
             .Select(x => $"{x.Address}@{x.Revision}:{x.Sha256?.ToLowerInvariant()}\n"));
         return "sha256:" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant();
     }
-}
-
-internal sealed class IntegrityManifest
-{
-    public required int SchemaVersion { get; init; }
-    public required string ChangeSet { get; init; }
-    public required string Gate { get; init; }
-    public required List<IntegrityInput> Inputs { get; init; }
-    public required List<IntegrityRequirement> Requirements { get; init; }
-    public required List<IntegrityImplementation> Implementations { get; init; }
-    public required List<IntegrityVerification> Verifications { get; init; }
-    public required List<IntegritySyndrome> Syndromes { get; init; }
-    public required IntegrityCorrection Correction { get; init; }
-    public required IntegrityCheckpoint Checkpoint { get; init; }
-}
-
-internal sealed class IntegrityInput
-{
-    public required string Address { get; init; }
-    public required int Revision { get; init; }
-    public required string Sha256 { get; init; }
-}
-
-internal sealed class IntegrityRequirement
-{
-    public required string Id { get; init; }
-    public required string Input { get; init; }
-    public required List<string> ImplementedBy { get; init; }
-    public required List<string> VerifiedBy { get; init; }
-}
-
-internal sealed class IntegrityImplementation
-{
-    public required string Id { get; init; }
-    public required string Artifact { get; init; }
-    public required string Author { get; init; }
-    public required List<string> Satisfies { get; init; }
-}
-
-internal sealed class IntegrityVerification
-{
-    public required string Id { get; init; }
-    public required string Artifact { get; init; }
-    public required string Verifier { get; init; }
-    public required string Outcome { get; init; }
-    public required List<string> Verifies { get; init; }
-    public required List<IntegrityEvidence> Evidence { get; init; }
-}
-
-internal sealed class IntegrityEvidence
-{
-    public required string Input { get; init; }
-    public required int Revision { get; init; }
-    public required string Sha256 { get; init; }
-}
-
-internal sealed class IntegritySyndrome
-{
-    public required string Id { get; init; }
-    public required string Code { get; init; }
-    public required string Severity { get; init; }
-    public required string Owner { get; init; }
-    public required string State { get; init; }
-    public required List<string> References { get; init; }
-}
-
-internal sealed class IntegrityCorrection
-{
-    public required int Attempts { get; init; }
-    public required int MaxAttempts { get; init; }
-    public required List<string> Scope { get; init; }
-    public required string State { get; init; }
-}
-
-internal sealed class IntegrityCheckpoint
-{
-    public required string State { get; init; }
-    public required string Fingerprint { get; init; }
 }

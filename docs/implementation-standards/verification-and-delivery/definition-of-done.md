@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [definition-of-done, implementation, standards]
 aliases: [definition-of-done]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2026-12-04
 ---
 
 # Definition of Done
@@ -17,7 +17,7 @@ Apply these checks to the assigned deliverable. For a [contract-only package](..
 - [ ] The assigned requirement is correctly implemented.
 - [ ] The approved Detailed Design and contracts are respected.
 - [ ] No unauthorized artifact was modified.
-- [ ] Relevant unit tests were created or updated.
+- [ ] Independent Test Developers verified coverage and created or updated any missing tests under the TA-approved plan.
 - [ ] All affected unit tests pass.
 - [ ] TA-defined coverage requirements are met.
 - [ ] Build, analyzer, and formatting checks pass. Independent duplicate analysis covers the frozen implementation. Link findings and dispositions.

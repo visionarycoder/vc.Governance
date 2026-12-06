@@ -2,14 +2,25 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>vc.Governance.Tools.GovernanceValidator</RootNamespace>
+    <RootNamespace>vc.Governance</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>vc-governance-validator</ToolCommandName>
+    <PackageId>vc.Governance.Validator</PackageId>
+    <PackageVersion>2.18.4</PackageVersion>
+    <Authors>VisionaryCoder</Authors>
+    <Description>Validate governance documentation, Logical Software Integrity manifests, and project delivery records.</Description>
+    <RepositoryUrl>https://github.com/visionarycoder/vc.Governance</RepositoryUrl>
+    <PackageReadmeFile>TOOLS.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="YamlDotNet" Version="12.0.2" />
+    <PackageReference Include="YamlDotNet" Version="12.0.2" GeneratePathProperty="true" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
+    <EmbeddedResource Include="../../templates/project-delivery/transitions.json" LogicalName="work-transitions.json" />
+    <None Include="../TOOLS.md" Pack="true" PackagePath="/" />
+    <None Include="$(PkgYamlDotNet)/LICENSE.txt" Pack="true" PackagePath="licenses/YamlDotNet.txt" />
   </ItemGroup>
 </Project>

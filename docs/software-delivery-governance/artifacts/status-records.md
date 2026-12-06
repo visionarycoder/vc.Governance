@@ -6,15 +6,15 @@ owner: agent/ceo
 status: active
 aliases: [status-records]
 tags: [governance, status, scribe]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.3.0
+last_updated: 2026-12-04
 ---
 
 # Status Records
 
 ## Select the authoritative store
 
-For new suites use suite-local SQLite by default for status, [Surface Area and corrective work](surface-area.md#corrections-and-publication). Agents query committed revisions. The Scribe publishes asynchronous Markdown views including `status.md`, `surface.md` and `fixes.md`. The EA records any alternative in the suite's [technology decision](../../the-method/templates/decision-records/technology-decision.md) following initial CEO direction. For each affected record type, specify one authoritative store and whether the suite requires a human-readable, grep-friendly text view. A status decision applies only to its stated scope. Existing suites retain their authoritative sources until migration.
+For new suites use suite-local SQLite by default for status, [Surface Area and corrective work](surface-area.md#corrections-and-publication). Agents query committed revisions. The Scribe publishes asynchronous Markdown views including `status.md`, `surface.md` and `fixes.md`. The EA records any alternative in the suite's [technology decision](../../the-method/templates/decision-records/technology-decision.md) following initial CEO direction. For each affected record type, specify one authoritative store and whether the suite requires a human-readable, grep-friendly text view. A status decision applies only to its stated scope. Existing suites retain their authoritative sources until migration. Apply the [shared events and local state contract](../infrastructure/durable-context-and-rehydration.md#shared-events-and-local-state): local SQLite remains the live transactional source for the selected record types, with portable accepted transitions and snapshots for recovery. Never merge binary databases through Git. The Scribe and runtime preserve pending publication and verify the published revision before declaring a portable checkpoint complete.
 
 The suite hosts its agents and controls the records, permissions and recovery arrangements, including when a service hosts the data. The SA describes integration in System Design. The AA maps fields, identities, revisions and write behavior in Detailed Design. The PM controls work transitions and assignments. The [Scribe](../roles/scribe.md) is the sole agent writer for every status store and every suite Markdown file. Independent audit and supervisor event logs are separate from status records. Reconcile their status projections through the Scribe after recovery.
 

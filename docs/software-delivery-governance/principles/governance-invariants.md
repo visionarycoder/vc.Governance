@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [governance-invariants]
 tags: [governance, governance-invariants]
-version: 1.4.0
-last_updated: 2026-12-03
+version: 1.6.0
+last_updated: 2026-12-04
 ---
 
 # Governance Invariants
@@ -45,3 +45,10 @@ last_updated: 2026-12-03
 - **I-30** Only one PM generation may dispatch or transition work. The independent auditor observes and requests recovery without assuming delivery authority.
 - **I-31** The PO determines business priority. The PM sequences delivery. Unresolved ownership goes to the CEO.
 - **I-32** The Security Architect owns security and privacy requirements. The DevOps Architect owns delivery and operations design. Neither authority replaces the TA's verification acceptance.
+
+- **I-33** Each suite and canonical agent address has at most one current activation. Sleep preserves ownership, contributor history, pending messages and deadlines.
+- **I-34** Delivery activation requires eligible work. Deactivation cannot suspend required monitoring or restore expired authority.
+
+- **I-35** Each suite has one logical runtime authority across human clients, harnesses, hosts and worktrees. Human participation does not create additional control planes.
+- **I-36** Local operational databases and private context are never merged through Git. Portable accepted records are immutable, ordered, revision-checked and recoverable; branch merges do not confer authority.
+- **I-37** A portable checkpoint references verified published durable records and artifacts. Unpublished state and uncertain external effects require reconciliation; a clone cannot restore live authority.

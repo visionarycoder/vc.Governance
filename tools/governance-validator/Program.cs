@@ -1,12 +1,47 @@
 using System.Text.RegularExpressions;
 using YamlDotNet.RepresentationModel;
 
-namespace vc.Governance.Tools.GovernanceValidator;
+namespace vc.Governance;
 
 internal static class Program
 {
     public static int Main(string[] args)
     {
+        if (args is ["--help"] or ["-h"])
+        {
+            Console.WriteLine("""
+                vc-governance-validator [root]
+                vc-governance-validator --integrity <manifest.json>
+                vc-governance-validator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]
+
+                The default root is the current directory. Exit 0 means validation passed,
+                1 means a check failed, and 2 means integrity or delivery arguments are missing or extra.
+                """);
+            return 0;
+        }
+
+        if (args.Length > 0 && args[0] == "--delivery")
+        {
+            if (args.Length is not (4 or 5))
+            {
+                Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]");
+                return 2;
+            }
+            try
+            {
+                ProjectDeliveryValidator.Validate(args[1], args[2], args[3], args.Length == 5 ? args[4] : null);
+                Console.WriteLine($"Project delivery structural check passed for {args[1]}.");
+                return 0;
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or System.Text.Json.JsonException
+                or KeyNotFoundException or InvalidOperationException or FormatException or UnauthorizedAccessException
+                or System.Text.DecoderFallbackException or YamlDotNet.Core.YamlException)
+            {
+                Console.Error.WriteLine($"Delivery check failed: {error.Message}");
+                return 1;
+            }
+        }
+
         if (args.Length == 2 && args[0] == "--integrity")
         {
             var integrityErrors = IntegrityManifestValidator.Validate(args[1]);

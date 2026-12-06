@@ -1,7 +1,24 @@
 name: Software Delivery Governance
-on: [push, pull_request]
+on: [push, pull_request, merge_group, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
+  instructions:
+    name: Instruction consistency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate C# namespaces and filenames
+        shell: pwsh
+        run: |
+          ./tools/Test-CSharpLayout.ps1
+          ./tools/Test-CSharpLayoutFixtures.ps1
+      - name: Check governance rules and references
+        run: python3 tools/check_instructions.py
   validate:
+    needs: instructions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
@@ -13,14 +30,41 @@ jobs:
             11.0.x
       - name: Build governance tools
         run: dotnet build tools/GovernanceTools.slnx --configuration Release
-      - name: Run LSI validator tests
+      - name: Run LSI and project delivery validator tests
         run: dotnet run --project tools/governance-validator/tests/IntegrityValidatorTests.csproj --configuration Release --no-build
-      - name: Validate LSI manifest example
-        run: dotnet run --project tools/governance-validator/GovernanceValidator.csproj --configuration Release --no-build -- --integrity templates/logical-software-integrity/change-set.lsi.json
-      - name: Run governance validator
-        run: dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- .
+      - name: Pack and validate the installed Governance Validator tool
+        shell: bash
+        run: |
+          feed="$RUNNER_TEMP/governance-validator-feed"
+          consumer_dir="$RUNNER_TEMP/governance-validator-consumer"
+          config="$RUNNER_TEMP/governance-validator.nuget.config"
+          dotnet pack tools/governance-validator/GovernanceValidator.csproj --configuration Release --no-build --output "$feed"
+          cat > "$config" <<EOF
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="candidate" value="$feed" />
+            </packageSources>
+          </configuration>
+          EOF
+          export NUGET_PACKAGES="$RUNNER_TEMP/governance-validator-packages"
+          mkdir -p "$consumer_dir"
+          cd "$consumer_dir"
+          dotnet new tool-manifest
+          dotnet tool install vc.Governance.Validator --configfile "$config"
+          dotnet tool restore --configfile "$config"
+          dotnet tool run vc-governance-validator -- --help
+          dotnet tool run vc-governance-validator -- "$GITHUB_WORKSPACE"
+          dotnet tool run vc-governance-validator -- --integrity "$GITHUB_WORKSPACE/templates/logical-software-integrity/change-set.lsi.json"
+          dotnet tool run vc-governance-validator -- --delivery closed "$GITHUB_WORKSPACE/templates/project-delivery/scope.json" "$GITHUB_WORKSPACE/templates/project-delivery/delivery.json"
       - name: Run link health check
         run: dotnet run --project tools/link-checker/LinkChecker.csproj -- .
+      - name: Upload verified Governance Validator tool
+        uses: actions/upload-artifact@v7
+        with:
+          name: governance-validator-tool
+          path: ${{ runner.temp }}/governance-validator-feed/*.nupkg
+          if-no-files-found: error
       - name: Upload validation report
         if: failure()
         uses: actions/upload-artifact@v7

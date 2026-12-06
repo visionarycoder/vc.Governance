@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "suite": "orders",
+  "launch": "decision/launch@1",
+  "kind": "project",
+  "originalInventory": "scope/original@1",
+  "changeHistory": "scope/history@3",
+  "scopeApproval": "decision/scope@3",
+  "outcomes": {
+    "UC1": {
+      "application": "sales",
+      "feature": "checkout",
+      "useCase": "Submit order",
+      "requirement": "requirement/behavior@1",
+      "source": "input/order@1",
+      "disposition": "required",
+      "ontologyDomains": ["orders"]
+    },
+    "UC2": {
+      "application": "sales",
+      "feature": "history",
+      "useCase": "Export order history",
+      "source": "input/export@1",
+      "disposition": "deferred",
+      "decision": "decision/defer-export@2",
+      "reason": "Outside the approved first release",
+      "owner": "agent/po",
+      "revisit": "Next release planning"
+    }
+  }
+}

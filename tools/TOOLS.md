@@ -2,13 +2,13 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.6.0
-last_updated: 2026-11-27
+version: 1.8.1
+last_updated: 2026-12-05
 ---
 
 # Governance Tools Repository
 
-This repository contains the command‑line tools used by the **vc.Governance** platform.  The tools are organized as separate .NET projects and are referenced from a single solution file (`GovernanceTools.slnx`).
+This repository contains the command‑line tools used by the **vc.Governance** platform.  The .NET tools share `GovernanceTools.slnx`. Run `python3 tools/check_instructions.py` from the repository root to check ownership handoffs, lifecycle transitions, qualification numbering, release versions and local document targets. Review wording changes against the owning rule when a check fails.
 
 ---
 
@@ -20,9 +20,54 @@ This repository contains the command‑line tools used by the **vc.Governance** 
 | LSI manifest validation | `governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>` | Checks bidirectional requirement links, independent verification, exact revision/hash evidence, syndrome state, correction bounds, and checkpoint freshness. |
 | Link checker | `link-checker/LinkChecker.csproj` | Every double‑bracket wikilink resolves to a Markdown file with that name (file name without `.md`, any folder). Regular `[text](path)` links are not checked. |
 
-Both tools take one optional argument, the root folder to scan (default `.`). They print problems to *stderr* as `path: message`, one per line, and exit with `0` on success or `1` if any problem was found, so they can gate CI and pre‑commit checks.
+Both tools accept a root folder to scan, defaulting to the current directory.
+Validation returns exit code `0` on success or `1` when a check fails. Incorrect
+argument counts for integrity and delivery checks return `2`.
 
-## Quick usage
+## Install the validator tool
+
+Governance Validator is packaged as `vc.Governance.Validator`. Its command is
+`vc-governance-validator` and it requires the .NET 8 runtime. Match the package
+version to the Governance release adopted by the consuming project.
+
+Build the package from a Governance checkout at that release, or extract the
+`governance-validator-tool` artifact from the matching successful CI run.
+
+```bash
+dotnet pack tools/governance-validator/GovernanceValidator.csproj --configuration Release --output artifacts/tools
+```
+
+From the consuming repository root, create the tool manifest once if the
+repository needs one. Install the package from the directory containing the
+`.nupkg`. Replace the feed path and version with the actual package directory
+and the adopted release.
+
+```bash
+dotnet new tool-manifest
+dotnet tool install vc.Governance.Validator --version '<adopted-version>' --add-source '<local-feed-directory>'
+dotnet tool run vc-governance-validator -- --help
+```
+
+Commit the tool manifest so developers and CI can restore the same version
+with `dotnet tool restore --add-source '<local-feed-directory>'`.
+
+## Run the installed validator
+
+Use the directory that contains the tool manifest or one of its descendants.
+Put validator arguments after the `--` separator. Replace the example paths with
+the consuming project's files.
+
+```bash
+dotnet tool run vc-governance-validator -- .
+dotnet tool run vc-governance-validator -- --integrity path/to/change-set.lsi.json
+dotnet tool run vc-governance-validator -- --delivery closed path/to/scope.json path/to/delivery.json
+```
+
+The installed command validates the same records as the source build. Protected
+suite deployments select their executable through the adopted framework
+installation.
+
+## Run from source
 
 Run from the **repository root** (not from `tools/`):
 
@@ -57,6 +102,26 @@ To scan only part of the repo, pass a different root, e.g. `-- docs/the-method`.
 ### LSI test suite
 
 The dependency-free C# test runner invokes the validator against valid and invalid manifests. Build the tools solution first. Governance CI is self-contained and does not require a sibling application checkout.
+
+## Project delivery
+
+Run the [project delivery workflow](../docs/software-delivery-governance/workflows/project-delivery.md) at the transition being requested. The protected caller selects the gate. This example uses the [approved inventory](../templates/project-delivery/scope.json) and the [delivery record](../templates/project-delivery/delivery.json).
+
+```bash
+dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --delivery closed templates/project-delivery/scope.json templates/project-delivery/delivery.json
+```
+
+| Gate | Required evidence, cumulative |
+| --- | --- |
+| `ready` | Both schema versions are 1. Supply suite ID and CEO launch reference in the baseline. The record binds the exact baseline bytes by lowercase SHA-256, matches the suite and launch, names startup receipts and has an empty blocking holds list. |
+| `design` | Supply a current scope with `ontologyDomains` on each required outcome. Each `ontologies` item names a standalone artifact path, covered `ontologyDomains`, `version`, lowercase `sha256` of the bytes and the Scribe `publication` ID. The validator reads the Markdown and checks the exact scope, version, approval status, noun and verb entries and digests. |
+| `planned` | Include all eleven review decisions, the approved designs, schedule, first required use case ID and one plan per required outcome. Terminology is mandatory. Record each used ontology address in `ontologyEntries` with its `revision` and `sha256`. |
+| `integrated` | Supply the candidate and one real run per required outcome. Match requirement and interaction revisions. Supply distinct passing receipts for success, failure and recovery against the same candidate. |
+| `closed` | Require the full project inventory. Match accepted feature keys (`application/feature`) and application IDs exactly. Record current release, support, reconciliation, audit and PM closure evidence. |
+
+Pass the suite root as the final argument when the protected scope file is stored outside the suite. With no root argument, resolve artifacts relative to the scope file directory. Use unique object keys and stable IDs. Application and feature IDs exclude slashes. References use `address@positiveRevision` and resolve to immutable suite records. The protected harness authenticates the PO approval and Scribe publication for each artifact. A reference may identify a frozen inventory of multiple builds or interactions. The candidate identifies the exact build set across applications. Record scenario receipts separately even when a single test run produces them. Use a new approved scope digest when discovery expands the launch inventory. Archive the earlier record and reconcile retained evidence against the new baseline.
+
+Exit 0 means the supplied structure passed. Exit 1 indicates a failed check and exit 2 indicates incorrect argument count. The examples contain illustrative references. The consuming harness must independently retrieve the authorized scope, verify decisions, identities, candidate digests, receipts and holds against their sources, and enforce [LSI](../docs/software-delivery-governance/validation/logical-software-integrity.md). Never let a producer select a weaker gate or supply its own authoritative inventory. Check proposed decisions before the Scribe commits the transition and verify the resulting receipt before enabling dependent work. Reconcile uncertain writes before retry.
 
 ## When to run them
 

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "suite": "orders",
+  "scopeSha256": "e97c20e6981c71cc4211411c5ab6ceaa3432275f1a71090141398f444f5778b9",
+  "holds": [],
+  "startup": {
+    "launch": "decision/launch@1",
+    "workspace": "startup/workspace@1",
+    "technology": "startup/technology@1",
+    "scribe": "startup/scribe@1",
+    "auditor": "startup/auditor@1",
+    "supervisor": "startup/supervisor@1",
+    "registry": "startup/registry@1",
+    "grantsAudit": "startup/grantsAudit@1",
+    "ontology": "startup/ontology@1",
+    "discovery": "startup/discovery@1",
+    "handoff": "startup/handoff@1",
+    "qualification": "startup/qualification@1",
+    "taApproval": "startup/taApproval@1",
+    "auditApproval": "startup/auditApproval@1",
+    "reconciliation": "startup/reconciliation@1",
+    "ready": "startup/ready@1"
+  },
+  "ontologies": [
+    {
+      "path": "docs/business/ontology.md",
+      "ontologyDomains": ["orders"],
+      "version": "1.0.0",
+      "sha256": "32d714d47ddd7b5a73ee7620866fb4d5769f3f23b2482955384b2b028fe964c8",
+      "publication": "publication/ontology/orders@1"
+    }
+  ],
+  "reviews": {
+    "behavior": {
+      "status": "applicable",
+      "decision": "review/behavior@1",
+      "requirement": "requirement/behavior@1",
+      "testDesign": "verification/behavior@1",
+      "criterion": "Submitting a valid order returns one order number."
+    },
+    "terminology": {
+      "status": "applicable",
+      "decision": "review/terminology@1",
+      "requirement": "requirement/terminology@1",
+      "testDesign": "verification/terminology@1",
+      "criterion": "All public fields resolve to approved ontology entries."
+    },
+    "performance": {
+      "status": "applicable",
+      "decision": "review/performance@1",
+      "requirement": "requirement/performance@1",
+      "testDesign": "verification/performance@1",
+      "criterion": "At 20 submissions/s in staging for 15 minutes p95 is below 500 ms."
+    },
+    "resilience": {
+      "status": "applicable",
+      "decision": "review/resilience@1",
+      "requirement": "requirement/resilience@1",
+      "testDesign": "verification/resilience@1",
+      "criterion": "A retry after lost acknowledgement creates no second order."
+    },
+    "security": {
+      "status": "applicable",
+      "decision": "review/security@1",
+      "requirement": "requirement/security@1",
+      "testDesign": "verification/security@1",
+      "criterion": "A user can view only their own orders."
+    },
+    "data": {
+      "status": "applicable",
+      "decision": "review/data@1",
+      "requirement": "requirement/data@1",
+      "testDesign": "verification/data@1",
+      "criterion": "Stored line totals reconcile to the accepted order total."
+    },
+    "operations": {
+      "status": "applicable",
+      "decision": "review/operations@1",
+      "requirement": "requirement/operations@1",
+      "testDesign": "verification/operations@1",
+      "criterion": "A failed staging deployment restores service within 10 minutes."
+    },
+    "verification": {
+      "status": "applicable",
+      "decision": "review/verification@1",
+      "requirement": "requirement/verification@1",
+      "testDesign": "verification/verification@1",
+      "criterion": "Independent runs cover all three scenarios on the frozen build."
+    },
+    "technology": {
+      "status": "applicable",
+      "decision": "review/technology@1",
+      "requirement": "requirement/technology@1",
+      "testDesign": "verification/technology@1",
+      "criterion": "The build uses the approved SDK major version."
+    },
+    "regulatory": {
+      "status": "notApplicable",
+      "reason": "The reviewed demonstration uses synthetic orders only.",
+      "decision": "review/regulatory@1"
+    },
+    "accessibility": {
+      "status": "notApplicable",
+      "reason": "This demonstration has no user interface.",
+      "decision": "review/accessibility@1"
+    }
+  },
+  "systemDesign": "plan/systemDesign@1",
+  "designApproval": "plan/designApproval@1",
+  "verificationDesign": "plan/verificationDesign@1",
+  "schedule": "plan/schedule@1",
+  "firstUseCase": "UC1",
+  "plans": {
+    "UC1": {
+      "requirement": "requirement/behavior@1",
+      "interactions": "plan/UC1/interactions@1",
+      "dependencies": "plan/UC1/dependencies@1",
+      "environment": "plan/UC1/environment@1",
+      "data": "plan/UC1/data@1",
+      "cleanup": "plan/UC1/cleanup@1",
+      "substitutePolicy": "plan/UC1/substitutePolicy@1",
+      "ontologyEntries": {
+        "ontology/orders/order": {
+          "revision": 1,
+          "sha256": "cd469b8d69c432e920b7be250e8ee00ce8bd6f26b128a75e65d084ed02ec0274"
+        },
+        "ontology/orders/submit-order": {
+          "revision": 1,
+          "sha256": "3c80661ec79f446d0bb9b4fc93bc2308ff1895218d090a2b969954197d1641ae"
+        }
+      },
+      "success": "Save one order and return its number.",
+      "failure": "Reject an invalid quantity without a write.",
+      "recovery": "Retry a lost acknowledgement and return the original number."
+    }
+  },
+  "candidate": "build/orders@7",
+  "runs": {
+    "UC1": {
+      "requirement": "requirement/behavior@1",
+      "interactions": "plan/UC1/interactions@1",
+      "mode": "real",
+      "consumer": "run/UC1/consumer@1",
+      "provider": "run/UC1/provider@1",
+      "publication": "run/UC1/publication@1",
+      "verifiedChangeSet": "run/UC1/verifiedChangeSet@1",
+      "taAcceptance": "run/UC1/taAcceptance@1",
+      "success": {
+        "candidate": "build/orders@7",
+        "outcome": "passed",
+        "evidence": "evidence/UC1/success@1"
+      },
+      "failure": {
+        "candidate": "build/orders@7",
+        "outcome": "passed",
+        "evidence": "evidence/UC1/failure@1"
+      },
+      "recovery": {
+        "candidate": "build/orders@7",
+        "outcome": "passed",
+        "evidence": "evidence/UC1/recovery@1"
+      }
+    }
+  },
+  "features": {
+    "sales/checkout": {
+      "candidate": "build/orders@7",
+      "decision": "accepted",
+      "po": "feature/checkout/po@1",
+      "sa": "feature/checkout/sa@1",
+      "ta": "feature/checkout/ta@1"
+    }
+  },
+  "applications": {
+    "sales": {
+      "candidate": "build/orders@7",
+      "decision": "accepted",
+      "po": "app/sales/po@1",
+      "sa": "app/sales/sa@1",
+      "ta": "app/sales/ta@1",
+      "quality": "app/sales/quality@1",
+      "release": "app/sales/release@1",
+      "health": "app/sales/health@1",
+      "recovery": "app/sales/recovery@1",
+      "documentation": "app/sales/documentation@1",
+      "support": "app/sales/support@1"
+    }
+  },
+  "closure": {
+    "candidate": "build/orders@7",
+    "decision": "accepted",
+    "reconciliation": "project/orders/reconciliation@1",
+    "obligations": "project/orders/obligations@1",
+    "risks": "project/orders/risks@1",
+    "audit": "project/orders/audit@1",
+    "pm": "project/orders/pm@1",
+    "scribe": "project/orders/scribe@1"
+  }
+}

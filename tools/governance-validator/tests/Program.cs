@@ -1,3 +1,4 @@
+using vc.Governance;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -7,7 +8,7 @@ namespace vc.Governance.Tools.GovernanceValidator.Tests;
 
 internal static class Program
 {
-    public static int Main(string[] args)
+    public static int Main()
     {
         var cases = new (string Name, Action<JsonObject> Mutate, bool ExpectedValid, string? ExpectedMessage)[]
         {
@@ -79,6 +80,8 @@ internal static class Program
         }
 
         Console.WriteLine($"{cases.Length + 1 - failures}/{cases.Length + 1} LSI tests passed.");
+        failures += ProjectDeliveryTests.Run();
+        failures += WorkLifecycleTests.Run();
         return failures == 0 ? 0 : 1;
     }
 

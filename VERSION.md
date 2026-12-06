@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.11.0
-last_updated: 2026-12-03
+version: 2.18.4
+last_updated: 2026-12-05
 ---
 
 # VERSION
 
-2.11.0
+2.18.4
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -17,7 +17,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 - **MAJOR** – a change to governance authority, roles, or artifact ownership that alters how existing work is governed.
 - **MINOR** – new or restructured framework content, standards, or tooling capability (for example moving content under `docs/` or adding agent entry points).
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
-- When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed.
+- When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed. Set the Governance Validator tool's `PackageVersion` to the same version in `tools/governance-validator/GovernanceValidator.csproj`.
 
 The repository owner directed that this evolution remain in the 2.x series. Version 2.9.0 continues that series despite the authority changes above. Existing suites must follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting it.
 
@@ -25,6 +25,18 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.18.4 | 2026-12-05 | Clarified proposal intake and exact specialist grants. Bound worker intent and clarification decisions to work transitions, and bound service work to verified contract publications. |
+| 2.18.3 | 2026-12-05 | Bound dispatch and start to the current approved assignment, worker confirmation, and exact component architect. |
+| 2.18.2 | 2026-12-05 | Packaged Governance Validator as a .NET tool and added developer installation guidance and an installed-package CI check. |
+| 2.18.1 | 2026-12-05 | Enforced the standalone, published PO ontology requirement before design and implementation. Added business domain coverage and entry revision checks and revised Q42. |
+| 2.18.0 | 2026-12-04 | Defined protected planning dispatch at readiness and extended Q41–Q42 to distinguish authorized planning from implementation, including automated scheduling. |
+| 2.17.0 | 2026-12-04 | Mapped framework installation, existing requirements intake, qualification and upgrade recovery to existing delivery receipts and gates. |
+| 2.16.0 | 2026-12-04 | Defined the `.agentic` runtime directory, portable immutable records, single multi-human runtime authority, replay and migration rules, and Q50–Q53 qualification. |
+| 2.15.0 | 2026-12-04 | Required instruction consistency at acceptance for every change across the three framework repositories. Added a dedicated CI check and merge queue coverage. |
+| 2.14.1 | 2026-12-04 | Reconciled ownership, bootstrap, recovery, release evidence and store guidance. Added instruction consistency checks. |
+| 2.14.0 | 2026-12-04 | Assigned database, infrastructure and client specialists and clarified PO journey and UAT ownership. Existing suites must migrate grants under the approved 2.x policy. |
+| 2.13.0 | 2026-12-04 | Embedded work transition rules and added dependency, recovery, client acceptance, environment and data migration guidance. Added bounded suite initialization, requirements completeness, integration planning and end-to-end evidence, and scope reconciliation through project closure. Added four delivery checks and onboarding cases Q41–Q44. |
+| 2.12.0 | 2026-12-04 | Defined virtual actors, durable delivery, on-demand activation, sleep, recovery and qualification across suite harnesses. |
 | 2.11.0 | 2026-12-03 | Required contract publication before service work, minimum implementation plans, independent duplicate analysis, architect-led IFX reuse, debt priorities and audited increment closure. Defined local SQLite defaults and Scribe views for new suites. |
 | 2.10.0 | 2026-12-03 | Defined runtime enforcement, configurable recovery deadlines and independent operational qualification before suite development. |
 | 2.9.0 | 2026-12-03 | Added independent System Design approval, audit and PM continuity, ownership registration, CEO appointments, PO priorities, DevOps delivery and security oversight. |

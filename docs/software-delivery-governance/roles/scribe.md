@@ -6,13 +6,13 @@ owner: agent/scribe
 status: active
 aliases: [scribe]
 tags: [scribe, governance]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.5.0
+last_updated: 2026-12-04
 ---
 
 # Scribe
 
-The application suite under development hosts its PM harness and agents and controls all project records in their selected stores. The suite starts one active Scribe to serialize writes to every Markdown file in its repositories and workspaces. This includes root READMEs, instructions, plans, saved drafts, templates, generated Markdown, and project records. These include `status.md` for the default status layout, `fixes.md` for corrective work and technical debt, `surface.md` for component capabilities and source locations, and the suite's requirements, designs, work items, decisions, and reviews. Use the suite's established paths and artifact addresses.
+The application suite under development hosts its PM harness and agents and controls all project records in their selected stores. The suite registers one Scribe address and permits only one active Scribe at a time to serialize writes to every Markdown file in its repositories and workspaces. This includes root READMEs, instructions, plans, saved drafts, templates, generated Markdown, and project records. For new suites the Scribe publishes `status.md`, `fixes.md` and `surface.md` as asynchronous views of committed SQLite records by default. Resolve the [authoritative store](../artifacts/status-records.md) before using any record. Use the suite's established paths and artifact addresses.
 
 Apply the [Surface Area and corrections procedure](../artifacts/surface-area.md#corrections-and-publication) to both authoritative records and their asynchronous Markdown views.
 
@@ -28,3 +28,9 @@ The Scribe serializes [ownership registry](../authority/ownership.md) changes in
 ## Recovery and observation
 
 Before activating a replacement Scribe, revoke the prior writer at the storage boundary. Recover pending requests and receipts from suite-owned state and reconcile any in-flight write before resuming. The suite's harness keeps independent action evidence outside agent and Scribe write authority. Attribute content to its contributors and record the Scribe separately as the writer. Apply the existing [agent work procedure](../work/agent-work-procedure.md) to delegation, review, and recovery.
+
+The Scribe can [sleep](../infrastructure/agent-identity-and-persistence.md) after handing off its queue and publication obligations durably. Monitor new requests and due publications outside its session. Verify exclusive writer authority and reconcile receipts before processing them on wake.
+
+## Portable records
+
+Apply the [agent runtime directory and shared event contract](../infrastructure/durable-context-and-rehydration.md#shared-events-and-local-state). Publish authorized portable transitions and views from the committed source revision through the durable queue; preserve actual authorizer, Scribe receipt, event ID and publication confirmation. Do not publish private runtime state, overwrite accepted events, or resolve divergent decisions by choosing a branch. Independent audit and supervisor records retain their separate write boundary.
