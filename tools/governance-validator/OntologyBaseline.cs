@@ -13,6 +13,9 @@ internal sealed class OntologyBaseline
     private const string Identifier = "[a-z0-9]+(?:-[a-z0-9]+)*";
     private static readonly Regex AddressPattern = new($@"\Aontology/(?<domain>{Identifier})/{Identifier}\z");
     private static readonly Regex HeadingPattern = new(@"^## (?<address>[^\n]+)\n", RegexOptions.Multiline);
+    private static readonly Regex HiddenMarkdown = new(
+        @"<!--[\s\S]*?(?:-->|\z)|^[ ]{0,3}(?<fence>`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ ]{0,3}\k<fence>[`~]*[ \t]*(?:\n|\z)|\z)",
+        RegexOptions.Multiline);
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private readonly Dictionary<string, (string Domain, string Kind, int Revision, string Sha256)> entries = [];
 
@@ -94,7 +97,8 @@ internal sealed class OntologyBaseline
             $"Expected an approved Product Owner ontology at the recorded version: {path}.");
 
         string body = content[(metadataEnd + 5)..];
-        var headings = HeadingPattern.Matches(body);
+        string visible = HiddenMarkdown.Replace(body, match => Regex.Replace(match.Value, @"[^\n]", " "));
+        var headings = HeadingPattern.Matches(visible);
         for (int index = 0; index < headings.Count; index++)
         {
             Match heading = headings[index];
@@ -104,6 +108,7 @@ internal sealed class OntologyBaseline
             string domain = address.Groups["domain"].Value;
             int end = index + 1 < headings.Count ? headings[index + 1].Index : body.Length;
             string entry = body[heading.Index..end];
+            string visibleEntry = visible[heading.Index..end];
             Require(entry.EndsWith('\n') && !entry.EndsWith("\n\n", StringComparison.Ordinal),
                 $"Expected exactly one trailing LF: {id}.");
 
@@ -112,14 +117,14 @@ internal sealed class OntologyBaseline
             Require(kind is "noun" or "verb" or "rule", $"Invalid ontology entry kind: {id}.");
             Require(validRevision && revision > 0, $"Invalid ontology entry revision: {id}.");
             Field("Definition");
-            Field("Source");
+            ReceiptValue(Field("Source"), $"ontology source for {id}");
             Require(path == SharedPath || domains.Contains(domain), $"Wrong ontology domain for entry: {id}.");
             if (domains.Contains(domain))
                 Require(entries.TryAdd(id, (domain, kind, revision, Digest(Utf8.GetBytes(entry)))), $"Duplicate ontology entry: {id}.");
 
             string Field(string label)
             {
-                var values = Regex.Matches(entry, $"^{label}: (?<value>[^\\n]+)$", RegexOptions.Multiline);
+                var values = Regex.Matches(visibleEntry, $"^{label}: (?<value>[^\\n]+)$", RegexOptions.Multiline);
                 Require(values.Count == 1 && !string.IsNullOrWhiteSpace(values[0].Groups["value"].Value),
                     $"Missing or duplicate ontology {label.ToLowerInvariant()}: {id}.");
                 return values[0].Groups["value"].Value.Trim();

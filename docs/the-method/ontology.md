@@ -35,7 +35,7 @@ Use a stable address in the form `ontology/<domain>/<term>` with lowercase lette
 | Meaning | Definition, approved synonyms, prohibited aliases and distinctions |
 | Relationships | Related entry addresses, direction and cardinality |
 | Behavior | Allowed states, transitions, triggers, preconditions and invariants |
-| Evidence | Source requirement, use case, user input or decision with revision |
+| Evidence | Source requirement, use case, user input or decision in `address@positiveRevision` form |
 | Disposition | Record the PO approval and rationale for each published entry. Keep retired entries in revision history and pending, deferred and rejected proposals in work records. |
 
 For example, a business may distinguish submitting an order from accepting it. If the approved rule allows submission only from Draft, record the transition from Draft to Submitted and link the rule to its source. Do not infer acceptance from submission.

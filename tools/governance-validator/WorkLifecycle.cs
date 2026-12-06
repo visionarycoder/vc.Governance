@@ -4,10 +4,13 @@ namespace vc.Governance;
 
 public static class WorkLifecycle
 {
-    public static string DeliveryGate(string kind, string target) => (kind, target) switch
+    public static string DeliveryGate(string kind, string target) => DeliveryGate(kind, target, false);
+
+    public static string DeliveryGate(string kind, string target, bool ontologyDesign) => (kind, target) switch
     {
         (_, "Blocked") => "",
-        ("planning", _) or (_, "Requested" or "Defined") => "ready",
+        (_, "Requested" or "Defined") => "ready",
+        ("planning", _) => ontologyDesign ? "design" : "ready",
         ("integration", "Accepted" or "Completed") => "integrated",
         _ => "planned"
     };
@@ -22,7 +25,10 @@ public static class WorkLifecycle
 
     /// <summary>Check the independently resolved facts and return the required notification recipient.</summary>
     public static string Check(string from, string to, string role, string kind,
-        IReadOnlyDictionary<string, string> receipts, bool held)
+        IReadOnlyDictionary<string, string> receipts, bool held) => Check(from, to, role, kind, receipts, held, false);
+
+    public static string Check(string from, string to, string role, string kind,
+        IReadOnlyDictionary<string, string> receipts, bool held, bool ontologyDesign)
     {
         var rule = Rules.SingleOrDefault(r => r.From == from && r.To == to)
             ?? throw new InvalidDataException($"Transition {from} to {to} is unavailable.");
@@ -33,6 +39,7 @@ public static class WorkLifecycle
         foreach (var check in rule.Checks) Need(check);
         Need("observation");
         Need("generation");
+        if (DeliveryGate(kind, to, ontologyDesign) == "design") Need("design");
         if (kind != "planning" && to is "Assigned" or "In Progress" or "Ready for Review" or "Accepted" or "Completed")
         {
             Need("planned");

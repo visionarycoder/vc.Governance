@@ -26,6 +26,8 @@ Use `planning` only for prerequisite research, design and planning. From assignm
 
 The protected host checks live holds, contributor independence, authorization, authoritative inputs and the authenticated origin of each address@revision. Resolve a receipt that covers multiple decisions to the complete set. Refuse stale observations. Supply the harness observation and PM generation on every edge. Use one serialized writer per suite and an atomic expected-revision check. Store the notification target with the mutation. Deliver by receipt ID and retry unconfirmed deliveries without repeating the mutation. The PM wakes eligible dependents only after confirmation.
 
+The protected host resolves the planning purpose from its assignment. Pass the design classification to the lifecycle gate selection and check. From assignment onward the lifecycle requires a design receipt for that classification. The adapter verifies the receipt against the current protected scope and published ontology.
+
 Baseline lifecycle: `Requested -> Defined -> Assigned -> In Progress -> Ready for Review -> Accepted -> Completed`. `Blocked` is available when action is required before progression.
 
 Use the [agent work procedure](agent-work-procedure.md) to authorize implementation, pause affected work, and enforce acceptance and closure.
