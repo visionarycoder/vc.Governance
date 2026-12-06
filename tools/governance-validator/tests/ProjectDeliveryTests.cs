@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 
-namespace vc.Governance.Tests;
+namespace vc.Governance.Tools.GovernanceValidator.Tests;
 
 internal static class ProjectDeliveryTests
 {

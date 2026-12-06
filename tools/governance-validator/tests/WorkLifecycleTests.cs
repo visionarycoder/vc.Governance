@@ -1,5 +1,5 @@
 
-namespace vc.Governance.Tests;
+namespace vc.Governance.Tools.GovernanceValidator.Tests;
 
 internal static class WorkLifecycleTests
 {
