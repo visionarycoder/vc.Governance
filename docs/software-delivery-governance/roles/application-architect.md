@@ -6,7 +6,7 @@ owner: agent/aa/component
 status: active
 aliases: [application-architect]
 tags: [application-architect, governance]
-version: 1.4.1
+version: 1.4.2
 last_updated: 2026-12-05
 ---
 
@@ -20,4 +20,4 @@ The AA follows the EA technology guidance carried by the approved System Design 
 
 Review the [reuse evidence](../workflows/implementation.md#plan-evidence) before approving a plan. The AA assigned to the suite-local IFX also evaluates potential duplicates, proposes shared changes to the SA and owns IFX Detailed Design under [IFX reuse escalation](../workflows/ifx-reuse-escalation.md).
 
-Apply the [specialist assignments](../authority/ownership.md#specialist-assignments) for managed schemas, environments and interactive clients. Preserve a separate approved plan and verification record for each affected scope.
+Apply the [specialist assignments](../authority/ownership.md#specialist-assignments) for managed schemas, environments and interactive clients. Use each specialist resource's own AA address and grant. Preserve a separate approved plan and verification record for each affected scope. Evaluate contributor independence across grants held by the same assignee.
