@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [ownership]
 tags: [governance, ownership]
-version: 1.4.1
-last_updated: 2026-12-04
+version: 1.4.2
+last_updated: 2026-12-05
 ---
 
 # Ownership
@@ -60,7 +60,7 @@ Separate resource provisioning from test fixture setup and deployment even when 
 
 ## Specialist assignments
 
-During discovery and whenever scope changes, the SA identifies each managed schema, environment and interactive client in System Design. The PM reconciles these with CEO grants and records each applicable pair below under existing [AA](../roles/application-architect.md) and [Developer](../roles/developer.md) roles. Record the reason for each excluded category. Use the approved resource ID as the component ID in distinct AA and Developer addresses. Bind design, implementation and execution artifacts separately. The Scribe records the grant revision, scope, named assignees, reviewers and handoff evidence before dispatch.
+During discovery and whenever scope changes, the SA identifies each managed schema, environment and interactive client in System Design. The PM reconciles these with CEO grants and records each applicable pair below under existing [AA](../roles/application-architect.md) and [Developer](../roles/developer.md) roles. Record the reason for each excluded category. Use the exact approved resource ID as the component ID in distinct AA and Developer addresses. A managed schema uses its schema resource ID even when its Access component has a different ID. Bind design, implementation and execution artifacts separately. For each grant the Scribe records the grant revision, scope, agent address, assignee, reviewers and handoff evidence before dispatch.
 
 | Trigger | Design owner | Implementation and handoff |
 | --- | --- | --- |
@@ -68,6 +68,6 @@ During discovery and whenever scope changes, the SA identifies each managed sche
 | Suite manages an environment | Infrastructure AA owns environment selection, topology, capacity, isolation, configuration baseline, provisioning, drift correction, reset and retirement. | Infrastructure Developer implements infrastructure as code, provisions approved targets, records actual revisions and drift, and executes authorized retirement with cleanup evidence. Supply the accepted target revision to DevOps. |
 | Application has an interactive client | Client AA owns the client Detailed Design for each platform, including navigation, presentation, state lifetime, accessibility and Manager contracts consumed. | Client Developer implements the presentation and Manager calls. Supply the client build, Manager version and journey mapping for independent verification. |
 
-For a simple schema the Access AA may also hold the Database Architect assignment under a recorded grant. Keep physical schema and Access design addresses distinct. Access owns resource behavior and mapping. A schema shared across components has one Database Architect. The SA resolves cross-component compatibility and ordering. Database ownership never grants another component direct resource access.
+For a simple schema the CEO can grant the same assignee both the Access AA and Database Architect assignments. Register each grant at its own [component-scoped address](../infrastructure/global-addressing.md), such as `agent/aa/access/orders` for Access design and `agent/aa/database/orders-schema` for physical schema design. Route each assignment and authorize its effects under the matching grant. Keep the artifact ownership and decision records distinct. Access owns resource behavior and mapping. A schema shared across components has one Database Architect. The SA resolves cross-component compatibility and ordering. Database ownership never grants another component direct resource access.
 
-Apply the ordinary SA design review, AA plan approval and independent verification to each pair. A contributor cannot approve their own implementation or verification. Split work spanning scopes into linked assignments. Recheck the current registry and accepted input revisions before consuming a handoff. On drift, hold affected work and revalidate dependent evidence. Route design disputes to the SA and ownership disputes to the CEO.
+Apply the ordinary SA design review, AA plan approval and independent verification to each pair. Apply the independent acceptance rules across all grants held by an assignee. A contributor cannot approve their own implementation or verification under either address. Split work spanning scopes into linked assignments. Recheck the current registry and accepted input revisions before consuming a handoff. On drift, hold affected work and revalidate dependent evidence. Route design disputes to the SA and ownership disputes to the CEO.

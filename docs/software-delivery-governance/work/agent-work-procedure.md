@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.8.2
+version: 1.8.3
 last_updated: 2026-12-05
 ---
 
@@ -36,7 +36,11 @@ Before assignment, the PM records the work item and Change Set addresses, purpos
 
 At dispatch, issue a fresh execution identifier for this assignment. The harness binds the suite, [persistent agent address](../infrastructure/agent-identity-and-persistence.md), activation ID, runtime identity, parent, execution identifier and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
 
-At dispatch and claim, resolve the same current Assigned revision, recipient, scope, plan, starting inputs and completed prerequisites from the protected work journal. Record the exact intent and instructions with the assignment. The worker confirms the assigned revision and understood outcome under the active execution before requesting In Progress. Send material ambiguity to the PM as a clarification or blocker. Carry the confirmation receipt into the start transition. Delivery, a reply, and automated advisory output preserve their own dispositions. The journal records independent review and work completion.
+At dispatch and claim, resolve the same current Assigned revision, recipient, owner, scope, plan, starting inputs and completed prerequisites from the protected work journal. Bind the assignment to the approved intended outcome, exact instructions, and behavior that the worker must preserve. Give each preserved behavior an identifier, expected observable behavior, and TA verification criteria. Record an explicit empty set when no preservation criteria apply.
+
+Before In Progress, the worker confirms the exact assignment, explains the understood outcome, and acknowledges all approved preservation criteria under the active execution. Carry that confirmation receipt into the start transition. Delivery, a reply, and automated advisory output preserve their own dispositions. The journal records independent review and work completion.
+
+If the outcome, authority, or expected behavior is materially ambiguous, the worker sends a clarification to the PM and ceases consequential work. The PM records the block and obtains a decision from the designated owner. Bind that decision to the original assignment and the journal resolution before issuing a fresh assignment and execution. Repeat design and plan approvals for affected scope or inputs. Follow [authority and escalation](../authority/authority-and-escalation.md) when the owner lacks decision authority or the decision is reserved to the CEO.
 
 ## Authorize implementation
 
@@ -62,7 +66,7 @@ Allow at most one active writer for each assignment and sequence concurrent modi
 
 At Ready for Review, freeze the candidate revision or content digest and the applicable input revisions. Verify each reviewer's role against the assignment. For independent review, compare the reviewer and its delegation lineage with the contributors to the reviewed work. Reject self-review, review by a contributing subagent, or review delegated back to the producing agent. A restart preserves the contributor relationship. A shared PM dispatcher may schedule independent roles.
 
-For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA reviews test implementation and accepts verification evidence. The Security Architect assesses security and privacy conformance. The DevOps Architect reviews affected delivery and operations work. Check independent audit holds before transitions. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
+For implementation review, the PO decides use-case and feature conformance, the SA decides System Design conformance, the owning AA decides Detailed Design and applicable implementation-standard conformance, the EA decides conformance to existing technology decisions, and the TA reviews test implementation and accepts verification evidence. Verify each approved preservation criterion independently against the frozen candidate and approved baseline. The TA records the result and evidence for each criterion and the responsible owner decides conformance in their domain. The Security Architect assesses security and privacy conformance. The DevOps Architect reviews affected delivery and operations work. Check independent audit holds before transitions. For other work use the acceptance authorities specified by its governing workflow. Record each required decision with reviewer address and runtime, role, reviewed revision, disposition, findings, and evidence reference. Route findings to the responsible owner.
 
 The AA identifies which standards apply to the changed components. For Manager, Engine, or Access code, check handler placement and DI, Manager orchestration, Engine rule steps, Access type routing and resource ownership, contract vocabulary, and the meaning of Success when faults occur. Record findings against the affected code and a disposition for each applicable check.
 

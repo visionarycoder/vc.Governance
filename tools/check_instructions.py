@@ -63,6 +63,13 @@ rules = {
         r"\| Product behavior[^\n]+\| PO ",
         r"\| Suite Markdown[^\n]+\| Scribe ",
     ],
+    "workflows/requirement-change.md": [
+        r"\bStakeholders and agents may submit\b",
+        r"\bPM records the proposal and routes it to the accountable owner\b",
+        r"\bAfter product handoff, the PO decides\b",
+        r"\bowner records the disposition and rationale against the exact proposed revision\b",
+        r"\bPM issues a separate implementation assignment\b",
+    ],
     "workflows/project-delivery.md": [
         r"Infrastructure Developer provisions", r"PO records each required journey",
         r"\| `ready` \| [^\n]+execute, review and close `planning`",
