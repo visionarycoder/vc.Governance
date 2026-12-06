@@ -15,11 +15,12 @@
     <PackageReadmeFile>TOOLS.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="YamlDotNet" Version="12.0.2" />
+    <PackageReference Include="YamlDotNet" Version="12.0.2" GeneratePathProperty="true" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
     <EmbeddedResource Include="../../templates/project-delivery/transitions.json" LogicalName="work-transitions.json" />
     <None Include="../TOOLS.md" Pack="true" PackagePath="/" />
+    <None Include="$(PkgYamlDotNet)/LICENSE.txt" Pack="true" PackagePath="licenses/YamlDotNet.txt" />
   </ItemGroup>
 </Project>
