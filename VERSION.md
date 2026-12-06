@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.18.1
+version: 2.18.2
 last_updated: 2026-12-05
 ---
 
 # VERSION
 
-2.18.1
+2.18.2
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -17,7 +17,7 @@ This is the version of the **vc.Governance** repository: the software delivery g
 - **MAJOR** – a change to governance authority, roles, or artifact ownership that alters how existing work is governed.
 - **MINOR** – new or restructured framework content, standards, or tooling capability (for example moving content under `docs/` or adding agent entry points).
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
-- When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed.
+- When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed. Set the Governance Validator tool's `PackageVersion` to the same version in `tools/governance-validator/GovernanceValidator.csproj`.
 
 The repository owner directed that this evolution remain in the 2.x series. Version 2.9.0 continues that series despite the authority changes above. Existing suites must follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting it.
 
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.18.2 | 2026-12-05 | Packaged Governance Validator as a .NET tool and added developer installation guidance and an installed-package CI check. |
 | 2.18.1 | 2026-12-05 | Enforced the standalone, published PO ontology requirement before design and implementation. Added business domain coverage and entry revision checks and revised Q42. |
 | 2.18.0 | 2026-12-04 | Defined protected planning dispatch at readiness and extended Q41–Q42 to distinguish authorized planning from implementation, including automated scheduling. |
 | 2.17.0 | 2026-12-04 | Mapped framework installation, existing requirements intake, qualification and upgrade recovery to existing delivery receipts and gates. |
