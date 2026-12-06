@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.2
+version: 2.18.3
 last_updated: 2026-12-05
 ---
 
@@ -49,6 +49,8 @@ The `new-record` script simply copies the template from `templates/decision-reco
 ## Start a consuming project
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+
+For 2.18.3 reconcile queued messages and suspended work against the protected journal. Register each architect at its exact component address. Reissue unbound assignments with the approved scope, inputs and plan before dispatch. Obtain worker confirmation before starting consequential work and repeat qualification on the adopted runtime.
 
 For 2.18.0 reconcile [planning grants](software-delivery-governance/workflows/project-delivery.md#dispatch-before-implementation) and [runtime assignments](software-delivery-governance/workflows/framework-adoption.md#operate-the-authorized-launch) before dispatch. Requalify all cases using the revised Q41 and Q42 observations. Retire prior reports tied to a different table revision.
 

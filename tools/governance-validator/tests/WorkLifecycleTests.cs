@@ -13,7 +13,7 @@ internal static class WorkLifecycleTests
             || !WorkLifecycle.RequiresIntegrity("contract", "Accepted")
             || WorkLifecycle.RequiresIntegrity("planning", "Accepted"))
             throw new InvalidDataException("Incorrect delivery or integrity gate selection.");
-        var keys = "observation generation request scope criteria owners assignment reviewerList dependencies plan authority candidate diff lineage approvals independentVerification reconciliation resolution revocation reason invalidation design planned publication lsi integrated".Split(' ');
+        var keys = "observation generation request scope criteria owners assignment reviewerList dependencies plan confirmation authority candidate diff lineage approvals independentVerification reconciliation resolution revocation reason invalidation design planned publication lsi integrated".Split(' ');
         var path = new[] { "Absent", "Requested", "Defined", "Assigned", "In Progress", "Ready for Review", "Accepted", "Completed" };
         for (int i = 0; i < path.Length - 1; i++)
         {
@@ -34,6 +34,8 @@ internal static class WorkLifecycleTests
             Check("Defined", "Assigned", "PM", false, "planned", kind: kind);
         Check("Defined", "Assigned", "PM", false, kind: "discovery");
         Check("Assigned", "In Progress", "Worker", false, "authority", kind: "planning");
+        Check("Assigned", "In Progress", "Worker", false, "confirmation", kind: "planning");
+        Check("Assigned", "In Progress", "Worker", false, "confirmation", kind: "implementation");
         Check("Ready for Review", "Accepted", "PM", false, "independentVerification", kind: "planning");
         Check("Blocked", "In Progress", "Worker", false);
         Check("Blocked", "Defined", "PM", true);

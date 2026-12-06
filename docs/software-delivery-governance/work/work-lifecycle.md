@@ -6,7 +6,7 @@ owner: agent/ceo
 status: active
 aliases: [work-lifecycle]
 tags: [governance, work-lifecycle]
-version: 1.3.0
+version: 1.3.1
 last_updated: 2026-12-05
 ---
 
@@ -17,8 +17,8 @@ The [transition table](../../../templates/project-delivery/transitions.json) is 
 | Transition | Conditions beyond the table |
 | --- | --- |
 | Create or define | Use the stable work address, current launch and ready gate. Initial ontology and discovery intake belong to the isolated startup procedure. |
-| Assign | Select eligible work by PO priority, dependency readiness, capacity and risk. Bind the exact work kind, current generation, actor, execution and each completed prerequisite revision. Retain the reason for passing over a higher priority item. |
-| Start and submit | Only the assigned worker may request these changes. Recheck the observed plan, grant, dependency graph and execution. Freeze the candidate on submission. |
+| Assign | Select eligible work by PO priority, dependency readiness, capacity and risk. Bind the exact work kind, current generation, actor, execution, permitted effects, approved plan and each completed prerequisite revision. Dispatch and claim use this Assigned revision. Retain the reason for passing over a higher priority item. |
+| Start and submit | Only the assigned worker may request these changes. Recheck the observed plan, grant, dependency graph and execution. Require the authenticated worker's confirmation of the exact assignment and understood outcome to start. Freeze the candidate on submission. |
 | Accept and complete | Reconcile the unchanged candidate with independent reviews and tests. Verify applicable LSI, publication, delivery and audit evidence. Recheck at closure. |
 | Block and resume | Immediately withhold access on uncertainty. PM records the reason and revocation even during a hold. Reopening completed work also requires invalidation. Reconcile, resolve, redefine and reassign under a fresh execution. Never restore a suspended execution. |
 
