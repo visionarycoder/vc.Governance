@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.18.2
+version: 2.18.3
 last_updated: 2026-12-05
 ---
 
 # VERSION
 
-2.18.2
+2.18.3
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.18.3 | 2026-12-05 | Bound dispatch and start to the current approved assignment, worker confirmation, and exact component architect. |
 | 2.18.2 | 2026-12-05 | Packaged Governance Validator as a .NET tool and added developer installation guidance and an installed-package CI check. |
 | 2.18.1 | 2026-12-05 | Enforced the standalone, published PO ontology requirement before design and implementation. Added business domain coverage and entry revision checks and revised Q42. |
 | 2.18.0 | 2026-12-04 | Defined protected planning dispatch at readiness and extended Q41–Q42 to distinguish authorized planning from implementation, including automated scheduling. |

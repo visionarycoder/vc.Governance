@@ -36,6 +36,7 @@
     "actor": "Worker",
     "checks": [
       "plan",
+      "confirmation",
       "authority",
       "dependencies"
     ],
