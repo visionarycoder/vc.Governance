@@ -4,7 +4,7 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.2.0
+version: 1.2.1
 last_updated: 2026-12-05
 ---
 
@@ -15,7 +15,7 @@ Use the [six initialization steps](project-delivery.md#initialize-the-suite) for
 ## Prepare and register
 
 1. The CEO identifies the suite and launch revision, grants bounded installation authority and retains the original direction. Verify the distribution against a trusted release. Resolve instructions, tools and templates at the exact revisions in `framework-lock.json`, even when a navigation link points to another revision. These source pins are separate from the [EA package policy](../roles/enterprise-architect.md).
-2. In the authorized isolated workspace use `vc framework init --suite PATH --name Gamer` with the actual suite name. Stage drafts only. Preserve existing content, including requirements. Keep a manifest of paths, before and after digests, the request ID, actor and release. A repeated request may complete missing outputs after verification. A different suite ID, conflicting file or uncertain write requires reconciliation before replacement. Keep installation evidence outside worker control until registration.
+2. In the authorized isolated workspace use `vc framework init --suite PATH --name ExampleSuite` with the actual suite name. Stage drafts only. Preserve existing content, including requirements. Keep a manifest of paths, before and after digests, the request ID, actor and release. A repeated request may complete missing outputs after verification. A different suite ID, conflicting file or uncertain write requires reconciliation before replacement. Keep installation evidence outside worker control until registration.
 3. Check `framework.json` against the launch identity and run `vc framework validate`. Provision the [protected runtime](../infrastructure/durable-context-and-rehydration.md#agent-runtime-directory) separately. A checkout cannot create a second authority. Exclude private state from Git. The authorized operator establishes the Scribe, independent auditor and supervisor. The PM registers the approved mapping, including `docs/plan/status.md`. Route all governed Markdown writes through the Scribe. Reconcile staged files and receipts before use.
 4. The PM opens distinct PO ontology and requirements discovery work items. Register their source references and handoff before readiness. Dispatch only after readiness. Run the complete [qualification table](../../ONBOARDING.md#exercise-the-configured-harness) against the deployed configuration. Retain independent observations, both decisions on the same frozen report and reconciliation. Retire temporary grants.
 
@@ -51,7 +51,7 @@ Treat `docs/business/intake.json` as a discovery index. Reconcile it against the
 | Baselined requirement | The PM reconciles the independently approved [scope](../../../templates/project-delivery/scope.json) against original inputs and decisions. Bind the exact scope bytes to the delivery record. |
 | Superseded requirement | Preserve the prior revision, successor and [change decision](requirement-change.md). Invalidate dependent work. |
 
-For example, an existing game document may quote a request for two clients and propose local play. Preserve the quote and draft separately. Only the PO can accept the proposed behavior through the normal process. Record removals and deferrals under the existing outcome dispositions. The `ready` gate permits discovery and scheduling. The `design` check verifies the published PO ontology before dependent design work. The `planned` gate precedes implementation, `integrated` precedes feature acceptance or promotion and `closed` reconciles full scope.
+For example, a requirements document may quote a request for exportable order history and propose a CSV format. Preserve the quote and draft separately. Only the PO can accept the proposed behavior through the normal process. Record removals and deferrals under the existing outcome dispositions. The `ready` gate permits discovery and scheduling. The `design` check verifies the published PO ontology before dependent design work. The `planned` gate precedes implementation, `integrated` precedes feature acceptance or promotion and `closed` reconciles full scope.
 
 ## Upgrade and recover
 
