@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.3
+version: 2.18.4
 last_updated: 2026-12-05
 ---
 
@@ -50,7 +50,7 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
 
-For 2.18.3 reconcile queued messages and suspended work against the protected journal. Register each Application Architect at the exact [component-scoped address](software-delivery-governance/infrastructure/global-addressing.md). Resolve suite-wide roles such as `agent/sa` and `agent/ea` through their registered suite addresses. Reissue unbound assignments with the approved scope, inputs and plan before dispatch. Obtain worker confirmation before starting consequential work and repeat qualification on the adopted runtime.
+For 2.18.4 reconcile queued messages, unresolved clarifications and suspended work against the protected journal. Register each Application Architect at the exact [component or specialist resource address](software-delivery-governance/infrastructure/global-addressing.md). Resolve suite-wide roles such as `agent/sa` and `agent/ea` through their registered suite addresses. Reissue affected assignments with the approved owner, outcome, preservation criteria, scope, inputs and plan. Record the owner's decision for each unresolved material clarification. Resolve current producer records and verified publication proofs for service work. Obtain fresh worker confirmation and repeat qualification on the adopted runtime.
 
 For 2.18.0 reconcile [planning grants](software-delivery-governance/workflows/project-delivery.md#dispatch-before-implementation) and [runtime assignments](software-delivery-governance/workflows/framework-adoption.md#operate-the-authorized-launch) before dispatch. Requalify all cases using the revised Q41 and Q42 observations. Retire prior reports tied to a different table revision.
 
