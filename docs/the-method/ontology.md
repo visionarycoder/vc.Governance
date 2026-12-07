@@ -6,8 +6,8 @@ owner: agent/po
 status: active
 aliases: [ontology, project-ontology]
 tags: [method, ontology, requirements]
-version: 1.3.0
-last_updated: 2026-12-05
+version: 1.3.1
+last_updated: 2026-12-06
 ---
 
 # Project Ontology
@@ -45,5 +45,7 @@ For example, a business may distinguish submitting an order from accepting it. I
 The SA and AAs cite each approved entry by address, revision and digest in System Design and Detailed Design. The SA submits proposals through the PM for the PO to decide. The AA checks contract nouns and verbs against the approved terms. Use CRUD verbs only where the business uses them. Developers use the same vocabulary in handlers, Surface Area entries and diagnostics. The TA checks test requirements and expected outcomes against the same revisions. Test Developers implement the approved tests.
 
 For an existing suite, submit terms embedded in designs as candidates for the PO. The Scribe publishes the approved baseline, the architects update the affected design references and the reviewers approve the affected revisions before the PM resumes dependent work.
+
+Link each follow-up request to the exact published entry and document digest. Record the PO disposition for that request and bind approval to the replacement document bytes. The Scribe confirms publication of those bytes before work consumes the revision. Preserve the request, decision and publication history.
 
 Consumers reference entries instead of maintaining competing definitions. Route conflicts to the PO through the PM. Retain the approved baseline until a revision is authorized. Apply [LSI dependency rules](../software-delivery-governance/validation/logical-software-integrity.md#ontology-dependencies) before resuming affected work.
