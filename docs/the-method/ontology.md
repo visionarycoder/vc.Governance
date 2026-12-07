@@ -6,7 +6,7 @@ owner: agent/po
 status: active
 aliases: [ontology, project-ontology]
 tags: [method, ontology, requirements]
-version: 1.3.1
+version: 1.3.2
 last_updated: 2026-12-06
 ---
 
@@ -46,6 +46,6 @@ The SA and AAs cite each approved entry by address, revision and digest in Syste
 
 For an existing suite, submit terms embedded in designs as candidates for the PO. The Scribe publishes the approved baseline, the architects update the affected design references and the reviewers approve the affected revisions before the PM resumes dependent work.
 
-Link each follow-up request to the exact published entry and document digest. Record the PO disposition for that request and bind approval to the replacement document bytes. The Scribe confirms publication of those bytes before work consumes the revision. Preserve the request, decision and publication history.
+Link a revision request to the exact published entry and document digest. Link an addition to the current document digest and a new stable entry address in an already approved domain. Approval of the addition preserves every existing entry byte for byte. A new domain requires approved scope and its initial ontology publication. Record the PO disposition for the request and bind approval to the replacement document bytes. The Scribe confirms publication of those bytes before work consumes the revision. Preserve the request, decision and publication history.
 
 Consumers reference entries instead of maintaining competing definitions. Route conflicts to the PO through the PM. Retain the approved baseline until a revision is authorized. Apply [LSI dependency rules](../software-delivery-governance/validation/logical-software-integrity.md#ontology-dependencies) before resuming affected work.
