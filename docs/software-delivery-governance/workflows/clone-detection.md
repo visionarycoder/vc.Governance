@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [clone-detection]
 tags: [clone-detection, governance, ifx]
-version: 1.1.0
-last_updated: 2026-12-03
+version: 1.1.1
+last_updated: 2026-12-06
 ---
 
 # Clone Detection
@@ -17,6 +17,8 @@ last_updated: 2026-12-03
 After the Developer completes each implementation package, run the suite's duplicate code analyzer independently of the contributors against the frozen candidate and the rest of the suite. Include production, tests, infrastructure and generated code. Record the candidate digest, comparison baseline, run ID, tool configuration, coverage, limitations and source locations for each possible match. Preserve a successful zero-match result. A failed, incomplete or stale scan cannot establish absence of duplicates. Repeat analysis after corrections and on the final integrated increment to catch parallel changes.
 
 The suite-local IFX AA critiques each potential reuse finding against actual behavior, ontology, ownership, volatility and the [Surface Area](../artifacts/surface-area.md). Record a reasoned dismissal, return local cleanup to its architect or submit a shared capability proposal through [IFX reuse escalation](ifx-reuse-escalation.md). For example, identical calculations governed by different business rules may need to evolve independently. Similarity alone cannot authorize extraction. The analyzer reports evidence and cannot assign work or approve changes.
+
+Bind each IFX AA disposition to the exact scan and finding. Bind each SA decision to the exact proposal revision and its candidate digest. A changed candidate or comparison baseline requires a fresh independent scan and new decisions for the findings and proposals in use. Preserve the earlier evidence and decisions in the work record.
 
 ## Technical debt priorities
 
