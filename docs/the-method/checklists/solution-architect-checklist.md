@@ -6,7 +6,7 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.5.1
+version: 1.5.2
 last_updated: 2026-12-07
 ---
 
@@ -47,7 +47,7 @@ last_updated: 2026-12-07
 
 - [ ] system-design is updated.
 - [ ] Component responsibilities are documented.
-- [ ] Component interactions are documented.
+- [ ] Component interactions are documented and match the [required Mermaid diagrams](../system-design/system-design.md#diagramming).
 - [ ] Required contracts are identified.
 - [ ] Surface Area impacts are identified.
 - [ ] Quality attributes are addressed.

@@ -5,7 +5,7 @@ tags: [architecture, design, method/system-design, solution-architect, system, s
 address: method/system-design
 owner: agent/sa
 status: active
-version: 1.5.1
+version: 1.5.2
 last_updated: 2026-12-07
 ---
 # System Design
@@ -31,13 +31,20 @@ last_updated: 2026-12-07
 5. decomposition
 6. structure, including component boundaries and the internal-handler approach
 7. composition
-8. Submit the exact revision for [independent System Design approval](design-validation.md#completion) before downstream use.
+8. Add or update the [System Design diagrams](#diagramming).
+9. Submit the exact revision for [independent System Design approval](design-validation.md#completion) before downstream use.
+
+## Diagramming
+
+Include at least one fenced `mermaid` diagram in every System Design. Show the relevant component boundaries and approved or proposed interaction paths, including external dependencies when they affect the design. Use the same component names and interaction directions as the design. Split dense diagrams by relationship or view. Keep implementation details in Detailed Design.
+
+When showing activities, follow the [activity diagram standard](../../implementation-standards/verification-and-delivery/documentation-standards.md#activity-diagrams).
 
 ## Outputs
 
 - Updated System Design citing approved ontology entries by address, revision and digest. Record any outstanding proposals and their affected scope.
 - Component boundaries and responsibilities, including each affected business contract and object's owner, associated volatility, and approved consumer interactions.
-- Required component interactions.
+- Required component interactions and the Mermaid diagrams that show them.
 - System-level constraints and quality requirements.
 - Applicable technology choices and major-version constraints for AAs.
 - Component responsibilities and externally visible interactions. Handler mappings belong in Detailed Design.
