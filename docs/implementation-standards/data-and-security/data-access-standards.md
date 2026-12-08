@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [data-access-standards, implementation, standards]
 aliases: [data-access-standards]
-version: 1.2.2
-last_updated: 2026-12-07
+version: 1.2.3
+last_updated: 2026-12-08
 ---
 
 # Data Access Standards
@@ -20,7 +20,7 @@ The Database Developer supplies versioned scripts and the Access AA confirms map
 
 ## Rules
 
-- Assign each authoritative suite data store to an Access component, including in-memory stores that retain records across calls. Encapsulate its lifecycle and queries behind the owning Access contract. Call-local values, client presentation state and replaceable performance caches retain their existing technical or client ownership. Treat a cache used as the authoritative record source as a store.
+- Assign each authoritative suite data store to an Access component, including in-memory stores that retain records across calls. Encapsulate its lifecycle and queries behind the owning Access contract. Keep call-local values and client presentation state with the component that owns their behavior. A replaceable performance cache has one named owner. Use the component that owns its use when its state boundary allows caching, or the technical Util that supplies the cache. Engine handlers remain stateless. Treat any cache used as the authoritative record source as a store.
 - An Access component may own storage and retrieval of versioned decision parameters such as rates, limits and lookup tables. The responsible Engine applies the business rules and validates the business meaning of the parameters it consumes. If the design introduces executable expressions or a rules interpreter, identify its volatility and obtain the SA's design decision before implementation.
 - Keep persistence models inside the owning boundary.
 - Parameterize database commands.

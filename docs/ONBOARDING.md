@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.7
-last_updated: 2026-12-07
+version: 2.18.8
+last_updated: 2026-12-08
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -17,7 +17,7 @@ last_updated: 2026-12-07
 ## Verify the repository locally
 
 For a consuming project, use the validator tool version that matches the adopted
-Governance release. See [[TOOLS]] for installation and examples. Run the checks
+Governance revision. See [[TOOLS]] for installation and examples. Run the checks
 below from source when maintaining this repository.
 
 ```bash
@@ -49,6 +49,8 @@ The `new-record` script simply copies the template from `templates/decision-reco
 ## Start a consuming project
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+
+The current [0.x development baseline](../VERSION.md) carries forward the earlier governance rules. The historical versions below identify when the migration steps were introduced. When adopting a new revision, apply the steps relevant to the suite's previous baseline and affected work.
 
 For 2.18.6 record the affected [boundary type inventory](the-method/system-design/structure.md#boundary-type-inventory) in the existing design artifacts when changing contracts and interactions. Carry ownership checks into the exact Detailed Design and System Design review revisions.
 

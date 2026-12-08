@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [contracts-and-public-surface, implementation, standards]
 aliases: [contracts-and-public-surface]
-version: 1.2.2
-last_updated: 2026-12-07
+version: 1.2.3
+last_updated: 2026-12-08
 ---
 
 # Contracts and Public Surface
@@ -17,6 +17,7 @@ last_updated: 2026-12-07
 - Each business object has one owning component for its semantics, invariants and lifecycle in the applicable business context. Keep internal business objects with that component. The owning Application Architect controls its public contract and defines the business-facing types it publishes, including requests, responses, identifiers and event payloads.
 - Put public boundary types in the owning component's contract surface. Consumers reference the published owner contract through an approved interaction. Map boundary data into their own local models when responsibilities or rules differ.
 - Suite-global business contract assemblies, common business object packages, and god-objects that combine independent component responsibilities or invariants are prohibited regardless of project, package, folder or namespace name. Reuse of a provider contract by multiple authorized consumers leaves ownership with the provider.
+- When several Engine implementations supply one capability, the approved System Design identifies one owning component and AA for the public contract. Record the shared volatility and why the implementations can substitute for one another. When the Engines own independent rules, keep their public contracts distinct. The Manager can normalize their results behind a private adapter without changing Engine contract ownership.
 - IFX and Util may expose their own domain-neutral technical APIs. Business contracts and types cannot be relocated there, even when several components consume them.
 - Public members must exist for a defined consumer need.
 - Use business nouns and verbs from the approved project ontology in contract names, operation names, and public types. CRUD terms are valid when the business ontology uses them.

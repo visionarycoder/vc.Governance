@@ -108,6 +108,14 @@ for path in (reuse, system_design / "decomposition.md"):
 check("conflicting placement or sharing directives" in read(system_design / "design-validation.md"),
       system_design / "design-validation.md", "Missing design review for input placement conflicts")
 
+local_ontology = gov / "infrastructure/local-ontology.md"
+project_ontology = docs / "the-method/ontology.md"
+check("defines business terms, relationships, and approved business aliases" in read(local_ontology)
+      and "component identities, and their historical names or aliases in System Design" in read(local_ontology)
+      and "Record component placement, contract ownership and project layout in System Design" in
+      section(project_ontology, "Purpose"), local_ontology,
+      "Local and Project Ontology must agree on keeping architecture placement in design records")
+
 structure = system_design / "structure.md"
 check("single owner" in section(structure, "Boundary type inventory"), structure,
       "Missing the boundary type inventory and ownership rule")

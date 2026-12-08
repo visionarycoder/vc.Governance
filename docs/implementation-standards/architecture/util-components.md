@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [util-components, implementation, standards]
 aliases: [util-components, utilities]
-version: 1.0.1
-last_updated: 2026-12-07
+version: 1.0.2
+last_updated: 2026-12-08
 ---
 
 # Util Components
@@ -28,6 +28,7 @@ A Util handles a cross-cutting technical capability shared across the suite. Cho
 - Each Util has exactly one durable Application Architect and one developer agent.
 - The developer agent is tightly coupled to its Util and does not implement work for other Util or component code.
 - The Application Architect owns the Util's public surface and the decision of what belongs in it.
+- The Util may own process-local technical state such as retry counters or a derived cache when losing it leaves the authoritative records and business invariants intact. Record its owner and reset behavior. Route authoritative state through its owning Access component.
 
 ## Suggested project shape
 

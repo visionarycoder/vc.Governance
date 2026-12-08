@@ -6,13 +6,13 @@ owner: agent/ceo
 status: active
 aliases: [local-ontology]
 tags: [governance, local-ontology]
-version: 1.3.0
-last_updated: 2026-12-05
+version: 1.3.1
+last_updated: 2026-12-08
 ---
 
 # Local Ontology
 
-A governed local ontology defines business terms, architecture terms, component names, historical names, aliases, relationship types, domain concepts, and approved terminology.
+The local ontology defines business terms, relationships, and approved business aliases. Record architectural terminology, component identities, and their historical names or aliases in System Design. Detailed Design and Surface Area entries reference the approved component identity. Route placement or ownership proposals through the [requirements intake](../workflows/framework-adoption.md#intake-before-and-after-handoff).
 
 The PO establishes the business ontology during requirements gathering and owns the standalone artifact for each covered business domain. Use the [project ontology](../../the-method/ontology.md) for the artifact paths, publication prerequisite and entry format. The SA consumes approved entries and submits proposals through the PM for PO disposition.
 

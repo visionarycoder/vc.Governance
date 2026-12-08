@@ -2,8 +2,8 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.8.1
-last_updated: 2026-12-05
+version: 1.8.2
+last_updated: 2026-12-08
 ---
 
 # Governance Tools Repository
@@ -28,9 +28,11 @@ argument counts for integrity and delivery checks return `2`.
 
 Governance Validator is packaged as `vc.Governance.Validator`. Its command is
 `vc-governance-validator` and it requires the .NET 8 runtime. Match the package
-version to the Governance release adopted by the consuming project.
+version to [VERSION.md](../VERSION.md) at the exact Governance revision adopted
+by the consuming project. This applies to development baselines and historical
+releases.
 
-Build the package from a Governance checkout at that release, or extract the
+Build the package from a Governance checkout at that revision, or extract the
 `governance-validator-tool` artifact from the matching successful CI run.
 
 ```bash
@@ -40,7 +42,7 @@ dotnet pack tools/governance-validator/GovernanceValidator.csproj --configuratio
 From the consuming repository root, create the tool manifest once if the
 repository needs one. Install the package from the directory containing the
 `.nupkg`. Replace the feed path and version with the actual package directory
-and the adopted release.
+and the adopted package version.
 
 ```bash
 dotnet new tool-manifest
