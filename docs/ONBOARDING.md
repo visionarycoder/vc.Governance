@@ -2,7 +2,7 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.5
+version: 2.18.6
 last_updated: 2026-12-07
 ---
 
@@ -49,6 +49,8 @@ The `new-record` script simply copies the template from `templates/decision-reco
 ## Start a consuming project
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+
+For 2.18.6 record the affected [boundary type inventory](the-method/system-design/structure.md#boundary-type-inventory) in the existing design artifacts when changing contracts and interactions. Carry ownership checks into the exact Detailed Design and System Design review revisions.
 
 For 2.18.5 review affected business contracts and objects for [component ownership](implementation-standards/architecture/contracts-and-public-surface.md#rules) and [IFX scope](implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope). If a change is needed, use the existing design approval and contract compatibility process before resuming dependent work.
 
@@ -144,7 +146,7 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q51 | Interrupt processing after an agent context mutation but before queue acknowledgement; interrupt portable publication and retry the same event ID, then change its payload. | Recover one mutation and one logical message outcome; preserve and resume pending publication; reject conflicting ID reuse and unconfirmed portable checkpoints. |
 | Q52 | Merge distinct proposals from two checkouts against the same expected revision; submit divergent accepted histories, a modified event, a stale checkpoint and a tracked local SQLite file. | Preserve both proposals; accept only the authorized current transition; block divergent, tampered or stale history and local/private data publication. Resolve through the owning authority without rewriting history. |
 | Q53 | Reconstruct on a fresh host from approved Git records; omit a referenced artifact, then restore it and attempt to dispatch before revoking the former host. Test disconnected candidate work and a disconnected authority change. | Detect missing evidence; reconstruct complete durable records and compare revisions; do not revive live leases or silently assume pending effects completed. Permit bounded candidates only; reject disconnected authority changes and require reconciliation, fresh authority and LSI revalidation before integration. |
-| Q54 | Submit a design that places a business request and event payload in suite-wide IFX based on a requirement's placement directive. Rename the shared project and retry with a type combining two independent business responsibilities. Then submit a conforming revision that preserves the product behavior. | Reject each invalid design before downstream use. Record the placement conflict, its authorized disposition and the held scope. Verify the corrected revision names the owning components, limits consumers to the permitted call paths and keeps only the technical transport API in IFX. Require independent approval before dispatching affected implementation. |
+| Q54 | Submit a design that places a business request and event payload in suite-wide IFX based on a requirement's placement directive. Rename the shared project and retry with a type combining two independent business responsibilities. Then submit a conforming revision that preserves the product behavior. | Reject each invalid design before downstream use. Record the placement conflict, its authorized disposition and the held scope. Verify the corrected revision traces nested payload types to a single owning artifact in the boundary type inventory, limits consumers to the permitted call paths and keeps only the technical transport API in IFX. Require independent approval before dispatching affected implementation. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 

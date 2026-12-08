@@ -6,13 +6,13 @@ owner: agent/po
 status: active
 aliases: [product-owner]
 tags: [governance, product-owner]
-version: 1.5.0
-last_updated: 2026-12-04
+version: 1.5.1
+last_updated: 2026-12-07
 ---
 
 # Product Owner
 
-The PO generates, owns and maintains the entire [project ontology](../../the-method/ontology.md) in the suite business documents. Decide all proposals, including technical terminology and relationships suggested by the SA. Authorize the Scribe to persist approved revisions.
+The PO generates, owns and maintains the entire [project ontology](../../the-method/ontology.md) in the suite business documents. Decide proposals about business terms, relationships and rules, including proposals from the SA. Check that each entry expresses business meaning before authorizing publication. Route any proposed component placement, sharing or dependency decision through [requirements intake](../workflows/framework-adoption.md#intake-before-and-after-handoff). Authorize the Scribe to persist approved revisions.
 
 At project start, the CEO defines product direction, use cases, and initial feature requirements. When development starts, ownership of those product requirements passes to the PO. The PO owns feature requirements, use cases, and user input documentation, including interview notes, feedback, user scenarios, and requested outcomes. Preserve the original input, source and date. Record corrections and interpretations as linked revisions. Trace each accepted change to its requirement or use case. Record the disposition of deferred or declined requests. A user request becomes binding only through the governed requirement process.
 

@@ -6,7 +6,7 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.6.2
+version: 1.6.3
 last_updated: 2026-12-07
 ---
 
@@ -21,7 +21,7 @@ For interactive clients the PO owns journeys, user acceptance decisions, user-vi
 - **Client** – consumes the suite; highest expected rate of change.
 - **Manager** – orchestrates workflows for a domain.
 - **Engine** – focused business or computational behavior, name-coupled to its handler types.
-- **Access** – query and persistence patterns; lowest expected rate of change.
+- **Access** – owns query and storage volatility for a resource, including an authoritative in-memory store.
 - **Contract** – defines the approved component boundaries.
 - **IFX** – the suite-local software framework for domain-neutral technical capabilities and their technical APIs.
 - **Util** – cross-cutting concern handlers, named `Suite.Util.<Capability>`; see util-components.
@@ -30,7 +30,7 @@ For interactive clients the PO owns journeys, user acceptance decisions, user-vi
 
 Use IFX for reusable infrastructure and technical utilities such as telemetry, serialization, clock abstractions and transport. IFX may expose technical interfaces and generic envelopes whose behavior and semantics are independent of suite business domains. The component that sends or receives a business payload owns its side of the interaction. A provider owns the published payload for its operation or event.
 
-Business rules, component service contracts, and domain-bearing types belong to the [owning component](contracts-and-public-surface.md#rules). IFX and Util must never define, host, re-export or depend on them. A business type passed through a domain-neutral API stays owned by its component. Generic parameters, common naming, or multiple consumers do not make a business capability technical.
+Business rules, component service contracts, and domain-bearing types belong to the [owning component](contracts-and-public-surface.md#rules). IFX and Util must never define, host, re-export or depend on them. A business type passed through a domain-neutral API stays owned by its component. Evaluate a proposed IFX type by its responsibility, public API, invariants and dependencies. A bounded buffer can have capacity and ordering rules that apply to any element type. An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic. Use neutral names for technical types and test whether the same API and rules apply in an unrelated business domain.
 
 ## Call hierarchy (closed list)
 
@@ -54,8 +54,8 @@ The table lists direct calls. The approved message bus exception below is the on
 Managers, Engines, and Access components follow the shared [component internal handler pattern](../../the-method/project-design/service-implementation-handlers.md). Each component keeps its handler implementation types in its own `Internal/Handlers/` directory. The pattern standardizes placement, DI creation, and dispatch while preserving component-specific responsibilities.
 
 - Manager handlers coordinate Access and Engine calls. Their control flow uses `if/else` and loops; business rules and transformations belong in Engine handlers.
-- Engine handlers perform small, stateless business-rule or transformation steps.
-- Access handlers own resource and storage details. Generic Access operations route by an explicit `typeof(T)` switch and use DI to create the selected handler.
+- Engine handlers perform small, stateless business-rule or transformation steps. Obtain approved stored parameters through Access contracts. Keep decision logic with the component responsible for the rule.
+- Access handlers own [resource and storage details](../data-and-security/data-access-standards.md#rules). Generic Access operations route by an explicit `typeof(T)` switch and use DI to create the selected handler.
 - Handlers remain implementation details; they do not expand contracts or bypass the component hierarchy.
 - Component responses carry `Success`, `ErrorsCollection`, and `FaultsCollection`. `Success` is the operation outcome and is not inferred from collection emptiness.
 - Dependency injection and lifecycle rules must preserve component boundaries.

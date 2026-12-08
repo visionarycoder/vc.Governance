@@ -5,7 +5,7 @@ tags: [architecture, design, design-validation, method/system-design, system, va
 address: method/system-design/design-validation
 owner: agent/sa
 status: active
-version: 1.2.1
+version: 1.2.2
 last_updated: 2026-12-07
 ---
 # Design Validation
@@ -14,13 +14,16 @@ last_updated: 2026-12-07
 Challenge the proposed design before implementation work is created.
 
 ## Validate
-- Every component boundary has a stated volatility rationale.
+
+The SA runs these checks on the draft and records findings and evidence with the submitted revision. The independent approver repeats the checks against that exact revision.
+
+- Every component boundary has a stated volatility rationale. Resolve the [boundary review findings](decomposition.md#review-boundary-choices).
 - The design satisfies the approved requirements without rewriting them.
 - The design's business nouns, verbs and rules resolve to the exact published [ontology entries](../ontology.md) approved by the PO for every business domain in scope. Resolve any gap that affects the design before approval.
 - Changed responsibilities have deterministic owners.
 - Verify [component ownership](../../implementation-standards/architecture/contracts-and-public-surface.md#rules) for each affected business contract and object against its volatility, publication boundary and approved consumer paths. Reject suite-global business contracts, business types or rules in IFX or Util, and objects that combine independent component responsibilities.
-- Verify disposition of conflicting placement or sharing directives found in requirements, ontology, prompts or existing implementations. Require an approved input decision when business requirements or ontology entries change.
-- Cross-component interactions are explicit.
+- Verify disposition of conflicting placement or sharing directives found in requirements, ontology, prompts or existing implementations. Resolve placement against approved architecture and use ontology citations for business meaning. Require an approved input decision when business requirements or ontology entries change.
+- Cross-component interactions are explicit. Reconcile the [boundary type inventory](structure.md#boundary-type-inventory) with the affected contracts and reject missing owners or competing definitions.
 - Contract impacts are identified.
 - Test Architect impact is identified.
 - Existing Surface entries were considered before adding capability.

@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.18.5
+version: 2.18.6
 last_updated: 2026-12-07
 ---
 
 # VERSION
 
-2.18.5
+2.18.6
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.18.6 | 2026-12-07 | Clarified generic technical APIs, resource ownership, boundary review, intake and evidence for an authorized development reset. |
 | 2.18.5 | 2026-12-07 | Clarified IFX scope and business contract ownership. Added ownership and input-conflict checks to existing design and implementation reviews. |
 | 2.18.4 | 2026-12-05 | Clarified proposal intake and exact specialist grants. Bound worker intent and clarification decisions to work transitions, and bound service work to verified contract publications. |
 | 2.18.3 | 2026-12-05 | Bound dispatch and start to the current approved assignment, worker confirmation, and exact component architect. |

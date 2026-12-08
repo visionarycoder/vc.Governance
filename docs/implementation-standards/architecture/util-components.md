@@ -6,21 +6,21 @@ owner: agent/sa
 status: active
 tags: [util-components, implementation, standards]
 aliases: [util-components, utilities]
-version: 1.0.0
-last_updated: 2026-11-25
+version: 1.0.1
+last_updated: 2026-12-07
 ---
 
 # Util Components
 
 ## Definition
 
-A Util is a component that handles cross-cutting concerns shared across the suite. Utilities are usually static helpers.
+A Util handles a cross-cutting technical capability shared across the suite. Choose a static helper, a wrapper around an external subsystem, or a single entry library backed by a private VBD stack when the capability needs those internal boundaries.
 
 ## Rules
 
 - A Util must not contain business-related content.
 - A Util is named `Suite.Util.<Capability>` (for example `Suite.Util.Json` or `Suite.Util.Clock`).
-- A Util may hide a complete VBD stack (Manager, Engine, Access) behind a single entry library. The entry library is the only project other components may reference; the stack behind it is an implementation detail of the Util.
+- A Util may hide a complete VBD stack (Manager, Engine, Access) behind a single entry library. Consumers reference the entry library. Any hidden Access component owns its resource and follows the [Access rules](../data-and-security/data-access-standards.md#rules) within the Util.
 - Every component type may call IFX and any Util.
 
 ## Ownership

@@ -5,7 +5,7 @@ tags: [decomposition, design, method/system-design, system, vbd]
 address: method/system-design/decomposition
 owner: agent/sa
 status: active
-version: 1.0.1
+version: 1.0.2
 last_updated: 2026-12-07
 ---
 # Decomposition
@@ -24,6 +24,10 @@ Turn validated volatility into stable component boundaries.
 8. Reject shared business contracts or objects that lack a component owner or combine independent business volatilities. If a design exposes such a type, split the responsibilities and define the provider-owned boundaries before approval.
 9. Assess only domain-neutral technical capabilities for shared IFX extraction. Similar code and repeated fields may reflect distinct business rules and change independently. Use the [IFX scope rules](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope).
 10. Produce explicit component ownership and affected Application Architect addresses.
+
+## Review boundary choices
+
+Examine a Manager that only forwards to one Engine, components that mirror a feature list, category labels used as boundaries and a stable concept repeated solely because of a proposed boundary. For each pattern found, show which independent change it isolates and which callers can stay unchanged. Revise a boundary when the rationale only restates its feature or category.
 
 ## Validation questions
 - What volatility does this component encapsulate?

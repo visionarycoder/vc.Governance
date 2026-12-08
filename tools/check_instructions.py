@@ -103,6 +103,12 @@ for path in (reuse, system_design / "decomposition.md"):
 check("conflicting placement or sharing directives" in read(system_design / "design-validation.md"),
       system_design / "design-validation.md", "Missing design review for input placement conflicts")
 
+for path in (system_design / "design-validation.md", docs / "the-method/application-design/detailed-design.md"):
+    check("structure.md#boundary-type-inventory" in read(path), path,
+          "Missing the boundary type inventory review")
+check("## Authorized development reset" in read(adoption) and "Revoke affected executions" in read(adoption),
+      adoption, "Missing development reset controls for existing executions")
+
 acceptance = gov / "work/work-acceptance.md"
 check("## Instruction consistency" in read(acceptance), acceptance, "Missing acceptance criterion")
 check("work-acceptance.md#instruction-consistency" in read(root / "AGENTS.md"),
