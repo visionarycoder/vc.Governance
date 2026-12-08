@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.18.9
+version: 0.2.18
 last_updated: 2026-12-08
 ---
 
 # VERSION
 
-2.18.9
+0.2.18
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -19,12 +19,13 @@ This is the version of the **vc.Governance** repository: the software delivery g
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
 - When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed. Set the Governance Validator tool's `PackageVersion` to the same version in `tools/governance-validator/GovernanceValidator.csproj`.
 
-The repository owner directed that this evolution remain in the 2.x series. Version 2.9.0 continues that series despite the authority changes above. Existing suites must follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting it.
+The 0.2.18 development baseline continues the governance rules, evidence schemas and qualification cases from 2.18.9. Resolve applicable rules from the adopted revision. Existing suites follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting a new baseline.
 
 ## Change history
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.2.18 | 2026-12-08 | Reset the repository and validator version to the 0.x development series. |
 | 2.18.9 | 2026-12-08 | Clarified source-branch cleanup after a successful merge and recording the outcome at closure. |
 | 2.18.8 | 2026-12-07 | Standardized Markdown authoring and front-matter updates. Required Mermaid in System Designs and activity diagrams. |
 | 2.18.7 | 2026-12-07 | Clarified optional upstream Ifx consumption, reset approvals and requalification. Strengthened checks for missing boundary ownership evidence. |
