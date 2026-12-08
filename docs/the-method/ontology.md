@@ -6,7 +6,7 @@ owner: agent/po
 status: active
 aliases: [ontology, project-ontology]
 tags: [method, ontology, requirements]
-version: 1.3.3
+version: 1.3.4
 last_updated: 2026-12-07
 ---
 
@@ -16,7 +16,7 @@ last_updated: 2026-12-07
 
 Every application suite publishes an authoritative ontology as a standalone Markdown artifact. Use `docs/business/ontology.md` for a single ontology. A suite spanning multiple business domains may publish separate artifacts at `docs/business/ontologies/<domain>.md`. Each domain has one authoritative definition per term. Qualify entry addresses by domain and reference shared definitions by address. The Product Owner (PO) owns every domain ontology, including terms, relationships, constraints, aliases and history. The PO approves revisions and the [Scribe](../software-delivery-governance/roles/scribe.md) publishes them through the suite queue. Design documents may supply candidate terms for PO review. Only a published ontology fulfills the prerequisite.
 
-Record business terminology and rules in the ontology. Component placement, contract ownership and project layout belong in System Design and Detailed Design. Route a placement directive embedded in an ontology source through [requirements analysis](system-design/requirements-analysis.md).
+Record business terminology and rules in the ontology. Before approving entries, the PO checks that definitions express business meaning. Record component placement, contract ownership and project layout in System Design and Detailed Design. Preserve any proposed placement directive with its original input and route it through [intake](../software-delivery-governance/workflows/framework-adoption.md#intake-before-and-after-handoff).
 
 ## Initial work package
 

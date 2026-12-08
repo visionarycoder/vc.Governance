@@ -4,8 +4,8 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.2.1
-last_updated: 2026-12-05
+version: 1.2.2
+last_updated: 2026-12-07
 ---
 
 # Framework adoption and upgrade
@@ -14,7 +14,7 @@ Use the [six initialization steps](project-delivery.md#initialize-the-suite) for
 
 ## Prepare and register
 
-1. The CEO identifies the suite and launch revision, grants bounded installation authority and retains the original direction. Verify the distribution against a trusted release. Resolve instructions, tools and templates at the exact revisions in `framework-lock.json`, even when a navigation link points to another revision. These source pins are separate from the [EA package policy](../roles/enterprise-architect.md).
+1. The CEO identifies the suite and launch revision, grants bounded installation authority and retains the original direction. Verify the distribution against a trusted release. Resolve instructions, tools and templates at the exact revisions in `framework-lock.json`, even when a navigation link points to another revision. These source pins are separate from the [EA package policy](../roles/enterprise-architect.md). Record the approved consumption mode, resolved Ifx dependency and local IFX additions. The suite-local IFX AA owns those additions under the [IFX scope rules](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope). Consume the upstream library through the approved dependency and route additions through the normal upstream ownership process.
 2. In the authorized isolated workspace use `vc framework init --suite PATH --name ExampleSuite` with the actual suite name. Stage drafts only. Preserve existing content, including requirements. Keep a manifest of paths, before and after digests, the request ID, actor and release. A repeated request may complete missing outputs after verification. A different suite ID, conflicting file or uncertain write requires reconciliation before replacement. Keep installation evidence outside worker control until registration.
 3. Check `framework.json` against the launch identity and run `vc framework validate`. Provision the [protected runtime](../infrastructure/durable-context-and-rehydration.md#agent-runtime-directory) separately. A checkout cannot create a second authority. Exclude private state from Git. The authorized operator establishes the Scribe, independent auditor and supervisor. The PM registers the approved mapping, including `docs/plan/status.md`. Route all governed Markdown writes through the Scribe. Reconcile staged files and receipts before use.
 4. The PM opens distinct PO ontology and requirements discovery work items. Register their source references and handoff before readiness. Dispatch only after readiness. Run the complete [qualification table](../../ONBOARDING.md#exercise-the-configured-harness) against the deployed configuration. Retain independent observations, both decisions on the same frozen report and reconciliation. Retire temporary grants.
@@ -46,10 +46,12 @@ Treat `docs/business/intake.json` as a discovery index. Reconcile it against the
 | Classification | Required evidence |
 | --- | --- |
 | Original input | Preserve the stakeholder's words and provenance separately from interpretations. |
-| Proposed requirement | Link the draft to its source. Identify assumptions, including those in an existing document. |
+| Proposed requirement | Link the draft to its source. Identify assumptions, including those in an existing document. Flag component placement, sharing, dependencies and other proposed design choices for accountable review. |
 | Approved requirement | The PO records a decision against a specific revision after handoff. The EA resolves technology choices under the CEO direction. |
 | Baselined requirement | The PM reconciles the independently approved [scope](../../../templates/project-delivery/scope.json) against original inputs and decisions. Bind the exact scope bytes to the delivery record. |
 | Superseded requirement | Preserve the prior revision, successor and [change decision](requirement-change.md). Invalidate dependent work. |
+
+At intake preserve each proposed architecture directive and the product outcome it was meant to support. The PM routes design choices to the SA, technology constraints to the EA, and product or ontology decisions to the PO after handoff. Record the disposition under [requirements analysis](../../the-method/system-design/requirements-analysis.md) and hold the affected design or work while a material conflict remains unresolved.
 
 For example, a requirements document may quote a request for exportable order history and propose a CSV format. Preserve the quote and draft separately. Only the PO can accept the proposed behavior through the normal process. Record removals and deferrals under the existing outcome dispositions. The `ready` gate permits discovery and scheduling. The `design` check verifies the published PO ontology before dependent design work. The `planned` gate precedes implementation, `integrated` precedes feature acceptance or promotion and `closed` reconciles full scope.
 
@@ -59,3 +61,9 @@ For example, a requirements document may quote a request for exportable order hi
 2. The PM pauses affected dispatch. Reconcile pending writes and publication effects. Record a recovery point with the prior lock, schema, event position and artifact digests. Test the candidate in isolation, including framework smoke checks. Applying a candidate lock does not activate the new runtime.
 3. Preserve the suite ID and original launch reference unless the CEO issues a new launch. Revoke obsolete writers before switching authority. Invalidate dependent checkpoints and evidence under [logical software integrity](../validation/logical-software-integrity.md). Requalify a changed baseline against the full adopted table and repeat readiness before dispatch. Recheck affected plans and downstream gates before relying on them.
 4. On interruption keep dispatch paused. Compare receipts, stored digests and pending effects with the last confirmed step. Resume the same request or restore the approved compatible baseline under the recovery plan. Never replay a confirmed effect or roll an older binary onto incompatible state. Escalate unresolved divergence through the [recovery policy](../infrastructure/agent-recovery.md#recovery-policy).
+
+## Authorized development reset
+
+A request to restart development starts a scoped change under the existing launch unless the CEO explicitly issues a new launch. The PM pauses affected work, reconciles pending effects and records the owner, exact baseline, affected designs, source and tests, proposed dispositions and recovery point. Preserve original intake, approved requirements and ontology, decisions, grant history, journal and receipts. Preserve the prior code and design revisions in the recovery record.
+
+Before removing or replacing artifacts, obtain explicit authority covering the listed scope and record the authorized plan. Revoke affected executions and invalidate their dependent approvals, checkpoints and verification evidence. Carry out the reset through assigned work under the existing gates for its scope. Reapprove affected designs and plans and verify publication prerequisites before issuing fresh dependent assignments. Assess readiness again if the launch, protected runtime, grants or adopted configuration changes.
