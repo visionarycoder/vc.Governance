@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [application-architect-review-checklist, implementation, standards]
 aliases: [application-architect-review-checklist]
-version: 1.6.0
-last_updated: 2026-12-03
+version: 1.6.1
+last_updated: 2026-12-07
 ---
 
 # Application Architect Review Checklist
@@ -23,10 +23,9 @@ last_updated: 2026-12-03
 - [ ] The implementation satisfies the assigned requirement.
 - [ ] The component Detailed Design is respected. For handlers, compare each supported operation and type with its interface, dispatch and DI registration. Check independent evidence for missing registrations and unsupported types.
 - [ ] The design follows applicable EA technology guidance and major-version constraints.
-- [ ] Contracts and public surface are correct.
-- [ ] Component ownership boundaries remain intact.
+- [ ] Verify [contract ownership and public surface](../architecture/contracts-and-public-surface.md#rules) against approved design and the exact candidate. Inspect published types and project references for global business contracts, combined component responsibilities and business artifacts in IFX or Util.
 - [ ] No unauthorized dependency or unapproved technology was introduced.
-- [ ] Shared code was not extracted without approval.
+- [ ] Each extraction has approval and satisfies [IFX scope](../architecture/architecture-and-vbd-boundaries.md#ifx-scope) when it targets shared infrastructure.
 
 ## Quality
 

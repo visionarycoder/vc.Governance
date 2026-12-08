@@ -6,15 +6,18 @@ owner: agent/sa
 status: active
 tags: [contracts-and-public-surface, implementation, standards]
 aliases: [contracts-and-public-surface]
-version: 1.2.1
-last_updated: 2026-12-05
+version: 1.2.2
+last_updated: 2026-12-07
 ---
 
 # Contracts and Public Surface
 
 ## Rules
 
-- The owning Application Architect controls each component contract.
+- Each business object has one owning component for its semantics, invariants and lifecycle in the applicable business context. Keep internal business objects with that component. The owning Application Architect controls its public contract and defines the business-facing types it publishes, including requests, responses, identifiers and event payloads.
+- Put public boundary types in the owning component's contract surface. Consumers reference the published owner contract through an approved interaction. Map boundary data into their own local models when responsibilities or rules differ.
+- Suite-global business contract assemblies, common business object packages, and god-objects that combine independent component responsibilities or invariants are prohibited regardless of project, package, folder or namespace name. Reuse of a provider contract by multiple authorized consumers leaves ownership with the provider.
+- IFX and Util may expose their own domain-neutral technical APIs. Business contracts and types cannot be relocated there, even when several components consume them.
 - Public members must exist for a defined consumer need.
 - Use business nouns and verbs from the approved project ontology in contract names, operation names, and public types. CRUD terms are valid when the business ontology uses them.
 - Prefer compatible extension over breaking replacement.
@@ -58,6 +61,7 @@ Use the published contract and select the substitute explicitly at composition t
 
 - Is the contract the smallest stable surface that satisfies the requirement?
 - Do its nouns and verbs match the approved business ontology?
-- Does it preserve ownership boundaries?
+- Is there one named owner for each exposed business type, with an approved interaction for each consumer?
+- Does each public type represent a cohesive responsibility with one business reason to change?
 - Can internal implementation change without breaking consumers?
 - Are nullability, cancellation, error, and version semantics explicit?

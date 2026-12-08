@@ -5,8 +5,8 @@ tags: [decomposition, design, method/system-design, system, vbd]
 address: method/system-design/decomposition
 owner: agent/sa
 status: active
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.0.1
+last_updated: 2026-12-07
 ---
 # Decomposition
 
@@ -20,11 +20,14 @@ Turn validated volatility into stable component boundaries.
 4. Keep implementation knowledge behind the owning component boundary.
 5. Identify required interactions without exposing internal implementation.
 6. Use the existing composition whenever it already contains the new volatility.
-7. Treat shared implementation extraction as an architectural decision, not a developer reuse decision.
-8. Produce explicit component ownership and affected Application Architect addresses.
+7. Apply [component ownership](../../implementation-standards/architecture/contracts-and-public-surface.md#rules) to business contracts and objects. Record the owner, the volatility it contains, the public boundary and each permitted interaction. Multiple consumers use the owner's contract and translate into their local models as needed.
+8. Reject shared business contracts or objects that lack a component owner or combine independent business volatilities. If a design exposes such a type, split the responsibilities and define the provider-owned boundaries before approval.
+9. Assess only domain-neutral technical capabilities for shared IFX extraction. Similar code and repeated fields may reflect distinct business rules and change independently. Use the [IFX scope rules](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope).
+10. Produce explicit component ownership and affected Application Architect addresses.
 
 ## Validation questions
 - What volatility does this component encapsulate?
 - What change can occur inside it without forcing unrelated components to change?
 - Is this boundary based on volatility or merely on a feature/function name?
-- Does the boundary create unnecessary coupling?
+- Can a rule change for one component force changes in unrelated components through a shared type?
+- Does each business contract identify one owner and only permitted consumers?

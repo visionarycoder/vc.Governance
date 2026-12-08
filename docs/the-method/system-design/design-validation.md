@@ -5,8 +5,8 @@ tags: [architecture, design, design-validation, method/system-design, system, va
 address: method/system-design/design-validation
 owner: agent/sa
 status: active
-version: 1.2.0
-last_updated: 2026-12-05
+version: 1.2.1
+last_updated: 2026-12-07
 ---
 # Design Validation
 
@@ -18,6 +18,8 @@ Challenge the proposed design before implementation work is created.
 - The design satisfies the approved requirements without rewriting them.
 - The design's business nouns, verbs and rules resolve to the exact published [ontology entries](../ontology.md) approved by the PO for every business domain in scope. Resolve any gap that affects the design before approval.
 - Changed responsibilities have deterministic owners.
+- Verify [component ownership](../../implementation-standards/architecture/contracts-and-public-surface.md#rules) for each affected business contract and object against its volatility, publication boundary and approved consumer paths. Reject suite-global business contracts, business types or rules in IFX or Util, and objects that combine independent component responsibilities.
+- Verify disposition of conflicting placement or sharing directives found in requirements, ontology, prompts or existing implementations. Require an approved input decision when business requirements or ontology entries change.
 - Cross-component interactions are explicit.
 - Contract impacts are identified.
 - Test Architect impact is identified.

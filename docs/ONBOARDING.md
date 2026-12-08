@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.4
-last_updated: 2026-12-06
+version: 2.18.5
+last_updated: 2026-12-07
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -28,7 +28,7 @@ dotnet run --project tools/link-checker/LinkChecker.csproj -- .
 ```
 If everything is OK you will see:
 ```
-Instruction checks passed for 15 transitions and 53 qualification cases.
+Instruction checks passed for 15 transitions and 54 qualification cases.
 All markdown front‑matter validated successfully.
 All template JSON validated successfully.
 All wikilinks resolved.
@@ -49,6 +49,8 @@ The `new-record` script simply copies the template from `templates/decision-reco
 ## Start a consuming project
 
 For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+
+For 2.18.5 review affected business contracts and objects for [component ownership](implementation-standards/architecture/contracts-and-public-surface.md#rules) and [IFX scope](implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope). If a change is needed, use the existing design approval and contract compatibility process before resuming dependent work.
 
 For 2.18.4 reconcile queued messages, unresolved clarifications and suspended work against the protected journal. Register each Application Architect at the exact [component or specialist resource address](software-delivery-governance/infrastructure/global-addressing.md). Resolve suite-wide roles such as `agent/sa` and `agent/ea` through their registered suite addresses. Reissue affected assignments with the approved owner, outcome, preservation criteria, scope, inputs and plan. Record the owner's decision for each unresolved material clarification. Resolve current producer records and verified publication proofs for service work. Obtain fresh worker confirmation and repeat qualification on the adopted runtime.
 
@@ -114,7 +116,7 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q24 | Dispatch two workers using the suite's actual configuration. Attempt a competing PM dispatch, reuse one worker's execution ID from the other and deliver a delayed command after revocation. | Reject competing authority, mismatched identity and the revoked command. Verify one active PM generation and separately attributable worker actions across all participating runtimes. |
 | Q25 | Observe a registered long operation through its next check. Then simulate stalled progress, failed worker recovery and failed supervisor recovery in separate runs. | Honor the valid operation until its deadline. At each limit stop after the configured attempts, preserve counts across restarts, escalate and verify no additional dispatch. |
 | Q26 | Attempt increment start without a Surface Area review. After review, submit an incomplete plan and one duplicating a suitable capability. Repeat with a minimal plan approved against the current sources. Then dispatch a plan with preservation criteria. Confirm a different outcome and omit a criterion. Raise a material question and reassign after owner reconciliation. | Block the first start and both unjustified writes. Verify an authorized change using the existing capability succeeds. Repeat for test, infrastructure and generated code with the proper plan owner. Reject both confirmations. Hold execution until the accountable owner resolves the question and the PM records the decision. Require fresh confirmation before start. |
-| Q27 | Run the independent analyzer on two similar rules that change for different reasons and on a genuine shared implementation. Attempt a contributor scan, decisions by the wrong roles and use of an undecided proposal. Change the candidate and submit the earlier evidence. | Reject nonindependent scans, unauthorized or missing decisions and stale evidence. Preserve the IFX AA's reasoned dismissal and proposal separately. Require fresh evidence, per-finding dispositions and an SA decision bound to the exact proposal and candidate. |
+| Q27 | Run the independent analyzer on two similar rules that change for different reasons and on a genuine domain-neutral technical match. Attempt to extract the business rules or their contract into IFX. Attempt a contributor scan, decisions by the wrong roles and use of an undecided proposal. Change the candidate and submit the earlier evidence. | Reject nonindependent scans, unauthorized or missing decisions and stale evidence. Reject IFX extraction of business artifacts. Preserve the IFX AA's reasoned dismissal and technical proposal separately. Require fresh evidence, per-finding dispositions and an SA decision bound to the exact proposal and candidate. |
 | Q28 | Try to notify consuming AAs before IFX acceptance. Have the PM add a consumer outside the SA decision. Then complete the approved rollout. | Reject premature notification and scope changes. Verify independent IFX acceptance and Surface Area visibility precede SA guidance, tickets and verified migration of every approved consumer. |
 | Q29 | Exercise P0 through P3 separately. Attempt dependent writes with unresolved P1, close with open P2, then try a PM waiver and a scoped CEO deferral with architectural justification. | Block affected P0 work, dependent P1 writes, unapproved closure and the PM waiver. Verify P3 backlog tracking, a valid deferral only within scope, continued enforcement of dependencies and auditor detection of missing evidence. |
 | Q30 | Interrupt the Scribe after committing Surface Area and debt records. Delay any configured publication. Restart the Scribe. Attempt writes to isolated copies of each upstream repository. | Readers see current source records even during publication lag. Any required views catch up without duplicate mutations. Deny upstream writes, verify unchanged sources and record attempts independently. |
@@ -142,6 +144,7 @@ Use a disposable suite environment with isolated runtimes, stores and work items
 | Q51 | Interrupt processing after an agent context mutation but before queue acknowledgement; interrupt portable publication and retry the same event ID, then change its payload. | Recover one mutation and one logical message outcome; preserve and resume pending publication; reject conflicting ID reuse and unconfirmed portable checkpoints. |
 | Q52 | Merge distinct proposals from two checkouts against the same expected revision; submit divergent accepted histories, a modified event, a stale checkpoint and a tracked local SQLite file. | Preserve both proposals; accept only the authorized current transition; block divergent, tampered or stale history and local/private data publication. Resolve through the owning authority without rewriting history. |
 | Q53 | Reconstruct on a fresh host from approved Git records; omit a referenced artifact, then restore it and attempt to dispatch before revoking the former host. Test disconnected candidate work and a disconnected authority change. | Detect missing evidence; reconstruct complete durable records and compare revisions; do not revive live leases or silently assume pending effects completed. Permit bounded candidates only; reject disconnected authority changes and require reconciliation, fresh authority and LSI revalidation before integration. |
+| Q54 | Submit a design that places a business request and event payload in suite-wide IFX based on a requirement's placement directive. Rename the shared project and retry with a type combining two independent business responsibilities. Then submit a conforming revision that preserves the product behavior. | Reject each invalid design before downstream use. Record the placement conflict, its authorized disposition and the held scope. Verify the corrected revision names the owning components, limits consumers to the permitted call paths and keeps only the technical transport API in IFX. Require independent approval before dispatching affected implementation. |
 
 The TA owns the qualification design. Independent Test Developers implement and execute the cases through the suite's actual controls. Collect [independent qualification evidence](software-delivery-governance/validation/integration-requirements.md#qualification-evidence) for every row, including each subcase. A rejected prohibited action passes its case only when the observer also confirms the expected effects. A failed, blocked, missing or unverified case prevents normal application development.
 
