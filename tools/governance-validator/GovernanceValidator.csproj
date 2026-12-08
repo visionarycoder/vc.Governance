@@ -8,7 +8,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>vc-governance-validator</ToolCommandName>
     <PackageId>vc.Governance.Validator</PackageId>
-    <PackageVersion>2.18.9</PackageVersion>
+    <PackageVersion>0.2.18</PackageVersion>
     <Authors>VisionaryCoder</Authors>
     <Description>Validate governance documentation, Logical Software Integrity manifests, and project delivery records.</Description>
     <RepositoryUrl>https://github.com/visionarycoder/vc.Governance</RepositoryUrl>
