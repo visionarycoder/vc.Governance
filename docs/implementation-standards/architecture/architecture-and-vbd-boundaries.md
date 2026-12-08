@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.6.1
-last_updated: 2026-12-04
+version: 1.6.2
+last_updated: 2026-12-07
 ---
 
 # Architecture and VBD Boundaries
@@ -23,8 +23,14 @@ For interactive clients the PO owns journeys, user acceptance decisions, user-vi
 - **Engine** – focused business or computational behavior, name-coupled to its handler types.
 - **Access** – query and persistence patterns; lowest expected rate of change.
 - **Contract** – defines the approved component boundaries.
-- **IFX** – the suite-local software framework holding generalized, consolidated code so components avoid duplication.
+- **IFX** – the suite-local software framework for domain-neutral technical capabilities and their technical APIs.
 - **Util** – cross-cutting concern handlers, named `Suite.Util.<Capability>`; see util-components.
+
+## IFX scope
+
+Use IFX for reusable infrastructure and technical utilities such as telemetry, serialization, clock abstractions and transport. IFX may expose technical interfaces and generic envelopes whose behavior and semantics are independent of suite business domains. The component that sends or receives a business payload owns its side of the interaction. A provider owns the published payload for its operation or event.
+
+Business rules, component service contracts, and domain-bearing types belong to the [owning component](contracts-and-public-surface.md#rules). IFX and Util must never define, host, re-export or depend on them. A business type passed through a domain-neutral API stays owned by its component. Generic parameters, common naming, or multiple consumers do not make a business capability technical.
 
 ## Call hierarchy (closed list)
 
@@ -35,7 +41,7 @@ The table lists direct calls. The approved message bus exception below is the on
 | Client | Manager |
 | Manager | Engine, Access |
 | Engine | Access |
-| Any component | IFX, any Util |
+| Any component | Technical APIs of IFX and Util |
 
 - No other direct calls are allowed. A Client must never call an Engine or Access component directly.
 - Engines must not call other Engines.
@@ -63,7 +69,7 @@ The rate of change is highest in Clients and lowest in Access components: Client
 
 A Developer must not bypass a boundary to reuse convenient code. Escalate reuse or extraction needs to the owning Application Architect. Cross-component sharing requires an approved design and PM-orchestrated work.
 
-For potential matches follow [IFX reuse escalation](../../software-delivery-governance/workflows/ifx-reuse-escalation.md). Pause dependent implementation for approved shared work. The PM follows the reassignment procedure before waking a paused Developer.
+For eligible technical matches follow [IFX reuse escalation](../../software-delivery-governance/workflows/ifx-reuse-escalation.md). Pause dependent implementation for approved shared work. The PM follows the reassignment procedure before waking a paused Developer.
 
 ## Stop conditions
 
@@ -71,5 +77,6 @@ Stop and message the owning Application Architect when:
 - the work requires an unapproved dependency;
 - a component must call through another component's internals;
 - existing code cannot be reused without violating ownership;
+- a design, work item or implementation would place a business contract, object or rule in IFX, Util or a global shared project;
 - the implementation conflicts with the System Design or Detailed Design;
 - the implementation conflicts with the code quality or coding standards.

@@ -6,8 +6,8 @@ owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.5.0
-last_updated: 2026-12-03
+version: 1.5.1
+last_updated: 2026-12-07
 ---
 
 # Solution Architect Checklist
@@ -21,6 +21,7 @@ last_updated: 2026-12-03
 - [ ] Requirement ambiguity is routed to the Product Owner.
 - [ ] Reference PO decisions for requirement interpretations and approved ontology revisions.
 - [ ] Business intent is preserved without introducing unapproved requirements.
+- [ ] Record and resolve conflicting placement directives through [requirements analysis](../system-design/requirements-analysis.md) before approving affected design.
 
 ## Volatility Analysis
 
@@ -38,7 +39,8 @@ last_updated: 2026-12-03
 - [ ] Cross-component calls use approved contracts and preserve implementation boundaries.
 - [ ] Util components are named `Suite.Util.<Capability>`, contain no business-related content, and have a durable Application Architect and developer agent.
 - [ ] Cross-component coupling is minimized.
-- [ ] Shared implementation is treated as an architectural decision.
+- [ ] Each business contract and object has a named component owner, one cohesive responsibility, and approved consumer paths for its public surface.
+- [ ] Apply [IFX scope](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope) to technical extraction candidates.
 - [ ] Components do not duplicate responsibilities without an explicit decision.
 
 ## System Design

@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [implementation]
 tags: [governance, implementation]
-version: 1.7.1
-last_updated: 2026-12-05
+version: 1.7.2
+last_updated: 2026-12-07
 ---
 
 # Implementation
@@ -24,7 +24,7 @@ Apply these steps in order to production, test, infrastructure and generated cod
 
 1. **Reuse** suitable capabilities. Inspect the owning component, suite Surface Area, suite-local IFX and the adopted read-only `vc.Ifx` API before planning. Check existing fixtures, tooling or templates for the assigned discipline.
 2. **Extend** an existing capability only within its responsibility, approved contract and change authority.
-3. **Consolidate** confirmed duplication through the [reuse workflow](ifx-reuse-escalation.md). Preserve independent business rules that happen to look alike.
+3. **Consolidate** confirmed duplication within ownership boundaries. Route cross-component technical candidates through the [IFX reuse workflow](ifx-reuse-escalation.md). Keep independent business rules and their contracts with their component owners.
 4. **Simplify** or remove unnecessary code within the assignment. Report unrelated cleanup separately.
 5. **Create** only the missing behavior required by an approved requirement.
 

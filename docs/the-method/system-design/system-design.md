@@ -5,8 +5,8 @@ tags: [architecture, design, method/system-design, solution-architect, system, s
 address: method/system-design
 owner: agent/sa
 status: active
-version: 1.5.0
-last_updated: 2026-12-05
+version: 1.5.1
+last_updated: 2026-12-07
 ---
 # System Design
 
@@ -24,7 +24,7 @@ last_updated: 2026-12-05
 
 ## Process
 
-1. requirements-analysis using the published project ontology
+1. Apply [requirements analysis](requirements-analysis.md) using the published project ontology. Resolve conflicting placement directives before submitting affected design for approval.
 2. volatility-analysis
 3. identify technology constraints from applicable EA guidance; raise a missing choice to the EA only when the design needs it
 4. apply approved terms and relationships to component responsibilities and contracts. Submit proposed ontology changes through the PM for PO decision
@@ -36,7 +36,7 @@ last_updated: 2026-12-05
 ## Outputs
 
 - Updated System Design citing approved ontology entries by address, revision and digest. Record any outstanding proposals and their affected scope.
-- Component boundaries and responsibilities.
+- Component boundaries and responsibilities, including each affected business contract and object's owner, associated volatility, and approved consumer interactions.
 - Required component interactions.
 - System-level constraints and quality requirements.
 - Applicable technology choices and major-version constraints for AAs.

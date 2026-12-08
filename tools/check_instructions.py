@@ -30,7 +30,7 @@ check(len(edges) == len(expected) and set(edges) == expected, lifecycle,
       "Documented lifecycle and executable transitions disagree")
 onboarding = docs / "ONBOARDING.md"
 cases = re.findall(r"^\| (Q\d+) \|", read(onboarding), re.M)
-check(len(cases) >= 53 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
+check(len(cases) >= 54 and cases == [f"Q{i:02}" for i in range(1, len(cases)+1)],
       onboarding, "Missing or reordered qualification cases")
 check(f"and {len(cases)} qualification cases." in read(onboarding), onboarding, "Stale qualification count")
 adoption = gov / "workflows/framework-adoption.md"
@@ -82,6 +82,27 @@ for name, patterns in rules.items():
     for pattern in patterns:
         check(re.search(pattern, read(gov / name)), gov / name, f"Review missing ownership rule {pattern}")
 
+# Keep the business ownership rule and the review paths tied to their canonical sources.
+architecture = docs / "implementation-standards/architecture"
+boundaries = architecture / "architecture-and-vbd-boundaries.md"
+contracts = architecture / "contracts-and-public-surface.md"
+system_design = docs / "the-method/system-design"
+reuse = gov / "workflows/ifx-reuse-escalation.md"
+check("## IFX scope" in read(boundaries)
+      and "domain-neutral technical capabilities" in read(boundaries), boundaries,
+      "Missing the domain-neutral IFX scope")
+check("one owning component" in read(contracts)
+      and "Suite-global business contract assemblies" in read(contracts), contracts,
+      "Missing the component ownership rule for business contracts and objects")
+for path in (boundaries, system_design / "decomposition.md", system_design / "design-validation.md"):
+    check("contracts-and-public-surface.md#rules" in read(path), path,
+          "Missing the component ownership reference")
+for path in (reuse, system_design / "decomposition.md"):
+    check("architecture-and-vbd-boundaries.md#ifx-scope" in read(path), path,
+          "Missing the IFX scope check")
+check("conflicting placement or sharing directives" in read(system_design / "design-validation.md"),
+      system_design / "design-validation.md", "Missing design review for input placement conflicts")
+
 acceptance = gov / "work/work-acceptance.md"
 check("## Instruction consistency" in read(acceptance), acceptance, "Missing acceptance criterion")
 check("work-acceptance.md#instruction-consistency" in read(root / "AGENTS.md"),
@@ -91,7 +112,9 @@ conflicts = re.compile(
     r"\bDevOps(?: Architect| Developer)? (?:provisions?\b|provides shared execution capacity|owns (?:shared compute|provisioning))"
     r"|\bTA owns the test environment definition|\bSA approves (?:its own|the) System Design"
     r"|\bproduction developers? (?:write|create|modify|implement|author)s? (?:their own |unit )?tests"
-    r"|\b(?:resume|restore) the (?:revoked|suspended) execution\b", re.I)
+    r"|\b(?:resume|restore) the (?:revoked|suspended) execution\b"
+    r"|generalized, consolidated code so components avoid duplication"
+    r"|genuinely shared contracts and foundations at the project root", re.I)
 entrypoints = [root / name for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md",
                                        ".agents/README.md", ".github/copilot-instructions.md")]
 for path in [*entrypoints, *docs.rglob("*.md")]:
