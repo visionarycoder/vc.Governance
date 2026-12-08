@@ -6,7 +6,7 @@ owner: agent/devops-architect
 status: active
 tags: [build-and-continuous-integration, implementation, standards]
 aliases: [build-and-continuous-integration]
-version: 1.3.1
+version: 1.3.2
 last_updated: 2026-12-08
 ---
 
@@ -36,4 +36,4 @@ A change must not merge when required validation fails or the Change Set is not 
 
 The agent responsible for the merge must delete the remote source branch after the repository host confirms that the approved source revision successfully merged into the intended target. For squash or rebase merges, use the host's merged pull request record and recorded source revision as evidence.
 
-Before deleting, confirm the branch still points to the merged source revision, is not the default or a protected branch, and is not needed by an open pull request or subject to a retention requirement. Use an authorized deletion method that checks the expected branch tip when available. If the repository host already deleted the branch, verify its absence. Record the merge reference and cleanup result. If access is unavailable, the branch advanced, or retention applies, leave it in place and report the reason to the PM or repository owner.
+Before deleting, confirm the branch still points to the merged source revision, is not the default or a protected branch, and is not needed by an open pull request or subject to a retention requirement. Use an authorized deletion method that atomically checks the expected branch tip or provides equivalent protection against concurrent updates. If the repository host already deleted the branch, verify its absence. Record the merge reference and cleanup result. If safe deletion is unavailable, the branch advanced, or retention applies, leave it in place and report the reason to the PM or repository owner.

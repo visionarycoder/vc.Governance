@@ -25,7 +25,7 @@ The 0.2.18 development baseline continues the governance rules, evidence schemas
 
 | Version | Date | Summary |
 |---------|------|---------|
-| 0.2.18 | 2026-12-08 | Reset the repository and validator version to the 0.x development series. |
+| 0.2.18 | 2026-12-08 | Reset the repository and validator version to the 0.x development series. Require source-branch deletion to protect against concurrent updates. |
 | 2.18.9 | 2026-12-08 | Clarified source-branch cleanup after a successful merge and recording the outcome at closure. |
 | 2.18.8 | 2026-12-07 | Standardized Markdown authoring and front-matter updates. Required Mermaid in System Designs and activity diagrams. |
 | 2.18.7 | 2026-12-07 | Clarified optional upstream Ifx consumption, reset approvals and requalification. Strengthened checks for missing boundary ownership evidence. |
