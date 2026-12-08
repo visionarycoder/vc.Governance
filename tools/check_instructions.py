@@ -123,6 +123,21 @@ check(re.search(r"Trace exact public .* types to the \[boundary type inventory\]
 check("reconciles public types and project references with the approved ownership and interactions" in
       section(detailed_design, "SA conformance gate"), detailed_design,
       "Missing ownership reconciliation in Detailed Design conformance review")
+documentation = docs / "implementation-standards/verification-and-delivery/documentation-standards.md"
+markdown_rules = section(documentation, "Markdown and front matter")
+check("Obsidian-compatible markup" in markdown_rules and "update the document version and last-updated date" in markdown_rules,
+      documentation, "Missing Markdown authoring or metadata-refresh rule")
+activity_diagrams = section(documentation, "Activity diagrams")
+check("every activity diagram as a fenced `mermaid` flowchart" in activity_diagrams
+      and "```mermaid\nflowchart" in activity_diagrams, documentation,
+      "Missing Mermaid activity diagram rule or example")
+system_design_method = system_design / "system-design.md"
+diagramming = section(system_design_method, "Diagramming")
+check("fenced `mermaid` diagram in every System Design" in diagramming, system_design_method,
+      "Missing the System Design Mermaid requirement")
+check("Review the [required System Design Mermaid diagrams](system-design.md#diagramming)" in
+      section(design_validation, "Validate"), design_validation, "Missing System Design diagram review")
+
 reset = section(adoption, "Authorized development reset")
 check("Revoke affected executions" in reset, adoption,
       "Missing execution revocation in the development reset")

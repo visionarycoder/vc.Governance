@@ -2,8 +2,8 @@
 title: AGENTS (Codex and generic agents)
 address: governance/agents-md
 owner: agent/pm
-version: 1.6.0
-last_updated: 2026-12-04
+version: 1.6.1
+last_updated: 2026-12-07
 ---
 
 # AGENTS (Codex and generic agents)
@@ -17,7 +17,7 @@ Apply [instruction consistency](docs/software-delivery-governance/work/work-acce
 Rules for agents:
 - Claude Code and Gemini CLI use the root instruction adapters; Codex has a startup hook. OpenCode loads this file natively. Harness startup hooks point to [.agents/README.md](.agents/README.md).
 - All framework Markdown lives in `docs/`; the repository overview is in [README.md](README.md).
-- Every Markdown file needs YAML front matter with `title`, `address`, `owner`, `version`, `last_updated`.
+- Every Markdown file needs YAML front matter with `title`, `address`, `owner`, `version`, and `last_updated`. Follow the [Markdown authoring standard](docs/implementation-standards/verification-and-delivery/documentation-standards.md#markdown-and-front-matter), including front-matter updates after edits.
 - Before finishing, run from the repo root:
   `python3 tools/check_instructions.py`,
   `dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- .` and

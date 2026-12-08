@@ -5,7 +5,7 @@ tags: [application, application-architect, design, detailed-design, method/appli
 address: method/application-design/detailed-design
 owner: agent/aa
 status: active
-version: 1.5.1
+version: 1.5.2
 last_updated: 2026-12-07
 ---
 # Detailed Design
@@ -24,7 +24,7 @@ last_updated: 2026-12-07
 1. Preserve the SA-defined component responsibility.
 2. Follow the applicable EA technology choices and major-version constraints passed through the System Design.
 3. Define the component's detailed structure and public contract shape. Cite the approved ontology entries for contract nouns, operation verbs and business rules by address, revision and digest. For applicable operations, specify internal handler interfaces, supported operation and type mappings, and unsupported-type outcomes in Detailed Design. Keep those mappings out of System Design.
-4. Define implementation constraints for Developers, including technology guidance they must follow.
+4. Define implementation constraints for Developers, including technology guidance they must follow. When adding an activity diagram, follow the [Mermaid activity diagram standard](../../implementation-standards/verification-and-delivery/documentation-standards.md#activity-diagrams).
 5. Prefer compatible contract extension before proposing a new major version.
 6. Perform impact analysis for contract changes. Trace exact public request, result and event types to the [boundary type inventory](../system-design/structure.md#boundary-type-inventory) and identify their defining artifact, ownership and consumers.
 7. Obtain required input from impacted Application Architects and the Test Architect. The assigned AA makes all changes to the Detailed Design.

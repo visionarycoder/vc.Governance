@@ -5,7 +5,7 @@ tags: [architecture, design, design-validation, method/system-design, system, va
 address: method/system-design/design-validation
 owner: agent/sa
 status: active
-version: 1.2.2
+version: 1.2.3
 last_updated: 2026-12-07
 ---
 # Design Validation
@@ -23,6 +23,7 @@ The SA runs these checks on the draft and records findings and evidence with the
 - Changed responsibilities have deterministic owners.
 - Verify [component ownership](../../implementation-standards/architecture/contracts-and-public-surface.md#rules) for each affected business contract and object against its volatility, publication boundary and approved consumer paths. Reject suite-global business contracts, business types or rules in IFX or Util, and objects that combine independent component responsibilities.
 - Verify disposition of conflicting placement or sharing directives found in requirements, ontology, prompts or existing implementations. Resolve placement against approved architecture and use ontology citations for business meaning. Require an approved input decision when business requirements or ontology entries change.
+- Review the [required System Design Mermaid diagrams](system-design.md#diagramming) against the written boundaries and interaction paths. Check that any activity diagrams follow the linked standard.
 - Cross-component interactions are explicit. Reconcile the [boundary type inventory](structure.md#boundary-type-inventory) with the affected contracts and reject missing owners or competing definitions.
 - Contract impacts are identified.
 - Test Architect impact is identified.

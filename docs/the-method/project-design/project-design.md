@@ -5,8 +5,8 @@ tags: [design, method/project-design, orchestration, project, project-design, pr
 address: method/project-design
 owner: agent/pm
 status: active
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.3.1
+last_updated: 2026-12-07
 ---
 # Project Design
 
@@ -24,7 +24,7 @@ last_updated: 2026-12-03
 ## Process
 1. activities-and-dependencies
 2. effort-estimation
-3. project-network
+3. project-network. When modeling an activity flow, follow the [Mermaid activity diagram standard](../../implementation-standards/verification-and-delivery/documentation-standards.md#activity-diagrams).
 4. scheduling-and-risk
 5. Create one [authoritative work item](../../software-delivery-governance/work/work-items.md) per stable address. Use one file per work item for Markdown and resolve other addresses to the selected store’s native records.
 6. Assign each work item to the correct persistent agent address.
