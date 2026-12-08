@@ -4,13 +4,17 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.2.3
-last_updated: 2026-12-07
+version: 1.2.4
+last_updated: 2026-12-08
 ---
 
 # Framework adoption and upgrade
 
 Use the [six initialization steps](project-delivery.md#initialize-the-suite) for both empty and existing suites. Framework commands produce candidate files and observations. The protected caller resolves the [delivery evidence](../../../tools/TOOLS.md#project-delivery) from independent sources before each transition. A command exit code, a Git merge or a generated document cannot authorize work.
+
+## Consuming upstream Ifx
+
+When the EA approves upstream Ifx consumption, record whether the suite uses a package or a source project and how it verifies the selected artifact. For packages, record identity, version, digest, and trusted evidence tying that artifact to the approved source commit. For source references, confirm the checkout is at the adopted pin. Preserve the upstream identity and provenance. Do not use copied source as an untracked substitute for the approved dependency. List suite-local additions and their owning capability in Detailed Design or Surface Area. Resolve ambiguous references by identifying the exact defining project or package and approved revision.
 
 ## Prepare and register
 

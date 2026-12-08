@@ -5,8 +5,8 @@ tags: [decomposition, design, method/system-design, system, vbd]
 address: method/system-design/decomposition
 owner: agent/sa
 status: active
-version: 1.0.2
-last_updated: 2026-12-07
+version: 1.0.3
+last_updated: 2026-12-08
 ---
 # Decomposition
 
@@ -28,6 +28,8 @@ Turn validated volatility into stable component boundaries.
 ## Review boundary choices
 
 Examine a Manager that only forwards to one Engine, components that mirror a feature list, category labels used as boundaries and a stable concept repeated solely because of a proposed boundary. For each pattern found, show which independent change it isolates and which callers can stay unchanged. Revise a boundary when the rationale only restates its feature or category.
+
+When Engines share one business rule and reason to change, place the rule in an owning Engine and have the Manager compose the permitted calls. When the rules change independently, preserve their separate ownership and record why the apparent duplication is intentional. A stateless algorithm that satisfies the IFX scope test may live in the appropriate technical capability. Record the selected remedy and rationale in System Design.
 
 ## Validation questions
 - What volatility does this component encapsulate?

@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [architecture-and-vbd-boundaries, implementation, standards]
 aliases: [architecture-and-vbd-boundaries]
-version: 1.6.3
-last_updated: 2026-12-07
+version: 1.6.4
+last_updated: 2026-12-08
 ---
 
 # Architecture and VBD Boundaries
@@ -30,7 +30,9 @@ For interactive clients the PO owns journeys, user acceptance decisions, user-vi
 
 Use IFX for reusable infrastructure and technical utilities such as telemetry, serialization, clock abstractions and transport. IFX may expose technical interfaces and generic envelopes whose behavior and semantics are independent of suite business domains. The component that sends or receives a business payload owns its side of the interaction. A provider owns the published payload for its operation or event.
 
-Business rules, component service contracts, and domain-bearing types belong to the [owning component](contracts-and-public-surface.md#rules). IFX and Util must never define, host, re-export or depend on them. A business type passed through a domain-neutral API stays owned by its component. Evaluate a proposed IFX type by its responsibility, public API, invariants and dependencies. A bounded buffer can have capacity and ordering rules that apply to any element type. An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic. Use neutral names for technical types and test whether the same API and rules apply in an unrelated business domain.
+Business rules, component service contracts, and domain-bearing types belong to the [owning component](contracts-and-public-surface.md#rules). IFX and Util must never define, host, re-export or depend on them. A business type passed through a domain-neutral API stays owned by its component. Evaluate a proposed IFX type by its responsibility, public API, invariants and dependencies. A bounded buffer can have capacity and ordering rules that apply to any element type. An interface that defines a business operation or a Manager-to-Engine interaction remains a component contract even when every input and output is generic. Use neutral names for technical types and test whether the same API and rules apply in an unrelated business domain. For example, `BoundedBuffer<T>` has technical capacity and ordering rules. `PricingPolicy<T>` expresses a business capability even when its type argument is generic. Record any authorized exception to the placement rule in the [CEO override decision](../../the-method/templates/decision-records/ceo-override-decision.md) and link it from the affected design.
+
+A technical provider implements an interface for a capability such as time, telemetry, or transport. A supplying component owns its business operations and payloads. Identify these roles separately in the design. Use a null or fixed default only when the technical contract permits it and the caller can safely proceed without the provider's normal effects. Record the selected implementation, its owning capability and any state or resource ownership. Apply [Access ownership](../data-and-security/data-access-standards.md#rules) to authoritative stores.
 
 ## Call hierarchy (closed list)
 
