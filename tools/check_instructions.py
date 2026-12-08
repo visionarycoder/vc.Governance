@@ -20,6 +20,11 @@ def read(path):
     return path.read_text(encoding="utf-8-sig")
 
 
+def section(path, heading):
+    match = re.search(rf"(?ms)^## {re.escape(heading)}[ \t]*\n(.*?)(?=^#{{1,2}}[ \t]|\Z)", read(path))
+    return match[1] if match else ""
+
+
 table = json.loads(read(root / "templates/project-delivery/transitions.json"))
 lifecycle = gov / "work/work-lifecycle.md"
 baseline = re.search(r"Baseline lifecycle: `([^`]+)`", read(lifecycle))
@@ -103,11 +108,27 @@ for path in (reuse, system_design / "decomposition.md"):
 check("conflicting placement or sharing directives" in read(system_design / "design-validation.md"),
       system_design / "design-validation.md", "Missing design review for input placement conflicts")
 
-for path in (system_design / "design-validation.md", docs / "the-method/application-design/detailed-design.md"):
-    check("structure.md#boundary-type-inventory" in read(path), path,
-          "Missing the boundary type inventory review")
-check("## Authorized development reset" in read(adoption) and "Revoke affected executions" in read(adoption),
-      adoption, "Missing development reset controls for existing executions")
+structure = system_design / "structure.md"
+check("single owner" in section(structure, "Boundary type inventory"), structure,
+      "Missing the boundary type inventory and ownership rule")
+design_validation = system_design / "design-validation.md"
+check("Reconcile the [boundary type inventory](structure.md#boundary-type-inventory)" in
+      section(design_validation, "Validate"), design_validation,
+      "Missing the boundary type inventory reconciliation in System Design review")
+detailed_design = docs / "the-method/application-design/detailed-design.md"
+check(re.search(r"Trace exact public .* types to the \[boundary type inventory\]"
+                r"\(\.\./system-design/structure\.md#boundary-type-inventory\)",
+                section(detailed_design, "AA instructions")), detailed_design,
+      "Missing public type traces in Detailed Design instructions")
+check("reconciles public types and project references with the approved ownership and interactions" in
+      section(detailed_design, "SA conformance gate"), detailed_design,
+      "Missing ownership reconciliation in Detailed Design conformance review")
+reset = section(adoption, "Authorized development reset")
+check("Revoke affected executions" in reset, adoption,
+      "Missing execution revocation in the development reset")
+check("complete qualification](../validation/integration-requirements.md#qualification-evidence)" in reset
+      and "record fresh readiness before dispatching work" in reset, adoption,
+      "Missing requalification and readiness in the development reset")
 
 acceptance = gov / "work/work-acceptance.md"
 check("## Instruction consistency" in read(acceptance), acceptance, "Missing acceptance criterion")
