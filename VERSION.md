@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 2.18.8
-last_updated: 2026-12-07
+version: 2.18.9
+last_updated: 2026-12-08
 ---
 
 # VERSION
 
-2.18.8
+2.18.9
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The repository owner directed that this evolution remain in the 2.x series. Vers
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 2.18.9 | 2026-12-08 | Clarified source-branch cleanup after a successful merge and recording the outcome at closure. |
 | 2.18.8 | 2026-12-07 | Standardized Markdown authoring and front-matter updates. Required Mermaid in System Designs and activity diagrams. |
 | 2.18.7 | 2026-12-07 | Clarified optional upstream Ifx consumption, reset approvals and requalification. Strengthened checks for missing boundary ownership evidence. |
 | 2.18.6 | 2026-12-07 | Clarified generic technical APIs, resource ownership, boundary review, intake and evidence for an authorized development reset. |

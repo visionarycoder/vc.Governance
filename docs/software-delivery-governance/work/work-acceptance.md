@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.9.0
-last_updated: 2026-12-04
+version: 1.9.1
+last_updated: 2026-12-08
 ---
 
 # Work Acceptance
@@ -39,4 +39,4 @@ Use the stable job name `Instruction consistency` when configuring required GitH
 
 Verify [scan evidence and debt dispositions](../workflows/clone-detection.md) for the candidate. For an approved [IFX migration](../workflows/ifx-reuse-escalation.md), verify the actual caller uses the accepted shared code and the duplicate was removed. A dismissed match requires its rationale.
 
-Require the [independent evidence](../validation/logical-software-integrity.md#independent-evidence) for the exact candidate. Reject a matching manifest with an unconfirmed run, identity or artifact. Record each decision against the final candidate and apply the [review and closure procedure](agent-work-procedure.md#review-and-close).
+Require the [independent evidence](../validation/logical-software-integrity.md#independent-evidence) for the exact candidate. Reject a matching manifest with an unconfirmed run, identity or artifact. Record each decision against the final candidate and apply the [review and closure procedure](agent-work-procedure.md#review-and-close). For merged work, include the [post-merge branch cleanup outcome](../../implementation-standards/verification-and-delivery/build-and-continuous-integration.md#post-merge-branch-cleanup) in the closure record.
