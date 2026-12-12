@@ -5,16 +5,17 @@ namespace vc.Governance;
 
 public static class ProjectDeliveryValidator
 {
-    public static void Validate(string stage, string scopePath, string deliveryPath, string? suiteRoot = null)
+    public static void Validate(string stage, string scopePath, string deliveryPath, string? suiteRoot = null, string? waiverPath = null)
     {
         byte[] scope = File.ReadAllBytes(scopePath);
         using var baseline = JsonDocument.Parse(scope);
         using var record = JsonDocument.Parse(File.ReadAllBytes(deliveryPath));
+        Waiver? waiver = waiverPath == null ? null : Waiver.Load(waiverPath);
         Validate(stage, baseline.RootElement, record.RootElement, Digest(scope),
-            Path.GetFullPath(suiteRoot ?? Path.GetDirectoryName(Path.GetFullPath(scopePath))!));
+            Path.GetFullPath(suiteRoot ?? Path.GetDirectoryName(Path.GetFullPath(scopePath))!), waiver);
     }
 
-    private static void Validate(string stage, JsonElement scope, JsonElement record, string digest, string suiteRoot)
+    private static void Validate(string stage, JsonElement scope, JsonElement record, string digest, string suiteRoot, Waiver? waiver = null)
     {
         Require(stage is "ready" or "design" or "planned" or "integrated" or "closed", "Unknown delivery gate.");
         Unique(scope);
@@ -26,8 +27,16 @@ public static class ProjectDeliveryValidator
         var startup = record.GetProperty("startup");
         Require(Text(startup, "launch") == Text(scope, "launch"), "Startup belongs to another launch.");
         Receipts(startup, "workspace technology scribe auditor supervisor registry grantsAudit ontology discovery handoff qualification taApproval auditApproval reconciliation ready");
-        Require(Text(startup, "ontology") != Text(startup, "discovery"), "Discovery and ontology require separate work items.");
-        Require(Text(startup, "taApproval") != Text(startup, "auditApproval"), "Separate qualification decisions required.");
+        if (waiver != null)
+        {
+            Require(waiver.Suite == Text(scope, "suite"), $"Role-combination waiver is scoped to another suite ({waiver.Suite}).");
+            Require(waiver.Gate == "all" || waiver.Gate == stage, $"Role-combination waiver does not apply to the {stage} gate.");
+        }
+        else
+        {
+            Require(Text(startup, "ontology") != Text(startup, "discovery"), "Discovery and ontology require separate work items.");
+            Require(Text(startup, "taApproval") != Text(startup, "auditApproval"), "Separate qualification decisions required.");
+        }
         Require(record.GetProperty("holds").GetArrayLength() == 0, "Open blocking holds.");
         if (stage == "ready") return;
 
