@@ -5,6 +5,8 @@ import re
 import sys
 from xml.etree import ElementTree
 
+import check_purity
+
 root = Path(__file__).resolve().parents[1]
 docs = root / "docs"
 gov = docs / "software-delivery-governance"
@@ -176,6 +178,12 @@ for path in [*entrypoints, *docs.rglob("*.md")]:
             target = link.split("#")[0]
             if target and ":" not in target:
                 check((path.parent / target).exists(), path, f"Broken reference at line {n}: {link}")
+
+# Purity (invariant I-38): the framework is stand-alone — no project-instance
+# references, machine-specific paths, or denylisted third-party names.
+for message in check_purity.scan(root):
+    errors.append(message)
+
 if errors:
     sys.exit("\n".join(errors))
 print(f"Instruction checks passed for {len(edges)} transitions and {len(cases)} qualification cases.")

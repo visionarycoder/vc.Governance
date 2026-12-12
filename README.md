@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 0.3.0
+version: 0.4.0
 last_updated: 2026-12-12
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-12
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 0.3.0** (see [VERSION.md](VERSION.md))
+**Current version: 0.4.0** (see [VERSION.md](VERSION.md))
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
 

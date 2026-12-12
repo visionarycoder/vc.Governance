@@ -1,0 +1,4 @@
+{
+  "names": ["NinjaTrader"],
+  "reason": "Third-party platform names are denylisted so framework examples stay domain-neutral (invariant I-38). Add a name here when a domain-specific platform must never reappear in tracked content."
+}

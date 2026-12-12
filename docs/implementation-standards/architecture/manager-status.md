@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [manager-status, implementation, standards]
 aliases: [manager-status]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2026-12-12
 ---
 
 # Manager Status Tracker
@@ -18,7 +18,7 @@ Track every Manager in the boundary map using the suite’s [authoritative statu
 | ID | State | Assignee | Updated | Notes |
 |----|-------|----------|---------|-------|
 | M1 | Pass | agent/analysis | 2026‑11‑25 | Analysis manager contract & service added.
-| M2 | Pass | agent/trading | 2026‑11‑25 | Trading manager contract & service added.
+| M2 | Pass | agent/catalog | 2026‑11‑25 | Catalog manager contract & service added.
 | M4 | Pass | agent/research | 2026‑11‑25 | Research manager contract & service added.
 ```
 

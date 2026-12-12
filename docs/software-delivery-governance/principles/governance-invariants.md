@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [governance-invariants]
 tags: [governance, governance-invariants]
-version: 1.6.0
-last_updated: 2026-12-04
+version: 1.7.0
+last_updated: 2026-12-12
 ---
 
 # Governance Invariants
@@ -52,3 +52,5 @@ last_updated: 2026-12-04
 - **I-35** Each suite has one logical runtime authority across human clients, harnesses, hosts and worktrees. Human participation does not create additional control planes.
 - **I-36** Local operational databases and private context are never merged through Git. Portable accepted records are immutable, ordered, revision-checked and recoverable; branch merges do not confer authority.
 - **I-37** A portable checkpoint references verified published durable records and artifacts. Unpublished state and uncertain external effects require reconciliation; a clone cannot restore live authority.
+
+- **I-38** The governance framework is stand-alone. vc.Framework is the root repository and points to vc.Governance, vc.Agentic, and vc.Ifx through its pinned baseline. Together the framework repositories define how to construct an application: they contain no implementation of any consuming project, no references to specific project instances, and no machine-specific absolute paths. Examples and templates use hypothetical names only. Each consuming application suite owns its implementation, work records, and deployment, and the framework remains valid for any suite.

@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [manager-creation, implementation, standards]
 aliases: [manager-creation]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2026-12-12
 ---
 
 # Manager Creation Rule
@@ -29,7 +29,7 @@ Each Manager has a distinct Contract and Service pair. Apply [contract publicati
 - **Dependencies**:
   - A Manager service uses its own published contract and approved dependencies, including published Engine and Access contracts. Never reference another component service project.
 - **Visibility**:
-  - The public API exposed by the Service must be limited to the Manager contract; all platform‑specific DLL references (e.g., NinjaTrader) must be hidden inside the Service.
+  - The public API exposed by the Service must be limited to the Manager contract; all platform‑specific DLL references must be hidden inside the Service.
 
 ## Governance check
 - At final suite acceptance, CI must scan the solution and confirm that for each manager listed in the boundary‑map an `<Domain>.Contract` and `<Domain>.Service` exist.
