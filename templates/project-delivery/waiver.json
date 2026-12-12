@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "suite": "orders",
+  "gate": "all",
+  "grantedBy": "ceo",
+  "decision": "decision/ceo/role-combination@1",
+  "combinedRoles": [
+    "scribe",
+    "auditor",
+    "supervisor",
+    "qualification"
+  ],
+  "reason": "Example single-operator suite: the CEO waived independent Scribe, auditor, supervisor and qualification receipts for this suite and gate.",
+  "expires": "2027-12-07",
+  "revoked": false
+}

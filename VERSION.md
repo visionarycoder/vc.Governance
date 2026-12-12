@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 0.2.18
-last_updated: 2026-12-08
+version: 0.3.0
+last_updated: 2026-12-12
 ---
 
 # VERSION
 
-0.2.18
+0.3.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -19,12 +19,13 @@ This is the version of the **vc.Governance** repository: the software delivery g
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
 - When the version changes, update this file, the `version` and `last_updated` front matter of `README.md`, and any document whose content changed. Set the Governance Validator tool's `PackageVersion` to the same version in `tools/governance-validator/GovernanceValidator.csproj`.
 
-The 0.2.18 development baseline continues the governance rules, evidence schemas and qualification cases from 2.18.9. Resolve applicable rules from the adopted revision. Existing suites follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting a new baseline.
+The 0.3.0 development baseline continues the governance rules, evidence schemas and qualification cases from 2.18.9. Resolve applicable rules from the adopted revision. Existing suites follow the [onboarding migration](docs/ONBOARDING.md#start-a-consuming-project) when adopting a new baseline.
 
 ## Change history
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.3.0 | 2026-12-12 | Added the role-combination waiver provision: a CEO-granted waiver record schema, a governance doc, and a validator `--waiver` mode that relaxes only the enumerated separation-of-duties checks. The default path is unchanged. |
 | 0.2.18 | 2026-12-08 | Reset the repository and validator version to the 0.x development series. Require source-branch deletion to protect against concurrent updates. |
 | 2.18.9 | 2026-12-08 | Clarified source-branch cleanup after a successful merge and recording the outcome at closure. |
 | 2.18.8 | 2026-12-07 | Standardized Markdown authoring and front-matter updates. Required Mermaid in System Designs and activity diagrams. |

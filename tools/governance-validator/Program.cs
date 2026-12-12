@@ -12,25 +12,49 @@ internal static class Program
             Console.WriteLine("""
                 vc-governance-validator [root]
                 vc-governance-validator --integrity <manifest.json>
-                vc-governance-validator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]
+                vc-governance-validator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root] [--waiver <waiver.json>]
 
                 The default root is the current directory. Exit 0 means validation passed,
                 1 means a check failed, and 2 means integrity or delivery arguments are missing or extra.
+                A role-combination waiver relaxes only the enumerated separation-of-duties checks for the
+                suite and gate it names, and still fails on every other delivery check. The default path
+                without a waiver is unchanged.
                 """);
             return 0;
         }
 
         if (args.Length > 0 && args[0] == "--delivery")
         {
-            if (args.Length is not (4 or 5))
+            var positional = new List<string>();
+            string? waiverPath = null;
+            for (var i = 1; i < args.Length; i++)
             {
-                Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root]");
+                if (args[i] == "--waiver")
+                {
+                    if (waiverPath != null || i + 1 >= args.Length)
+                    {
+                        Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root] [--waiver <waiver.json>]");
+                        return 2;
+                    }
+                    waiverPath = args[++i];
+                }
+                else
+                {
+                    positional.Add(args[i]);
+                }
+            }
+            if (positional.Count is not (3 or 4))
+            {
+                Console.Error.WriteLine("Usage: GovernanceValidator --delivery <ready|design|planned|integrated|closed> <scope.json> <delivery.json> [suite-root] [--waiver <waiver.json>]");
                 return 2;
             }
             try
             {
-                ProjectDeliveryValidator.Validate(args[1], args[2], args[3], args.Length == 5 ? args[4] : null);
-                Console.WriteLine($"Project delivery structural check passed for {args[1]}.");
+                ProjectDeliveryValidator.Validate(positional[0], positional[1], positional[2],
+                    positional.Count == 4 ? positional[3] : null, waiverPath);
+                Console.WriteLine(waiverPath == null
+                    ? $"Project delivery structural check passed for {positional[0]}."
+                    : $"Project delivery structural check passed for {positional[0]} under a role-combination waiver.");
                 return 0;
             }
             catch (Exception error) when (error is IOException or InvalidDataException or System.Text.Json.JsonException
