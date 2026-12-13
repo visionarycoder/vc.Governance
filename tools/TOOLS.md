@@ -2,7 +2,7 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.9.0
+version: 1.9.1
 last_updated: 2026-12-13
 ---
 
@@ -16,7 +16,7 @@ This repository contains the command‑line tools used by the **vc.Governance** 
 
 | Tool | Project | What it checks |
 |------|---------|----------------|
-| Governance validator | `governance-validator/GovernanceValidator.csproj` | Every `*.md` file (recursive, including `README.md`, `docs/`, `.agents/`) starts with a YAML front‑matter block containing `title`, `address`, `owner`, `version`, and `last_updated`. Also checks that every `*.json` and `*.jsonl` file under a `templates/` folder is well‑formed JSON (each line, for JSONL). The LSI command validates its required fields and cross-field integrity rules. |
+| Governance validator | `governance-validator/GovernanceValidator.csproj` | Every `*.md` file (recursive, including `README.md`, `docs/`, `.agents/`) starts with a YAML front‑matter block containing `title`, `address`, `owner`, `version`, and `last_updated`; a suite root (one carrying `framework-lock.json`) additionally requires `status` and `tags`. Also checks that every `*.json` and `*.jsonl` file under the scanned root is well‑formed JSON (each line, for JSONL), excluding build output. The LSI command validates its required fields and cross-field integrity rules. |
 | LSI manifest validation | `governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>` | Checks bidirectional requirement links, independent verification, exact revision/hash evidence, syndrome state, correction bounds, and checkpoint freshness. |
 | Role-skill capability | `governance-validator/GovernanceValidator.csproj -- --capability <work-item.json> --map <role-skill-map.json>` | Resolves the work item's role to a role kind and fails when a cited skill is outside the role's baseline-plus-grants allow-list in the capability map. |
 | Link checker | `link-checker/LinkChecker.csproj` | Every double‑bracket wikilink resolves to a Markdown file with that name (file name without `.md`, any folder). Regular `[text](path)` links are not checked. |
@@ -88,7 +88,7 @@ Success output:
 
 ```
 All markdown front‑matter validated successfully.
-All template JSON validated successfully.
+All JSON artifacts validated successfully.
 All wikilinks resolved.
 ```
 
