@@ -1,0 +1,86 @@
+[
+  {
+    "id": "work.goal",
+    "name": "Goal",
+    "description": "Desired outcome pursued by work.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.requirement",
+    "name": "Requirement",
+    "description": "Required capability, behavior, quality, or constraint.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.user-story",
+    "name": "UserStory",
+    "description": "User-centered statement of required behavior or value.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.acceptance-criteria",
+    "name": "AcceptanceCriteria",
+    "description": "Conditions required for acceptance.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.specification",
+    "name": "Specification",
+    "description": "Detailed definition of required behavior, structure, interfaces, or constraints.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.task",
+    "name": "Task",
+    "description": "Durable unit of accountable work.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.workflow",
+    "name": "Workflow",
+    "description": "Coordinated DAG of tasks pursuing a goal.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.attempt",
+    "name": "Attempt",
+    "description": "One execution attempt for a task.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.outcome",
+    "name": "Outcome",
+    "description": "Observed result, distinct from intended Goal.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.issue",
+    "name": "Issue",
+    "description": "Item requiring investigation or action.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.defect",
+    "name": "Defect",
+    "description": "Known incorrect behavior or implementation.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "work.decision",
+    "name": "Decision",
+    "description": "Recorded engineering choice.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  }
+]

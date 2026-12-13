@@ -1,0 +1,275 @@
+[
+  {
+    "id": "artifact.architecture",
+    "name": "Architecture",
+    "description": "System-wide design and its governing structure.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.solution",
+    "name": "Solution",
+    "description": "Coordinated collection of related software projects.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.module",
+    "name": "Module",
+    "description": "Decomposable grouping of software responsibilities.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.component",
+    "name": "Component",
+    "description": "Unit that owns a defined set of software responsibilities.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.interface",
+    "name": "Interface",
+    "description": "Boundary through which systems or components interact.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.pattern",
+    "name": "Pattern",
+    "description": "Named reusable design structure.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.contract",
+    "name": "Contract",
+    "description": "Published definition of behavior and obligations at a boundary.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.project",
+    "name": "Project",
+    "description": "Buildable or managed unit of software source.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.package",
+    "name": "Package",
+    "description": "Versionable distributable unit.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.source-file",
+    "name": "SourceFile",
+    "description": "Physical source representation of code.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.namespace",
+    "name": "Namespace",
+    "description": "Logical naming scope for program declarations.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.class",
+    "name": "Class",
+    "description": "Declared class type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.interface-type",
+    "name": "InterfaceType",
+    "description": "Programming-language interface type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.function",
+    "name": "Function",
+    "description": "Named callable declaration independent of an enclosing instance or type member.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.method",
+    "name": "Method",
+    "description": "Callable member of a type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.property",
+    "name": "Property",
+    "description": "Named member providing access to a value.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.field",
+    "name": "Field",
+    "description": "Named storage member of a type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.parameter",
+    "name": "Parameter",
+    "description": "Input declared by a callable entity.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.variable",
+    "name": "Variable",
+    "description": "Named binding to a value in an execution scope.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.enum",
+    "name": "Enum",
+    "description": "Declared type with a defined set of named values.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.struct",
+    "name": "Struct",
+    "description": "Declared structured value type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.type-alias",
+    "name": "TypeAlias",
+    "description": "Declared alternative name for another type.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.test-case",
+    "name": "TestCase",
+    "description": "One specified test scenario.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.test-suite",
+    "name": "TestSuite",
+    "description": "Grouped collection of test cases.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.test-project",
+    "name": "TestProject",
+    "description": "Project whose deliverables are tests.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.mock",
+    "name": "Mock",
+    "description": "Test double used to verify interactions.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.stub",
+    "name": "Stub",
+    "description": "Test double supplying predefined responses.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.test-result",
+    "name": "TestResult",
+    "description": "Recorded outcome of executing a test.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.coverage-report",
+    "name": "CoverageReport",
+    "description": "Evidence of exercised code or behavior.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.document",
+    "name": "Document",
+    "description": "Authored document considered as an artifact.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.doc-page",
+    "name": "DocPage",
+    "description": "Individually addressable documentation page.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.comment",
+    "name": "Comment",
+    "description": "Inline annotation attached to an artifact.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.diagram",
+    "name": "Diagram",
+    "description": "Visual representation of an aspect of the system.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.repository",
+    "name": "Repository",
+    "description": "Version-control repository containing managed artifacts.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.branch",
+    "name": "Branch",
+    "description": "Named source-control line of development.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.commit",
+    "name": "Commit",
+    "description": "Immutable source-control snapshot or change record.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.change-set",
+    "name": "ChangeSet",
+    "description": "Identified set of changes with traceable effects on artifacts.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.diff",
+    "name": "Diff",
+    "description": "Representation of differences between artifact states.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "artifact.version",
+    "name": "Version",
+    "description": "Named or numbered artifact version.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  }
+]

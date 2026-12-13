@@ -1,0 +1,931 @@
+{
+  "id": "LEX.v1",
+  "ontology": "ONT.Software.v1",
+  "profile": "Compact",
+  "entries": [
+    {
+      "category": "subject",
+      "token": "GOAL",
+      "concept": "work.goal",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "REQM",
+      "concept": "work.requirement",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "USTY",
+      "concept": "work.user-story",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ACPT",
+      "concept": "work.acceptance-criteria",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "SPEC",
+      "concept": "work.specification",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TASK",
+      "concept": "work.task",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "WKFL",
+      "concept": "work.workflow",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ATMP",
+      "concept": "work.attempt",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "OUTC",
+      "concept": "work.outcome",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ISSU",
+      "concept": "work.issue",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DFCT",
+      "concept": "work.defect",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DECN",
+      "concept": "work.decision",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ARCH",
+      "concept": "artifact.architecture",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "SOLN",
+      "concept": "artifact.solution",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "MOD",
+      "concept": "artifact.module",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "COMP",
+      "concept": "artifact.component",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "INTF",
+      "concept": "artifact.interface",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "PATN",
+      "concept": "artifact.pattern",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "CONT",
+      "concept": "artifact.contract",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "PROJ",
+      "concept": "artifact.project",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "PKG",
+      "concept": "artifact.package",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "SRC",
+      "concept": "artifact.source-file",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "NSPC",
+      "concept": "artifact.namespace",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "CLAS",
+      "concept": "artifact.class",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ITYP",
+      "concept": "artifact.interface-type",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "FUNC",
+      "concept": "artifact.function",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "METH",
+      "concept": "artifact.method",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "PROP",
+      "concept": "artifact.property",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "FLD",
+      "concept": "artifact.field",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "PARM",
+      "concept": "artifact.parameter",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "VARI",
+      "concept": "artifact.variable",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ENUM",
+      "concept": "artifact.enum",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "STRU",
+      "concept": "artifact.struct",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TAL",
+      "concept": "artifact.type-alias",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TCASE",
+      "concept": "artifact.test-case",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TSUT",
+      "concept": "artifact.test-suite",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TPRJ",
+      "concept": "artifact.test-project",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "MOCK",
+      "concept": "artifact.mock",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "STUB",
+      "concept": "artifact.stub",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "TRES",
+      "concept": "artifact.test-result",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "COVR",
+      "concept": "artifact.coverage-report",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DOC",
+      "concept": "artifact.document",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DOCP",
+      "concept": "artifact.doc-page",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "COMM",
+      "concept": "artifact.comment",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DIAG",
+      "concept": "artifact.diagram",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "REPO",
+      "concept": "artifact.repository",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "BRCH",
+      "concept": "artifact.branch",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "CMT",
+      "concept": "artifact.commit",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "CHGS",
+      "concept": "artifact.change-set",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "DIFF",
+      "concept": "artifact.diff",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "VERS",
+      "concept": "artifact.version",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "GEN",
+      "concept": "action.generate",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "CRT",
+      "concept": "action.create",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "DRF",
+      "concept": "action.draft",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "EXP",
+      "concept": "action.expand",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "MODF",
+      "concept": "action.modify",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "RFN",
+      "concept": "action.refine",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "TRN",
+      "concept": "action.transform",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "RFC",
+      "concept": "action.refactor",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "OPT",
+      "concept": "action.optimize",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "SMP",
+      "concept": "action.simplify",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "REN",
+      "concept": "action.rename",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "MOV",
+      "concept": "action.move",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "DEL",
+      "concept": "action.delete",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "VAL",
+      "concept": "action.validate",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "VRF",
+      "concept": "action.verify",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "INSP",
+      "concept": "action.inspect",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "ANL",
+      "concept": "action.analyze",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "CMP",
+      "concept": "action.compare",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "DERR",
+      "concept": "action.detect-error",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "SUM",
+      "concept": "action.summarize",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "EXPL",
+      "concept": "action.explain",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "LNK",
+      "concept": "action.link",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "FIX",
+      "concept": "action.fix",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "ROLL",
+      "concept": "action.rollback",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "BLD",
+      "concept": "action.build",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "TST",
+      "concept": "action.test",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "PUB",
+      "concept": "action.publish",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "action",
+      "token": "MRG",
+      "concept": "action.merge",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "DRF",
+      "concept": "state.draft",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "PND",
+      "concept": "state.pending",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "RDY",
+      "concept": "state.ready",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "ACT",
+      "concept": "state.active",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "CMP",
+      "concept": "state.complete",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "FIN",
+      "concept": "state.final",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "WRN",
+      "concept": "state.warning",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "ERR",
+      "concept": "state.error",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "BLK",
+      "concept": "state.blocked",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "CAN",
+      "concept": "state.canceled",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "DEP",
+      "concept": "state.deprecated",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "state",
+      "token": "DLT",
+      "concept": "state.delta",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "TOK",
+      "concept": "constraint.token-limit",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "STYL",
+      "concept": "constraint.style-guide",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "LANG",
+      "concept": "constraint.language",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "FRMW",
+      "concept": "constraint.framework",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "PATC",
+      "concept": "constraint.pattern",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "PERF",
+      "concept": "constraint.performance",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "SECR",
+      "concept": "constraint.security",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "DEPR",
+      "concept": "constraint.dependency",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "ARCHR",
+      "concept": "constraint.architecture",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "NAMR",
+      "concept": "constraint.naming",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "CMPR",
+      "concept": "constraint.compatibility",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "VERR",
+      "concept": "constraint.version",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "SCPR",
+      "concept": "constraint.scope",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "constraint",
+      "token": "QLTR",
+      "concept": "constraint.quality",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "CNTN",
+      "concept": "relation.contains",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "LOC",
+      "concept": "relation.located-in",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "DEPON",
+      "concept": "relation.depends-on",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "IMPL",
+      "concept": "relation.implements",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "SAT",
+      "concept": "relation.satisfies",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "VRFY",
+      "concept": "relation.verifies",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "TESTS",
+      "concept": "relation.tests",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "DOCS",
+      "concept": "relation.documents",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "PROD",
+      "concept": "relation.produces",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "CONS",
+      "concept": "relation.consumes",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "REFS",
+      "concept": "relation.references",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "FROM",
+      "concept": "relation.derived-from",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "REPL",
+      "concept": "relation.replaces",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "CNFL",
+      "concept": "relation.conflicts-with",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "ASGN",
+      "concept": "relation.assigned-to",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "CHG",
+      "concept": "relation.changes",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "ADDR",
+      "concept": "relation.addresses",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "OWNS",
+      "concept": "relation.owns",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "EXEC",
+      "concept": "relation.executes",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "relation",
+      "token": "BLKBY",
+      "concept": "relation.blocked-by",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "AGNT",
+      "concept": "meta.agent",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "CAP",
+      "concept": "meta.capability",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "ROLE",
+      "concept": "meta.role",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "MSG",
+      "concept": "meta.message",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "RSRC",
+      "concept": "meta.resource",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "INBX",
+      "concept": "meta.inbox",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    },
+    {
+      "category": "subject",
+      "token": "OUTB",
+      "concept": "meta.outbox",
+      "introduced": "LEX.v1",
+      "lifecycle": "active"
+    }
+  ]
+}

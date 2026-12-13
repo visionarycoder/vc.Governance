@@ -1,0 +1,114 @@
+[
+  {
+    "id": "constraint.token-limit",
+    "name": "TokenLimit",
+    "description": "Limit the number of tokens used.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "unsigned-integer"
+  },
+  {
+    "id": "constraint.style-guide",
+    "name": "StyleGuide",
+    "description": "Apply the referenced style guide.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.language",
+    "name": "Language",
+    "description": "Use the designated language.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.framework",
+    "name": "Framework",
+    "description": "Use the designated software framework.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.pattern",
+    "name": "PatternConstraint",
+    "description": "Conform to the referenced design pattern.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.performance",
+    "name": "PerformanceBudget",
+    "description": "Stay within the specified performance budget.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.security",
+    "name": "SecurityRule",
+    "description": "Apply the referenced security rule.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.dependency",
+    "name": "DependencyRule",
+    "description": "Apply the referenced dependency rule.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.architecture",
+    "name": "ArchitectureRule",
+    "description": "Apply the referenced architecture rule.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.naming",
+    "name": "NamingRule",
+    "description": "Apply the referenced naming rule.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.compatibility",
+    "name": "CompatibilityRule",
+    "description": "Comply with the required compatibility condition.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.version",
+    "name": "VersionRule",
+    "description": "Comply with the required version condition.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.scope",
+    "name": "ScopeRule",
+    "description": "Stay within the approved scope.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  },
+  {
+    "id": "constraint.quality",
+    "name": "QualityRule",
+    "description": "Meet the referenced quality requirement.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "valueKind": "registered-value"
+  }
+]

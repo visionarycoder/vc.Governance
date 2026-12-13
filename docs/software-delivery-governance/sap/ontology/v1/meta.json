@@ -1,0 +1,51 @@
+[
+  {
+    "id": "meta.agent",
+    "name": "Agent",
+    "description": "Addressable participant in agent communication.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.capability",
+    "name": "Capability",
+    "description": "Named ability a participant may support.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.role",
+    "name": "Role",
+    "description": "Defined participation responsibility.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.message",
+    "name": "Message",
+    "description": "Individual protocol communication.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.resource",
+    "name": "Resource",
+    "description": "Addressable supporting resource.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.inbox",
+    "name": "Inbox",
+    "description": "Inbound communication collection.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "meta.outbox",
+    "name": "Outbox",
+    "description": "Outbound communication collection.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  }
+]

@@ -1,0 +1,355 @@
+[
+  {
+    "id": "relation.contains",
+    "name": "Contains",
+    "description": "Structural containment.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "contains",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "subject"
+    ],
+    "target": [
+      "subject"
+    ]
+  },
+  {
+    "id": "relation.located-in",
+    "name": "LocatedIn",
+    "description": "Physical/resource representation or location.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "is located in",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "artifact"
+    ],
+    "target": [
+      "artifact.source-file",
+      "meta.resource",
+      "artifact.repository"
+    ]
+  },
+  {
+    "id": "relation.depends-on",
+    "name": "DependsOn",
+    "description": "Source directly depends on target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "depends on",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "task-or-artifact"
+    ],
+    "target": [
+      "task-or-artifact"
+    ]
+  },
+  {
+    "id": "relation.implements",
+    "name": "Implements",
+    "description": "Source realizes target interface/contract.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "implements",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "artifact.component",
+      "artifact.class",
+      "artifact.module",
+      "artifact.method"
+    ],
+    "target": [
+      "artifact.interface",
+      "artifact.interface-type",
+      "artifact.contract"
+    ]
+  },
+  {
+    "id": "relation.satisfies",
+    "name": "Satisfies",
+    "description": "Source satisfies target requirement.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "satisfies",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work",
+      "artifact"
+    ],
+    "target": [
+      "work.requirement",
+      "work.acceptance-criteria",
+      "work.user-story",
+      "work.specification"
+    ]
+  },
+  {
+    "id": "relation.verifies",
+    "name": "Verifies",
+    "description": "Source provides verification evidence for target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "verifies",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work",
+      "artifact"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.tests",
+    "name": "Tests",
+    "description": "Source tests target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "tests",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "artifact.test-case",
+      "artifact.test-suite",
+      "artifact.test-project"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.documents",
+    "name": "Documents",
+    "description": "Source documents target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "documents",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "artifact.document",
+      "artifact.doc-page",
+      "artifact.diagram",
+      "artifact.comment"
+    ],
+    "target": [
+      "subject"
+    ]
+  },
+  {
+    "id": "relation.produces",
+    "name": "Produces",
+    "description": "Source produces target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "produces",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work.task",
+      "work.attempt",
+      "work.workflow"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.consumes",
+    "name": "Consumes",
+    "description": "Source consumes target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "consumes",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work.task",
+      "work.attempt",
+      "work.workflow"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.references",
+    "name": "References",
+    "description": "Generic reference.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "references",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "subject"
+    ],
+    "target": [
+      "subject"
+    ]
+  },
+  {
+    "id": "relation.derived-from",
+    "name": "DerivedFrom",
+    "description": "Provenance derivation.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "derives from",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work",
+      "artifact"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.replaces",
+    "name": "Replaces",
+    "description": "Source supersedes target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "replaces",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work",
+      "artifact"
+    ],
+    "target": [
+      "work",
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.conflicts-with",
+    "name": "ConflictsWith",
+    "description": "Source conflicts with target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "conflicts with",
+    "direction": "symmetric",
+    "inferDirectTransitivity": false,
+    "source": [
+      "subject"
+    ],
+    "target": [
+      "subject"
+    ]
+  },
+  {
+    "id": "relation.assigned-to",
+    "name": "AssignedTo",
+    "description": "Work routed/assigned to target agent.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "is assigned to",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work.task"
+    ],
+    "target": [
+      "meta.agent"
+    ]
+  },
+  {
+    "id": "relation.changes",
+    "name": "Changes",
+    "description": "ChangeSet affects target artifact.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "changes",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "artifact.change-set"
+    ],
+    "target": [
+      "artifact"
+    ]
+  },
+  {
+    "id": "relation.addresses",
+    "name": "Addresses",
+    "description": "Work or artifact addresses another work concern.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "addresses",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work",
+      "artifact"
+    ],
+    "target": [
+      "work"
+    ]
+  },
+  {
+    "id": "relation.owns",
+    "name": "Owns",
+    "description": "Source remains accountable owner.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "owns",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "meta.agent"
+    ],
+    "target": [
+      "work.task"
+    ]
+  },
+  {
+    "id": "relation.executes",
+    "name": "Executes",
+    "description": "Agent performs current execution.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "executes",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "meta.agent"
+    ],
+    "target": [
+      "work.task",
+      "work.attempt"
+    ]
+  },
+  {
+    "id": "relation.blocked-by",
+    "name": "BlockedBy",
+    "description": "Work cannot continue because of target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "phrase": "is blocked by",
+    "direction": "directed",
+    "inferDirectTransitivity": false,
+    "source": [
+      "work.task",
+      "work.attempt",
+      "work.workflow"
+    ],
+    "target": [
+      "subject"
+    ]
+  }
+]

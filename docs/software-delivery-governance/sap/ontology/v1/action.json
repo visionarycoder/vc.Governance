@@ -1,0 +1,226 @@
+[
+  {
+    "id": "action.generate",
+    "name": "Generate",
+    "description": "Produce an artifact from inputs.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.create",
+    "name": "Create",
+    "description": "Establish a new artifact or work item.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.draft",
+    "name": "Draft",
+    "description": "Produce a preliminary version.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.expand",
+    "name": "Expand",
+    "description": "Elaborate a target with additional detail.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.modify",
+    "name": "Modify",
+    "description": "Change an existing target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.refine",
+    "name": "Refine",
+    "description": "Improve precision or quality within the current purpose.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.transform",
+    "name": "Transform",
+    "description": "Convert an artifact using a defined transformation.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.refactor",
+    "name": "Refactor",
+    "description": "Restructure an implementation while preserving its required behavior.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.optimize",
+    "name": "Optimize",
+    "description": "Improve a specified performance or resource objective.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.simplify",
+    "name": "Simplify",
+    "description": "Reduce complexity within the required behavior.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.rename",
+    "name": "Rename",
+    "description": "Change the name of a target while preserving its identity.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.move",
+    "name": "Move",
+    "description": "Change the containment or placement of a target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.delete",
+    "name": "Delete",
+    "description": "Remove the target under the applicable authority.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.validate",
+    "name": "Validate",
+    "description": "Check conformance to specified rules or criteria.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.verify",
+    "name": "Verify",
+    "description": "Establish whether a claim is supported by evidence.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.inspect",
+    "name": "Inspect",
+    "description": "Examine the target and gather observations.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.analyze",
+    "name": "Analyze",
+    "description": "Assess the target systematically to derive findings.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.compare",
+    "name": "Compare",
+    "description": "Identify similarities and differences between subjects.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 2
+  },
+  {
+    "id": "action.detect-error",
+    "name": "DetectError",
+    "description": "Identify an error condition in the target.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.summarize",
+    "name": "Summarize",
+    "description": "Condense the target's significant information.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.explain",
+    "name": "Explain",
+    "description": "Describe the target's meaning or rationale.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.link",
+    "name": "Link",
+    "description": "Establish a traceable reference or association.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.fix",
+    "name": "Fix",
+    "description": "Correct a recorded problem.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.rollback",
+    "name": "Rollback",
+    "description": "Restore a prior approved state or revision.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.build",
+    "name": "Build",
+    "description": "Produce a build artifact from source and declared inputs.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.test",
+    "name": "Test",
+    "description": "Exercise behavior and capture the observed result.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.publish",
+    "name": "Publish",
+    "description": "Make an approved artifact available at a designated destination.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  },
+  {
+    "id": "action.merge",
+    "name": "Merge",
+    "description": "Combine approved source changes.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active",
+    "operands": 1
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "task": {
+    "initial": "state.pending",
+    "terminal": [
+      "state.complete",
+      "state.error",
+      "state.canceled"
+    ],
+    "transitions": {
+      "state.pending": [
+        "state.ready",
+        "state.canceled"
+      ],
+      "state.ready": [
+        "state.active",
+        "state.canceled"
+      ],
+      "state.active": [
+        "state.complete",
+        "state.blocked",
+        "state.error",
+        "state.canceled"
+      ],
+      "state.blocked": [
+        "state.ready",
+        "state.canceled"
+      ]
+    }
+  },
+  "attempt": {
+    "initial": "state.pending",
+    "terminal": [
+      "state.complete",
+      "state.error",
+      "state.canceled"
+    ],
+    "transitions": {
+      "state.pending": [
+        "state.active"
+      ],
+      "state.active": [
+        "state.complete",
+        "state.blocked",
+        "state.error",
+        "state.canceled"
+      ],
+      "state.blocked": [
+        "state.active",
+        "state.canceled"
+      ]
+    }
+  }
+}

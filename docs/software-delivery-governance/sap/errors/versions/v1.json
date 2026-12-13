@@ -1,0 +1,194 @@
+{
+  "id": "ERR.v1",
+  "ranges": {
+    "1": "syntax",
+    "2": "compatibility",
+    "3": "vocabulary",
+    "4": "artifact-addressing",
+    "5": "workflow",
+    "6": "capability",
+    "7": "policy"
+  },
+  "entries": [
+    {
+      "code": "E100",
+      "name": "MalformedMessage",
+      "description": "Input cannot be parsed as SAP."
+    },
+    {
+      "code": "E101",
+      "name": "UnexpectedToken",
+      "description": "Token illegal at current grammar position."
+    },
+    {
+      "code": "E102",
+      "name": "InvalidValue",
+      "description": "Value is syntactically invalid."
+    },
+    {
+      "code": "E103",
+      "name": "InvalidIdentifier",
+      "description": "Identifier is invalid."
+    },
+    {
+      "code": "E104",
+      "name": "InvalidEnvelope",
+      "description": "Agent addressing envelope is invalid."
+    },
+    {
+      "code": "E200",
+      "name": "UnsupportedProtocol",
+      "description": "Protocol version unsupported."
+    },
+    {
+      "code": "E201",
+      "name": "NegotiationFailed",
+      "description": "No compatible requested protocol."
+    },
+    {
+      "code": "E202",
+      "name": "UnsupportedOntology",
+      "description": "Required ontology unsupported."
+    },
+    {
+      "code": "E203",
+      "name": "UnsupportedLexicon",
+      "description": "Required lexicon unsupported."
+    },
+    {
+      "code": "E300",
+      "name": "UnknownSymbol",
+      "description": "Symbol cannot be resolved."
+    },
+    {
+      "code": "E301",
+      "name": "InvalidConceptCategory",
+      "description": "Concept illegal in current grammatical position."
+    },
+    {
+      "code": "E302",
+      "name": "DeprecatedSymbol",
+      "description": "Deprecated symbol prohibited by active policy."
+    },
+    {
+      "code": "E303",
+      "name": "InvalidRelation",
+      "description": "Relation invalid for source/target combination."
+    },
+    {
+      "code": "E304",
+      "name": "InvalidConstraint",
+      "description": "Constraint definition/value is invalid."
+    },
+    {
+      "code": "E400",
+      "name": "ArtifactNotFound",
+      "description": "Reference cannot be resolved."
+    },
+    {
+      "code": "E401",
+      "name": "AmbiguousReference",
+      "description": "Reference resolves to multiple artifacts."
+    },
+    {
+      "code": "E402",
+      "name": "InvalidContainment",
+      "description": "Address contains invalid containment."
+    },
+    {
+      "code": "E403",
+      "name": "ContainmentCycle",
+      "description": "Containment would create a cycle."
+    },
+    {
+      "code": "E404",
+      "name": "MultipleContainers",
+      "description": "Artifact would have multiple canonical parents."
+    },
+    {
+      "code": "E405",
+      "name": "InvalidArtifactSpace",
+      "description": "ArtifactSpace is invalid/unavailable."
+    },
+    {
+      "code": "E500",
+      "name": "InvalidTask",
+      "description": "Task definition is invalid."
+    },
+    {
+      "code": "E501",
+      "name": "InvalidStateTransition",
+      "description": "Requested transition is illegal."
+    },
+    {
+      "code": "E502",
+      "name": "DependencyCycle",
+      "description": "Task dependency graph contains a cycle."
+    },
+    {
+      "code": "E503",
+      "name": "PrerequisiteIncomplete",
+      "description": "Task cannot become Ready."
+    },
+    {
+      "code": "E504",
+      "name": "ActiveAttemptExists",
+      "description": "Another Attempt for the Task is already active."
+    },
+    {
+      "code": "E505",
+      "name": "InvalidAttempt",
+      "description": "Attempt definition invalid."
+    },
+    {
+      "code": "E506",
+      "name": "TerminalAttemptMutation",
+      "description": "Attempt history is immutable."
+    },
+    {
+      "code": "E507",
+      "name": "BlockedTask",
+      "description": "Requested execution cannot proceed while blocked."
+    },
+    {
+      "code": "E600",
+      "name": "UnknownAgent",
+      "description": "Agent address cannot be resolved."
+    },
+    {
+      "code": "E601",
+      "name": "UnsupportedAction",
+      "description": "Recipient cannot perform requested action."
+    },
+    {
+      "code": "E602",
+      "name": "UnsupportedArtifact",
+      "description": "Recipient cannot process artifact type."
+    },
+    {
+      "code": "E603",
+      "name": "RoutingFailure",
+      "description": "Message cannot be routed to recipient."
+    },
+    {
+      "code": "E700",
+      "name": "ConstraintViolation",
+      "description": "Required constraint cannot be satisfied."
+    },
+    {
+      "code": "E701",
+      "name": "ActionNotAuthorized",
+      "description": "External policy denies requested action."
+    },
+    {
+      "code": "E702",
+      "name": "ApprovalRequired",
+      "description": "External policy requires approval."
+    },
+    {
+      "code": "E703",
+      "name": "ScopeViolation",
+      "description": "Operation exceeds authorized scope."
+    }
+  ]
+}

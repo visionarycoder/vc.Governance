@@ -17,6 +17,8 @@ jobs:
           ./tools/Test-CSharpLayoutFixtures.ps1
       - name: Check governance rules and references
         run: python3 tools/check_instructions.py
+      - name: Check SAP registries and wire fixtures
+        run: python3 tools/check_sap.py
   validate:
     needs: instructions
     runs-on: ubuntu-latest

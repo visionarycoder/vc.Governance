@@ -1,0 +1,18 @@
+{
+  "id": "SAP.v1",
+  "grammar": "../../grammar/versions/v1.ebnf",
+  "ontology": "../../ontology/versions/v1.json",
+  "lexicon": "../../lexicon/versions/v1.json",
+  "errors": "../../errors/versions/v1.json",
+  "encoding": "UTF-8",
+  "lexicalTerminals": ["UPPER", "LOWER", "QUOTE", "BACKSLASH", "STRING-CHAR"],
+  "taskReferenceConcept": "work.task",
+  "bindings": {
+    "SUBJECT": "subject",
+    "ACTION": "action",
+    "STATE": "state",
+    "RELATION": "relation",
+    "CONSTRAINT-TOKEN": "constraint",
+    "ERROR-CODE": "error-registry"
+  }
+}

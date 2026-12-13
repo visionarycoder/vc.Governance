@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.7.0
-last_updated: 2026-12-04
+version: 2.7.1
+last_updated: 2026-12-13
 ---
 
 # Software Delivery Governance
@@ -63,6 +63,8 @@ Start with [instruction precedence and decision ownership](authority/ownership.m
 - [Surface Area and corrective work](artifacts/surface-area.md)
 
 ## Work and Messaging
+
+- [Symbolic Agent Protocol](sap/README.md)
 - work-items
 - work-lifecycle
 - work-acceptance

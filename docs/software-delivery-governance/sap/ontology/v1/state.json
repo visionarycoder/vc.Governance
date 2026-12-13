@@ -1,0 +1,86 @@
+[
+  {
+    "id": "state.draft",
+    "name": "Draft",
+    "description": "Existing but not final.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.pending",
+    "name": "Pending",
+    "description": "Waiting for prerequisites or processing.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.ready",
+    "name": "Ready",
+    "description": "Prerequisites satisfied and eligible to execute.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.active",
+    "name": "Active",
+    "description": "Execution is active.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.complete",
+    "name": "Complete",
+    "description": "Required work completed.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.final",
+    "name": "Final",
+    "description": "Declared final artifact state.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.warning",
+    "name": "Warning",
+    "description": "Non-fatal warning condition.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.error",
+    "name": "Error",
+    "description": "Error condition.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.blocked",
+    "name": "Blocked",
+    "description": "Work may resume after a blocker is resolved.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.canceled",
+    "name": "Canceled",
+    "description": "Work intentionally terminated.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.deprecated",
+    "name": "Deprecated",
+    "description": "Recognized but superseded.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  },
+  {
+    "id": "state.delta",
+    "name": "Delta",
+    "description": "Change relative to another state.",
+    "introduced": "ONT.Software.v1",
+    "lifecycle": "active"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "id": "ONT.Software.v1",
+  "concepts": [
+    "../v1/work.json",
+    "../v1/artifact.json",
+    "../v1/action.json",
+    "../v1/state.json",
+    "../v1/constraint.json",
+    "../v1/relation.json",
+    "../v1/meta.json"
+  ],
+  "containment": "../v1/containment.json",
+  "workflow": "../v1/workflow.json",
+  "selectors": {
+    "subject": [
+      "work",
+      "artifact",
+      "meta"
+    ],
+    "task-or-artifact": [
+      "work.task",
+      "artifact"
+    ]
+  }
+}
