@@ -1,0 +1,7 @@
+{
+  "role": "agent/dev/orders",
+  "skills": [
+    "writing-plans",
+    "vbd-coding"
+  ]
+}

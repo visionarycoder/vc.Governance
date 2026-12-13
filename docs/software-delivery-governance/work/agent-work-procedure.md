@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.8.3
-last_updated: 2026-12-05
+version: 1.8.4
+last_updated: 2026-12-13
 ---
 
 # Agent Work Procedure
@@ -32,7 +32,7 @@ Record the request and decision durably before applying an effect. Capture the r
 
 ## Define and assign
 
-Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent address, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and logical record addresses or bounded file paths. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve the [registry](../authority/ownership.md#suite-registry), PO priority, security impact, deployment impact and overlapping assignments before granting write access. Identify applicable reviews and record reasons for exclusions. Escalate unclear ownership directly to the CEO.
+Before assignment, the PM records the work item and Change Set addresses, purpose, assigned agent address, authoritative inputs and starting revisions, acceptance criteria, and required reviewers with their decision responsibilities. Record every Agentic skill the work invokes from the [role-skill capability map](../authority/role-skill-capabilities.md), which denies any citation outside the role's allow-list. Distinguish artifacts the worker may read, artifacts for which it may propose changes, and artifacts it may modify. For modifications, record the allowed operations and logical record addresses or bounded file paths. Include permitted creations, deletions, rename destinations, and external actions where applicable. Resolve the [registry](../authority/ownership.md#suite-registry), PO priority, security impact, deployment impact and overlapping assignments before granting write access. Identify applicable reviews and record reasons for exclusions. Escalate unclear ownership directly to the CEO.
 
 At dispatch, issue a fresh execution identifier for this assignment. The harness binds the suite, [persistent agent address](../infrastructure/agent-identity-and-persistence.md), activation ID, runtime identity, parent, execution identifier and effective permissions using its own dispatch records. A subagent inherits at most the delegated scope and returns proposed work to its parent. Record everyone who produced or modified a deliverable, including subagents. The harness attributes actions from the executing session. An identity field supplied by the worker alone is insufficient evidence.
 

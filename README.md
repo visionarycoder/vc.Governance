@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 0.5.0
+version: 0.6.0
 last_updated: 2026-12-13
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-13
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 0.5.0** (see [VERSION.md](VERSION.md))
+**Current version: 0.6.0** (see [VERSION.md](VERSION.md))
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
 
@@ -48,12 +48,12 @@ Codex, Claude Code, and Gemini CLI startup hooks direct agents to the same [.age
 | Path | Contents |
 |------|----------|
 | `docs/` | **All Markdown describing the governance framework lives here**, split into the folders below. |
-| `docs/software-delivery-governance/` | The governance model: `principles`, `roles` (including the Enterprise Architect technology-stack authority), `authority` (ownership, escalation, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
+| `docs/software-delivery-governance/` | The governance model: `principles`, `roles` (including the Enterprise Architect technology-stack authority), `authority` (ownership, escalation, role-skill capabilities, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
 | `docs/design/architecture/enterprise-technology-requirements.md` | Enterprise technology baseline and stack-selection guidance owned by the EA. |
 | `docs/the-method/templates/decision-records/technology-decision.md` | EA-owned technology decision record, separate from SA architecture decisions. |
 | `docs/the-method/` | The project-design method: ontology, requirements analysis, decomposition, composition, detailed design, design validation, activities and dependencies, project network, effort estimation, scheduling and risk, and the governance specification. |
 | `docs/implementation-standards/` | Engineering standards: `architecture`, `code-quality`, `data-and-security`, `framework-guidance`, `verification-and-delivery`, review `checklists`, and `templates`. Entry point: `implementation-standards.md`. |
-| `templates/` | `decision-records/` (decision record template) and `agent-context/` (durable agent context shapes) and `logical-software-integrity/` (an executable LSI manifest example). |
+| `templates/` | `decision-records/` (decision record template) and `agent-context/` (durable agent context shapes) and `logical-software-integrity/` (an executable LSI manifest example) and `authority/` (the role-skill capability map and a dispatched work item example). |
 | `scripts/` | Helper scripts, e.g. `new-record.sh`, which scaffolds a record from the template. |
 | `vc.Governance.slnx` | Visual Studio solution: opens both tools plus the key docs, scripts and templates as solution items. |
 | `tools/` | .NET console tools (`governance-validator`, `link-checker`) aggregated by `GovernanceTools.slnx`; see [tools/TOOLS.md](tools/TOOLS.md). |

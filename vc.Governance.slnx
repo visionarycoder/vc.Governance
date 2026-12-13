@@ -44,6 +44,8 @@
   </Folder>
   <Folder Name="/templates/">
     <File Path="templates/decision-records/template.md" />
+    <File Path="templates/authority/role-skill-map.json" />
+    <File Path="templates/authority/work-item.example.json" />
     <File Path="templates/agent-context/README.md" />
     <File Path="templates/agent-context/manifest.json" />
     <File Path="templates/agent-context/event.jsonl" />
@@ -59,7 +61,10 @@
     <File Path="tools/Test-CSharpLayout.ps1" />
     <File Path="tools/Test-CSharpLayoutFixtures.ps1" />
     <File Path="tools/check_instructions.py" />
+    <File Path="tools/check_role_skills.py" />
+    <File Path="tools/check_suite_rules.py" />
     <File Path="tools/governance-validator/IntegrityManifestValidator.cs" />
+    <File Path="tools/governance-validator/CapabilityCheck.cs" />
     <File Path="tools/governance-validator/tests/Program.cs" />
     <File Path="tools/global.json" />
   </Folder>
