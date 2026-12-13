@@ -17,6 +17,10 @@ jobs:
           ./tools/Test-CSharpLayoutFixtures.ps1
       - name: Check governance rules and references
         run: python3 tools/check_instructions.py
+      - name: Check role-skill capability map and suite rules
+        run: |
+          python3 tools/check_role_skills.py
+          python3 tools/check_suite_rules.py --suite templates/project-delivery
   validate:
     needs: instructions
     runs-on: ubuntu-latest
@@ -57,6 +61,7 @@ jobs:
           dotnet tool run vc-governance-validator -- "$GITHUB_WORKSPACE"
           dotnet tool run vc-governance-validator -- --integrity "$GITHUB_WORKSPACE/templates/logical-software-integrity/change-set.lsi.json"
           dotnet tool run vc-governance-validator -- --delivery closed "$GITHUB_WORKSPACE/templates/project-delivery/scope.json" "$GITHUB_WORKSPACE/templates/project-delivery/delivery.json"
+          dotnet tool run vc-governance-validator -- --capability "$GITHUB_WORKSPACE/templates/authority/work-item.example.json" --map "$GITHUB_WORKSPACE/templates/authority/role-skill-map.json"
       - name: Run link health check
         run: dotnet run --project tools/link-checker/LinkChecker.csproj -- .
       - name: Upload verified Governance Validator tool

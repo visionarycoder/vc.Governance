@@ -83,6 +83,7 @@ internal static class Program
         failures += ProjectDeliveryTests.Run();
         failures += WorkLifecycleTests.Run();
         failures += WaiverTests.Run();
+        failures += CapabilityTests.Run();
         return failures == 0 ? 0 : 1;
     }
 

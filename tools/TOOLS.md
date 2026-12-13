@@ -2,8 +2,8 @@
 title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
-version: 1.8.2
-last_updated: 2026-12-08
+version: 1.9.0
+last_updated: 2026-12-13
 ---
 
 # Governance Tools Repository
@@ -18,6 +18,7 @@ This repository contains the command‑line tools used by the **vc.Governance** 
 |------|---------|----------------|
 | Governance validator | `governance-validator/GovernanceValidator.csproj` | Every `*.md` file (recursive, including `README.md`, `docs/`, `.agents/`) starts with a YAML front‑matter block containing `title`, `address`, `owner`, `version`, and `last_updated`. Also checks that every `*.json` and `*.jsonl` file under a `templates/` folder is well‑formed JSON (each line, for JSONL). The LSI command validates its required fields and cross-field integrity rules. |
 | LSI manifest validation | `governance-validator/GovernanceValidator.csproj -- --integrity <manifest.json>` | Checks bidirectional requirement links, independent verification, exact revision/hash evidence, syndrome state, correction bounds, and checkpoint freshness. |
+| Role-skill capability | `governance-validator/GovernanceValidator.csproj -- --capability <work-item.json> --map <role-skill-map.json>` | Resolves the work item's role to a role kind and fails when a cited skill is outside the role's baseline-plus-grants allow-list in the capability map. |
 | Link checker | `link-checker/LinkChecker.csproj` | Every double‑bracket wikilink resolves to a Markdown file with that name (file name without `.md`, any folder). Regular `[text](path)` links are not checked. |
 
 Both tools accept a root folder to scan, defaulting to the current directory.
@@ -63,6 +64,7 @@ the consuming project's files.
 dotnet tool run vc-governance-validator -- .
 dotnet tool run vc-governance-validator -- --integrity path/to/change-set.lsi.json
 dotnet tool run vc-governance-validator -- --delivery closed path/to/scope.json path/to/delivery.json
+dotnet tool run vc-governance-validator -- --capability path/to/work-item.json --map templates/authority/role-skill-map.json
 ```
 
 The installed command validates the same records as the source build. Protected
@@ -124,6 +126,18 @@ dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --
 Pass the suite root as the final argument when the protected scope file is stored outside the suite. With no root argument, resolve artifacts relative to the scope file directory. Use unique object keys and stable IDs. Application and feature IDs exclude slashes. References use `address@positiveRevision` and resolve to immutable suite records. The protected harness authenticates the PO approval and Scribe publication for each artifact. A reference may identify a frozen inventory of multiple builds or interactions. The candidate identifies the exact build set across applications. Record scenario receipts separately even when a single test run produces them. Use a new approved scope digest when discovery expands the launch inventory. Archive the earlier record and reconcile retained evidence against the new baseline.
 
 Exit 0 means the supplied structure passed. Exit 1 indicates a failed check and exit 2 indicates incorrect argument count. The examples contain illustrative references. The consuming harness must independently retrieve the authorized scope, verify decisions, identities, candidate digests, receipts and holds against their sources, and enforce [LSI](../docs/software-delivery-governance/validation/logical-software-integrity.md). Never let a producer select a weaker gate or supply its own authoritative inventory. Check proposed decisions before the Scribe commits the transition and verify the resulting receipt before enabling dependent work. Reconcile uncertain writes before retry.
+
+## Role-skill capability
+
+The [role-skill capability map](../templates/authority/role-skill-map.json) is the authoritative allow-list of Agentic skills each role may invoke, documented in [role-skill-capabilities.md](../docs/software-delivery-governance/authority/role-skill-capabilities.md). A dispatched work item cites its role address and every skill the work invokes, in the shape of the [work-item example](../templates/authority/work-item.example.json). The map denies by default: a role may invoke the baseline skills plus its granted skills, and every other skill is denied.
+
+```bash
+dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- --capability templates/authority/work-item.example.json --map templates/authority/role-skill-map.json
+```
+
+Exit 0 means every cited skill is allowed. Exit 1 names the first citation outside the allow-list. Exit 2 means incorrect argument count.
+
+`tools/check_role_skills.py` keeps the map consistent with the role documents and the Agentic skill catalog; it runs in CI and skips the catalog-existence pass when the Agentic checkout is absent (pass `--catalog` to enforce it). `tools/check_suite_rules.py --suite <suite-root>` applies the mechanically decidable suite-side rules — published PO-owned ontology, `vc.Ifx` references for `src/ifx/` projects, Access store ownership — to a consuming suite.
 
 ## When to run them
 

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "baseline": [
+    "prepare-task-handoff",
+    "skill-selection",
+    "verification-before-completion"
+  ],
+  "roles": {
+    "aa": [
+      "adr",
+      "vbd-boundary-contract-mapping",
+      "vbd-dto-authoring",
+      "vbd-method",
+      "vbd-service-contracts"
+    ],
+    "ceo": [],
+    "dev": [
+      "dry-principles",
+      "executing-plans",
+      "systematic-debugging",
+      "token-efficient-implementation",
+      "vbd-access-components",
+      "vbd-coding",
+      "vbd-engine-components",
+      "vbd-manager-components",
+      "writing-plans"
+    ],
+    "devops-architect": [
+      "authoring-github-workflows",
+      "devops-pipeline-harness",
+      "incident-response",
+      "writing-plans"
+    ],
+    "devops-developer": [
+      "authoring-github-workflows",
+      "executing-plans"
+    ],
+    "ea": [
+      "adr",
+      "code-review",
+      "technology-selection"
+    ],
+    "governance-auditor": [
+      "delivery-validation",
+      "repo-reconciliation",
+      "track-findings"
+    ],
+    "po": [
+      "domain-modeling",
+      "gather-business-context",
+      "product-business-analysis",
+      "requirements-completeness",
+      "ui-acceptance-testing",
+      "vbd-project-ontology",
+      "vbd-use-case-reconstruction"
+    ],
+    "pm": [
+      "dispatching-parallel-agents",
+      "subagent-orchestration",
+      "to-tickets"
+    ],
+    "scribe": [
+      "documentation-authoring",
+      "documentation-governance",
+      "documentation-link-repair",
+      "documentation-maintenance",
+      "solution-markdown-sync"
+    ],
+    "security-architect": [
+      "deep-security-scan",
+      "propose-security-hardening",
+      "security-diff-scan",
+      "security-scan",
+      "threat-model"
+    ],
+    "sa": [
+      "adr",
+      "vbd-advanced-design",
+      "vbd-boundary-design",
+      "vbd-change-simulation",
+      "vbd-design-validation",
+      "vbd-method",
+      "vbd-system-design"
+    ],
+    "ta": [
+      "assertion-quality",
+      "create-test-baseline",
+      "test-strategy-design"
+    ],
+    "test-dev": [
+      "chaos-resilience-testing",
+      "code-testing-agent",
+      "integration-testing",
+      "test-infrastructure-harness",
+      "writing-plans"
+    ]
+  }
+}
