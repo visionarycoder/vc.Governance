@@ -4,8 +4,8 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.2.4
-last_updated: 2026-12-08
+version: 1.3.0
+last_updated: 2026-12-13
 ---
 
 # Framework adoption and upgrade
@@ -73,3 +73,13 @@ A request to restart development starts a scoped change under the existing launc
 Before removing or replacing artifacts, the PM resolves each owner through the [ownership registry](../authority/ownership.md#suite-registry) and records the applicable approvals against the exact reset plan, scope and artifact revisions. Obtain explicit removal or replacement approval from the responsible AA for application code and the TA for test assets, along with applicable SA conformance review and CEO decisions on reserved scope or changes to authority.
 
 Revoke affected executions and invalidate their dependent approvals, checkpoints and verification evidence. Carry out the reset through assigned work under the existing gates for its scope. Reapprove affected designs and plans and verify publication prerequisites before issuing fresh dependent assignments. If the reset changes the qualified baseline, invalidate its readiness, run the [complete qualification](../validation/integration-requirements.md#qualification-evidence) against the changed baseline and record fresh readiness before dispatching work against it.
+
+## Authorized dis-adoption
+
+Dis-adoption ends framework consumption for a suite. It requires explicit CEO direction and is the lifecycle counterpart to initialization: the scaffold is removed, the suite and its evidence remain. The PM pauses affected dispatch, reconciles pending writes and publication effects, and confirms the deployment host is stopped with no in-flight assignments before any removal.
+
+1. Record an authorized dis-adoption decision outside the suite that binds the suite identity, the exact framework revision that will execute the removal and a decision reference. The framework tool verifies the binding and refuses a missing, internal or mismatched decision. A forced override of the host-state check requires a recorded operator decision.
+2. Execute the removal with the framework uninstall command and the recorded decision file. The command archives every removed byte set with its digests and the decision reference under `docs/plan/uninstall/<revision>` before deleting anything. Reconcile a conflicting archive before continuing; never overwrite recorded history.
+3. Preserve all suite-owned content and delivery evidence: source, tests, requirements, the intake index, designs, architecture decisions, grants history, journal, receipts and prior archives. Evidence outlives the scaffold.
+
+After dis-adoption the suite is uninitialized. A later initialization stages a fresh scaffold, and the normal [qualification](../validation/integration-requirements.md#qualification-evidence) and readiness gates apply before dispatch. Resolve disputed retention of runtime state through the [recovery policy](../infrastructure/agent-recovery.md#recovery-policy).

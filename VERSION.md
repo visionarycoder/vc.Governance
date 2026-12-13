@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 0.4.0
-last_updated: 2026-12-12
+version: 0.5.0
+last_updated: 2026-12-13
 ---
 
 # VERSION
 
-0.4.0
+0.5.0
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The 0.4.0 development baseline continues the governance rules, evidence schemas 
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.5.0 | 2026-12-13 | Added the authorized dis-adoption workflow to framework adoption: CEO-directed removal of the framework scaffold under a bound external decision, a confirmed-stopped host requirement, archive-before-removal recovery and the evidence-retention invariant. |
 | 0.4.0 | 2026-12-12 | Stated the stand-alone governance framework principle as invariant I-38 and added the purity enforcement check (`tools/check_purity.py` with a documented allowlist and denylist, wired into `check_instructions.py` and CI). Removed the third-party platform example and the trading example row; replaced the machine-specific example path with a placeholder. |
 | 0.3.0 | 2026-12-12 | Added the role-combination waiver provision: a CEO-granted waiver record schema, a governance doc, and a validator `--waiver` mode that relaxes only the enumerated separation-of-duties checks. The default path is unchanged. |
 | 0.2.18 | 2026-12-08 | Reset the repository and validator version to the 0.x development series. Require source-branch deletion to protect against concurrent updates. |
