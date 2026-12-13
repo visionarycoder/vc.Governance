@@ -6,8 +6,8 @@ owner: agent/pm
 status: active
 tags: [build-validation, governance, integrity]
 aliases: [implementation-gate-recommendations]
-version: 1.1.0
-last_updated: 2026-11-27
+version: 1.1.1
+last_updated: 2026-12-13
 ---
 
 # Governance Gate Guidance
@@ -16,7 +16,7 @@ Governance CI validates this repository's policy artifacts and tools. It does no
 
 ## Required checks
 
-The repository workflow builds Governance tools, runs the LSI validator tests, validates Markdown front matter and template JSON, and checks wikilinks. Each consuming repository owns its application build, test, security, and release checks.
+The repository workflow builds Governance tools, runs the LSI validator tests, validates Markdown front matter and JSON artifacts, and checks wikilinks. Each consuming repository owns its application build, test, security, and release checks.
 
 For a Change Set, use [Logical Software Integrity](software-delivery-governance/validation/logical-software-integrity.md) to bind approved inputs, implementation, independent verification, syndromes, correction bounds, and checkpoints. A consumer CI pipeline must pin the Governance version, invoke the validator for its manifest, and bind passing results to its own protected checks.
 

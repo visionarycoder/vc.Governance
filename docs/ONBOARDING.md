@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.8
-last_updated: 2026-12-08
+version: 2.18.9
+last_updated: 2026-12-13
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -30,7 +30,7 @@ If everything is OK you will see:
 ```
 Instruction checks passed for 15 transitions and 54 qualification cases.
 All markdown front‑matter validated successfully.
-All template JSON validated successfully.
+All JSON artifacts validated successfully.
 All wikilinks resolved.
 ```
 Any failures will be printed to *stderr* with the file path and problem.

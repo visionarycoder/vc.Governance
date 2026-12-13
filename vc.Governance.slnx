@@ -65,6 +65,7 @@
     <File Path="tools/check_suite_rules.py" />
     <File Path="tools/governance-validator/IntegrityManifestValidator.cs" />
     <File Path="tools/governance-validator/CapabilityCheck.cs" />
+    <File Path="tools/governance-validator/RepositoryValidator.cs" />
     <File Path="tools/governance-validator/tests/Program.cs" />
     <File Path="tools/global.json" />
   </Folder>
