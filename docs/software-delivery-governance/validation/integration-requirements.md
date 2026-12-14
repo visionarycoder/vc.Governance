@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.7.0
-last_updated: 2026-12-04
+version: 1.8.0
+last_updated: 2026-12-14
 ---
 
 # LSI Integration Requirements
@@ -20,6 +20,7 @@ last_updated: 2026-12-04
 | vc.Agentic | Supplies reusable instructions for agents to load the adopted Governance procedure, maintain trace links, report findings, stop at correction bounds, and request review. Skills direct agents to evidence held by the consuming project and guide adoption of the runtime directory, portable event records and coordinated execution. They do not provide a production runtime. |
 | Application suite and its PM harness | Host the agents and control project records across selected stores. Route Markdown, status and ownership registry writes through the suite Scribe and retain independent harness evidence. Pin the Governance revision and LSI schema per run. Bind actor, reviewer, role, run and delegation lineage to trusted dispatch records. Reconcile scope, invalidate stale checkpoints, pause and reassign work, verify reviewer independence and preserve the observed run ID, source revision, outcome and immutable evidence reference. Bind CI evidence to the authenticated verification run. |
 | vc.Ifx | Supplies reusable framework capabilities and associated executable tests. When a project uses its build/test evidence tooling, retain revision-bound artifact hashes, reproducible results and failure syndromes. Introduce shared mechanisms only when justified across consumers and keep them in their VBD-owning projects. |
+| vc.Lingua | Supplies the agent communication language (Lingua v1): the Wire profile (default agent-to-agent transmission) and the Human profile (readable rendering for human review), with the software ontology and lexicons. It defines message content representation; it does not grant authorization. |
 
 The consuming suite implements and hosts the [runtime directory](../infrastructure/durable-context-and-rehydration.md#agent-runtime-directory), authenticated coordination endpoint, protected local persistence, portable event publication and import validation. Reuse Ifx transactional revision and receipt primitives where applicable. The suite must qualify the actual host, remote clients and Git publication boundary; library samples and structurally valid event files are not deployment evidence.
 
@@ -42,6 +43,6 @@ Before normal application development, run every [onboarding exercise](../../ONB
 - Tests cover forward and reverse requirement traceability.
 - Changing a protected input without invalidating its checkpoint is rejected; invalidation pauses work until PM reassignment and verification rerun.
 - An open blocker prevents the verified gate. Correction at its attempt bound escalates and remains blocked.
-- Governance, Agentic, and Ifx retain separate ownership. This document does not authorize edits in the latter two repositories.
+- Governance, Agentic, Ifx, and Lingua retain separate ownership. This document does not authorize edits in the latter three repositories.
 
 The Governance validator checks structure and consistency. Each consuming repository must bind its evidence to its authenticated CI provider and protected required checks.
