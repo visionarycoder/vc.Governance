@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.9.1
-last_updated: 2026-12-08
+version: 1.9.2
+last_updated: 2026-12-14
 ---
 
 # Work Acceptance
@@ -18,7 +18,7 @@ Accept a [contract-only work item](../../implementation-standards/architecture/c
 
 ## Instruction consistency
 
-For every change to vc.Governance, vc.Agentic or vc.Ifx, require a successful **Instruction consistency** check for the exact candidate before acceptance, merge or publication. This includes code, configuration, generated files and documentation. Each repository maintains its own checks. The consuming suite cannot authorize changes to these repositories.
+For every change to vc.Governance, vc.Agentic, vc.Ifx or vc.Lingua, require a successful **Instruction consistency** check for the exact candidate before acceptance, merge or publication. This includes code, configuration, generated files and documentation. Each repository maintains its own checks. The consuming suite cannot authorize changes to these repositories.
 
 1. Compare the changed behavior with the owning rule and affected instructions, templates, skills and adapters. Record the reviewed paths or explain why the change has no instruction impact.
 2. Correct conflicts at the owning source and update affected consumers. Add a regression check for a repeatable contradiction. For coordinated changes, verify dependencies against the adopted revisions and record the revisions tested.

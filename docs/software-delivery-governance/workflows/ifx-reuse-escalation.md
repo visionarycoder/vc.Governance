@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [ifx-reuse-escalation]
 tags: [governance, ifx, reuse, escalation, workflow]
-version: 1.3.2
-last_updated: 2026-12-07
+version: 1.3.3
+last_updated: 2026-12-14
 ---
 
 # IFX Reuse Escalation
@@ -26,4 +26,4 @@ A Developer who discovers a potential match during planning sends the evidence t
 
 ## Scope
 
-The suite-local IFX under `src/ifx/` may consume the universal `vc.Ifx` library. Keep suite business behavior and contracts in their owning components. Suite agents have read-only access to `vc.Governance`, `vc.Agentic` and `vc.Ifx`. A suite ticket cannot authorize upstream changes. Keep separate assignments, independent acceptance and [LSI evidence](../validation/logical-software-integrity.md) throughout.
+The suite-local IFX under `src/ifx/` may consume the universal `vc.Ifx` library. Keep suite business behavior and contracts in their owning components. Suite agents have read-only access to `vc.Governance`, `vc.Agentic`, `vc.Ifx` and `vc.Lingua`. A suite ticket cannot authorize upstream changes. Keep separate assignments, independent acceptance and [LSI evidence](../validation/logical-software-integrity.md) throughout.
