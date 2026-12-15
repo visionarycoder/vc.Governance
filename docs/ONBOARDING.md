@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.9
-last_updated: 2026-12-13
+version: 2.18.10
+last_updated: 2026-12-14
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -82,7 +82,7 @@ Configure the harness to mediate and independently observe consequential actions
 
 At initialization the PM automatically opens the [ontology work package](the-method/ontology.md#initial-work-package) for the PO in parallel with requirements gathering. Register the standalone ontology path or domain paths with the suite Scribe. Reuse the package and artifacts on restart. Verify the published ontology for the approved scope before dispatching design work.
 
-Adopt the [agent runtime directory](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#agent-runtime-directory) and [multi-human coordination](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#multi-human-coordination). Configure one suite runtime root across worktrees, one authority, authenticated participants, protected Git publication and the local-only storage exclusion. For adoption of 2.16.0, pause and inventory legacy contexts, queues, receipts, event chains and record stores; preserve canonical identities and history. Publish a verified portable baseline, compare reconstructed state, reconcile in-flight effects, revoke former writers and qualify all cases before switching once to the new mapping. Do not delete the previous source until reconciliation and the CEO-approved migration are recorded. Confirm the EA decision for each record type. For new suites use local SQLite for status, Surface Area and corrective work. Register the Scribe as sole agent writer and register the Markdown views including `docs/plan/status.md`. Preserve existing stores until an approved migration. Bind the adopted Governance, Agentic and universal Ifx revisions as read-only suite inputs. Keep generated output in the consuming suite.
+Adopt the [agent runtime directory](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#agent-runtime-directory) and [multi-human coordination](software-delivery-governance/infrastructure/durable-context-and-rehydration.md#multi-human-coordination). Configure one suite runtime root across worktrees, one authority, authenticated participants, protected Git publication and the local-only storage exclusion. For adoption of 2.16.0, pause and inventory legacy contexts, queues, receipts, event chains and record stores; preserve canonical identities and history. Publish a verified portable baseline, compare reconstructed state, reconcile in-flight effects, revoke former writers and qualify all cases before switching once to the new mapping. Do not delete the previous source until reconciliation and the CEO-approved migration are recorded. Confirm the EA decision for each record type. For new suites use local SQLite for status, Surface Area and corrective work. Register the Scribe as sole agent writer and register the Markdown views including `docs/plan/status.md`. Preserve existing stores until an approved migration. Bind the adopted Governance, Agentic, universal Ifx and Lingua revisions as read-only suite inputs. Keep generated output in the consuming suite.
 
 Before each increment run the [Surface Area review](software-delivery-governance/workflows/implementation.md). When adopting 2.11.0, reconcile existing reuse decisions, open debt and plan evidence before authorizing affected work. Qualify the updated checks below.
 
