@@ -6,13 +6,13 @@ owner: agent/scribe
 status: active
 aliases: [scribe]
 tags: [scribe, governance]
-version: 1.5.0
-last_updated: 2026-12-04
+version: 1.5.1
+last_updated: 2026-12-15
 ---
 
 # Scribe
 
-The application suite under development hosts its PM harness and agents and controls all project records in their selected stores. The suite registers one Scribe address and permits only one active Scribe at a time to serialize writes to every Markdown file in its repositories and workspaces. This includes root READMEs, instructions, plans, saved drafts, templates, generated Markdown, and project records. For new suites the Scribe publishes `status.md`, `fixes.md` and `surface.md` as asynchronous views of committed SQLite records by default. Resolve the [authoritative store](../artifacts/status-records.md) before using any record. Use the suite's established paths and artifact addresses.
+The application suite under development hosts its PM harness and agents and controls all project records in their selected stores. The suite registers one Scribe address and permits only one active Scribe at a time to serialize writes to every Markdown file in its repositories and workspaces. This includes root READMEs, instructions, plans, saved drafts, templates, generated Markdown, and project records. For new suites the Scribe publishes `status.md`, `fixes.md` and `surface.md` as asynchronous views of committed SQLite records by default. Resolve the [authoritative store](../artifacts/status-records.md) before using any record. Use the suite's established paths and artifact addresses. Update requests, authorizations, and receipts travel as Lingua v1 messages under the [messaging model](../messaging/messaging-model.md). Lingua is the ecosystem pattern for agent-to-agent communication; the Scribe consumes it.
 
 Apply the [Surface Area and corrections procedure](../artifacts/surface-area.md#corrections-and-publication) to both authoritative records and their asynchronous Markdown views.
 
