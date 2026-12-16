@@ -6,8 +6,8 @@ owner: agent/pm
 status: active
 aliases: [messaging-model]
 tags: [governance, messaging-model]
-version: 1.4.0
-last_updated: 2026-12-14
+version: 1.4.1
+last_updated: 2026-12-15
 ---
 
 # Messaging Model
@@ -18,4 +18,4 @@ Messages exchange information, questions, clarifications, notifications, negotia
 
 Send to the [logical address](../infrastructure/address-resolution.md) through the [durable queue](active-message-queue.md). Apply the [message lifecycle](message-lifecycle.md) across runtime changes. Preserve the independent continuity route even when delivery agents are sleeping.
 
-Agent-to-agent message content is represented in Lingua v1, the framework communication language defined by vc.Lingua. The Wire profile is the default transmission format for agent-to-agent messages. The Human profile is the readable rendering used when a person reviews a message. Lingua records message content; it does not grant authorization.
+Agent-to-agent message content is represented in Lingua v1, the framework communication language defined by vc.Lingua. The Wire profile is the default transmission format for agent-to-agent messages. The Human profile is the readable rendering used when a person reviews a message. Lingua records message content; it does not grant authorization. Agents represent Task and Attempt states with the canonical tokens in the [Lingua state mapping](lingua-state-mapping.md).
