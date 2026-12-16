@@ -61,7 +61,12 @@ jobs:
           dotnet tool run vc-governance-validator -- "$GITHUB_WORKSPACE"
           dotnet tool run vc-governance-validator -- --integrity "$GITHUB_WORKSPACE/templates/logical-software-integrity/change-set.lsi.json"
           dotnet tool run vc-governance-validator -- --delivery closed "$GITHUB_WORKSPACE/templates/project-delivery/scope.json" "$GITHUB_WORKSPACE/templates/project-delivery/delivery.json"
-          dotnet tool run vc-governance-validator -- --capability "$GITHUB_WORKSPACE/templates/authority/work-item.example.json" --map "$GITHUB_WORKSPACE/templates/authority/role-skill-map.json"
+          cp "$GITHUB_WORKSPACE/templates/authority/work-item.example.json" work-item.json
+          cp "$GITHUB_WORKSPACE/templates/authority/role-skill-map.json" role-skill-map.json
+          dotnet tool run vc-governance-validator -- --capability work-item.json --map role-skill-map.json
+          result=0
+          dotnet tool run vc-governance-validator -- --delivery ready work-item.json work-item.json || result=$?
+          test "$result" -eq 1
       - name: Run link health check
         run: dotnet run --project tools/link-checker/LinkChecker.csproj -- .
       - name: Upload verified Governance Validator tool
