@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.8.4
-last_updated: 2026-12-13
+version: 1.8.5
+last_updated: 2026-12-15
 ---
 
 # Agent Work Procedure
@@ -41,6 +41,14 @@ At dispatch and claim, resolve the same current Assigned revision, recipient, ow
 Before In Progress, the worker confirms the exact assignment, explains the understood outcome, and acknowledges all approved preservation criteria under the active execution. Carry that confirmation receipt into the start transition. Delivery, a reply, and automated advisory output preserve their own dispositions. The journal records independent review and work completion.
 
 If the outcome, authority, or expected behavior is materially ambiguous, the worker sends a clarification to the PM and ceases consequential work. The PM records the block and obtains a decision from the designated owner. Bind that decision to the original assignment and the journal resolution before issuing a fresh assignment and execution. Repeat design and plan approvals for affected scope or inputs. Follow [authority and escalation](../authority/authority-and-escalation.md) when the owner lacks decision authority or the decision is reserved to the CEO.
+
+### Optional role modules
+
+The PM may select guidance from the suite's adopted Agentic revision. Resolve the role and any specialty from the registered assignee and approved scope. Apply the [role-skill capability map](../authority/role-skill-capabilities.md) to each skill invoked. The current grant, ownership, approved plan, prerequisites, and preservation criteria govern the work.
+
+Before approval, include the selected module IDs, SHA-256 digests of the exact guide bytes, and the guides in the assignment instructions. Include the base role guide when the specialty uses it. Record the adopted Agentic revision and the SHA-256 of the complete UTF-8 message in the assignment record. The Agentic host uses the existing `messageSha256` field for the complete message digest. Deliver the same approved instructions to manual workers and managed dispatchers. Assignments without module selection use their ordinary instructions and skill citations.
+
+At dispatch, claim, and retry, bind the exact approved instructions to the current assignment revision and worker. If a module, guide, or instruction changes, hold affected work and reconcile the assignment. Preserve the earlier message and decision. Obtain the required approvals on the revised instructions and issue a fresh execution before resumption.
 
 ## Authorize implementation
 

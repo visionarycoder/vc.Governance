@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [role-skill-capabilities]
 tags: [governance, authority, roles, skills, capabilities]
-version: 1.0.0
-last_updated: 2026-12-13
+version: 1.0.1
+last_updated: 2026-12-15
 ---
 
 # Role-Skill Capabilities
@@ -33,6 +33,8 @@ Grants are grounded in the duties recorded in the role documents and the [agent 
 ## Dispatched work items
 
 A dispatched work item cites its role and skills as a JSON record with exactly the fields `role` and `skills`. The [work-item example](../../../templates/authority/work-item.example.json) records the shape. The `skills` citation is required; a work item that invokes no skill cites an empty array. A duplicate citation or an unexpected field fails the check.
+
+Record optional role guidance in the [approved assignment message](../work/agent-work-procedure.md#optional-role-modules). Apply the existing skill allow-list and citation format to work that uses a module.
 
 ## Enforcement
 

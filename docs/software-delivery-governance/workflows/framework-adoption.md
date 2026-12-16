@@ -4,17 +4,26 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.3.0
-last_updated: 2026-12-13
+version: 1.3.1
+last_updated: 2026-12-15
 ---
 
 # Framework adoption and upgrade
 
-Use the [six initialization steps](project-delivery.md#initialize-the-suite) for both empty and existing suites. Framework commands produce candidate files and observations. The protected caller resolves the [delivery evidence](../../../tools/TOOLS.md#project-delivery) from independent sources before each transition. A command exit code, a Git merge or a generated document cannot authorize work.
+Use the [six initialization steps](project-delivery.md#initialize-the-suite) when establishing a protected runtime. For the next change to an existing project, [register the current baseline for scoped work](#register-an-existing-project-for-scoped-work). Framework commands produce candidate files and observations. The protected caller resolves the [delivery evidence](../../../tools/TOOLS.md#project-delivery) from independent sources before each transition. A command exit code, a Git merge or a generated document cannot authorize work.
 
 ## Consuming upstream Ifx
 
 When the EA approves upstream Ifx consumption, record whether the suite uses a package or a source project and how it verifies the selected artifact. For packages, record identity, version, digest, and trusted evidence tying that artifact to the approved source commit. For source references, verify the checkout and the source files used by the build match the adopted pin. Preserve the upstream identity and provenance. Do not use copied source as an untracked substitute for the approved dependency. List suite-local additions and their owning capability in Detailed Design or Surface Area. Resolve ambiguous references by identifying the exact defining project or package and approved revision.
+
+## Register an existing project for scoped work
+
+Use the current work tracker, repository, review process, and CI records for an existing project's next approved change. The authorized project lead may use role modules as guidance in its human-led delivery process. Work already subject to a protected grant continues through that grant, including manual assignments. Protected dispatch, protected writes, and Framework readiness decisions require the adopted qualified runtime and [delivery gates](project-delivery.md#dispatch-before-implementation). Reuse a current launch and qualification when their bindings still apply. To establish a protected runtime, follow [Prepare and register](#prepare-and-register).
+
+1. Record the work item, exact repository revision, approved outcome, accountable owners, permitted scope, and affected components and contracts. Link the current requirements, design, and decisions by stable reference and exact revision. Record observable behavior to preserve, verification criteria, and known failures from applicable baseline checks.
+2. Distinguish observed behavior from approved intent. Route disputed outcomes and missing domain terms to the PO. Obtain the approved standalone [ontology](../../the-method/ontology.md) for each affected business domain before dependent design or development. Route missing or conflicting design decisions to the responsible architect. Hold dependent work until the accountable owner resolves the gap.
+3. For a contained change, apply the required independent review and verification against the accepted design and contracts. When a change affects a boundary or public contract, obtain the required design approval, identify affected consumers, and verify compatibility and contract publication before dependent implementation. For data or deployment changes, apply the applicable migration, recovery, and release procedures.
+4. Record the exact accepted candidate, independent verification and preservation results, and the responsible owners' decisions. Recheck affected evidence if an input changes. Start the next assignment from the accepted revision and reuse evidence whose scope and revision bindings still apply.
 
 ## Prepare and register
 

@@ -4,13 +4,15 @@ address: governance/workflows/project-delivery
 type: governance
 owner: agent/ceo
 status: active
-version: 1.4.0
-last_updated: 2026-12-05
+version: 1.4.1
+last_updated: 2026-12-15
 ---
 
 # Project delivery from initialization to closure
 
 The PM coordinates delivery decisions and verifies each prerequisite. Use the suite's existing records and Scribe receipts. The [delivery record](../../../templates/project-delivery/delivery.json) is an index into those records. A passing [structural check](../../../tools/TOOLS.md#project-delivery) alone grants no authority. Apply the [LSI gates](../validation/logical-software-integrity.md) to every affected Change Set.
+
+For scoped work on an existing project, [register the affected baseline](framework-adoption.md#register-an-existing-project-for-scoped-work). When work uses a protected grant, apply the current runtime and delivery gates.
 
 ## Initialize the suite
 
@@ -31,7 +33,7 @@ Reconcile [specialist assignments](../authority/ownership.md#specialist-assignme
 
 ## Dispatch before implementation
 
-The [work lifecycle](../work/work-lifecycle.md) determines the minimum gate. The protected caller resolves the work kind and checks the current PM decision. Use the same rules for manual assignments, automatic scheduling, retries and Scribe requests.
+The [work lifecycle](../work/work-lifecycle.md) determines the minimum gate. The protected caller resolves the work kind and checks the current PM decision. Use the same rules for manual assignments under the protected grant, automatic scheduling, retries and Scribe requests.
 
 | Minimum evidence | Permitted work within the current grant |
 | --- | --- |
