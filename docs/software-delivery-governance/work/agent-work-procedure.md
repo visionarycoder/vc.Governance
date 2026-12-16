@@ -44,7 +44,7 @@ If the outcome, authority, or expected behavior is materially ambiguous, the wor
 
 ### Optional role modules
 
-The PM may select guidance from the suite's adopted Agentic revision. Resolve the role and any specialty from the registered assignee and approved scope. Apply the [role-skill capability map](../authority/role-skill-capabilities.md) to each skill invoked. The current grant, ownership, approved plan, prerequisites, and preservation criteria govern the work.
+The PM may select guidance from the suite's adopted Agentic revision. Resolve the role and any specialty from the registered assignee and approved scope. Apply the [role-skill capability map](../authority/role-skill-capabilities.md) to each skill invoked. Before approval, verify that each skill the assignment needs is allowed for the assignee. A link to another role's skill can inform a handoff. If required work cannot be completed within the assignee's capabilities, assign it separately to an authorized role or resolve the gap before dispatch. The current grant, ownership, approved plan, prerequisites, and preservation criteria govern the work.
 
 Before approval, include the selected module IDs, SHA-256 digests of the exact guide bytes, and the guides in the assignment instructions. Include the base role guide when the specialty uses it. Record the adopted Agentic revision and the SHA-256 of the complete UTF-8 message in the assignment record. The Agentic host uses the existing `messageSha256` field for the complete message digest. Deliver the same approved instructions to manual workers and managed dispatchers. Assignments without module selection use their ordinary instructions and skill citations.
 
