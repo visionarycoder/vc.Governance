@@ -87,7 +87,7 @@ def check_map(root: Path, catalog: Path | None) -> list[str]:
     if errors:
         return errors
     if catalog is None:
-        print("note: Agentic skill catalog not found; skill-existence check skipped (pass --catalog to enforce)")
+        print("note: skill existence is checked when a catalog is selected (pass --catalog to enforce)")
         return []
     for skill in sorted(set(baseline) | {s for skills in roles.values() for s in skills}):
         if not (catalog / skill / "SKILL.md").is_file():
@@ -144,14 +144,17 @@ def check_doc(root: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--catalog", type=Path, default=None,
+    catalog_option = parser.add_mutually_exclusive_group()
+    catalog_option.add_argument("--local-only", action="store_true",
+                                help="check Governance documents without resolving an external catalog")
+    catalog_option.add_argument("--catalog", type=Path, default=None,
                         help="path to the Agentic .agents/skills directory; defaults to the sibling vc.Agentic checkout")
     args = parser.parse_args()
     catalog = args.catalog if args.catalog is not None else args.root.parent / "vc.Agentic" / ".agents" / "skills"
     if args.catalog is not None and not catalog.is_dir():
         print(f"Agentic skill catalog not found at {catalog}", file=sys.stderr)
         return 1
-    errors = check_map(args.root, catalog if catalog.is_dir() else None)
+    errors = check_map(args.root, catalog if not args.local_only and catalog.is_dir() else None)
     errors += check_role_docs(args.root)
     errors += check_doc(args.root)
     for error in errors:
