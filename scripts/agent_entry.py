@@ -8,7 +8,9 @@ MESSAGE = (
 )
 
 if __name__ == "__main__":
-    if "--gemini" in sys.argv[1:]:
+    if "--copilot" in sys.argv[1:]:
+        print(json.dumps({'additionalContext': MESSAGE}))
+    elif "--gemini" in sys.argv[1:]:
         print(json.dumps({"hookSpecificOutput": {"additionalContext": MESSAGE}}))
     else:
         print(MESSAGE)
