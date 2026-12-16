@@ -6,51 +6,39 @@ owner: agent/pm
 status: active
 aliases: [lingua-state-mapping]
 tags: [governance, messaging, lingua]
-version: 1.0.0
+version: 1.0.1
 last_updated: 2026-12-15
 ---
 
 # Lingua State Mapping
 
-Delivery agents represent Task and Attempt states in Lingua v1. The Lingua token is the canonical name for a state (CEO direction, 2026-12-14). vc.Lingua is a read-only resource for consuming projects; this mapping is consumer-side guidance. The source of truth for states and tokens is the vc.Lingua specification package: the workflow lifecycle table (ontology/software/workflow/v1.yaml) and the Wire and Human lexicons.
+A project that selects Lingua renders committed workflow facts with its adopted vc.Lingua specification. Resolve state names, Wire tokens, and Human terms from the selected [Software workflow table](https://github.com/visionarycoder/vc.Lingua/blob/main/ontology/software/workflow/v1.yaml) and the [registered lexicons](https://github.com/visionarycoder/vc.Lingua/blob/main/language/versions/v1.yaml). These links locate the sources. Use the exact Lingua revision in the project's adopted configuration.
 
 ## Task states
 
-| Governance fact | Wire token | Human token |
-|-----------------|------------|-------------|
-| The Task waits for its dependencies. | pen | Pending |
-| The dependencies are complete; the Task can start. | sre | Ready |
-| Work is in progress. | ac | Active |
-| A condition outside the Task stops the work. | sbl | Blocked |
-| The work is complete and waits for review. | rev | InReview |
-| A reviewer accepted the work. | sap | Approved |
-| A reviewer requested changes. | rej | Rejected |
-| The Task is finished. | sco | Complete |
-| The Task failed. | er | Error |
-| The Task was canceled. | sca | Canceled |
+The [work lifecycle](../work/work-lifecycle.md) and the recorded owner decisions determine which facts a project can publish. The following table maps committed Scribe transitions to semantic identifiers. Resolve tokens from the selected lexicon when rendering the facts.
+
+| Committed transition | Lingua semantic identifier |
+| --- | --- |
+| In Progress | `state.active` |
+| Ready for Review | `state.inreview` |
+| Accepted | `state.approved` |
+| Completed | `state.complete` |
+| Blocked | `state.blocked` |
+
+Requested, Defined, and Assigned do not establish a Lingua Task state in this mapping. Preserve those facts in the existing project records and use the configured plain or historical notification path.
 
 ## Attempt states
 
-An Attempt has no review states. Review is a Task fact. The Attempt states are Pending, Active, Blocked, Complete, Error, and Canceled. They use the same tokens as the Task states, except rev, sap, and rej.
+Use the Attempt lifecycle in the adopted Software workflow table. An Attempt can report its own progress or failure. Keep product and verification review decisions on the Task. Preserve the original approved record when an Attempt is retried.
 
 ## Review cycle
 
-The review cycle uses state declarations on Task references.
-
-Example (Wire message):
-
-    Lingua.v1 @dev-a<<reviewer#m12:Decl wo#checkout/wta#validate-auth -> rev
-
-Example (Wire message):
-
-    Lingua.v1 @reviewer<<dev-a#m13:Decl wo#checkout/wta#validate-auth -> sap
-
-The reference validator (vc.Agentic tools/lingua_validate) accepts these messages and checks the declared state against the loaded lifecycle table.
+A Task that waits for review uses the semantic identifier `state.inreview`. Use `state.approved` or `state.rejected` after the responsible reviewer records the applicable decision. Reserve `state.ready` for work whose dependencies permit it to start. Use the [Lingua message guide](https://github.com/visionarycoder/vc.Lingua/blob/main/docs/reading-lingua.md) for complete messages.
 
 ## Rules
 
-1. The Lingua token is the canonical name for a state. A governance document or message that represents a Task or Attempt state uses the Lingua token.
-2. vc.Lingua is read-only for consuming projects. A state-vocabulary change happens in vc.Lingua under CEO direction; a suite does not edit the specification.
-3. A state declaration names the target state. The lifecycle table in vc.Lingua defines the valid transitions.
-4. Lingua records workflow facts. Lingua does not grant authorization.
-5. Readiness gates (ready, design, planned) are dispatch controls in vc.Framework. They are not Lingua states. Do not mix the two meanings (vc.Lingua docs/locked-terms.md, entry "gate").
+1. Preserve the current grant, review assignment, authorized decision, and exact evidence references. A message reports a fact from these records. The message grants no authority.
+2. With Lingua enabled, resolve message conformance and ontology rules using the adopted vc.Lingua assets. The runtime resolves live artifact references and checks workflow facts. Continue to apply the [message lifecycle](message-lifecycle.md) and project authority rules.
+3. With Lingua disabled, continue the authorized delivery process with plain records or the format already approved for the project. Preserve existing historical envelopes and receipts.
+4. Use the `ready`, `design`, and `planned` readiness gates from [project delivery](../workflows/project-delivery.md#dispatch-before-implementation) for protected dispatch decisions. Store those decisions in project records.
