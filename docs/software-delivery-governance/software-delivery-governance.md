@@ -71,6 +71,7 @@ Start with [instruction precedence and decision ownership](authority/ownership.m
 - messaging-model
 - message-lifecycle
 - active-message-queue
+- [Lingua state mapping](messaging/lingua-state-mapping.md)
 
 ## Validation and Workflows
 
