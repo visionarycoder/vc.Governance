@@ -7,7 +7,7 @@ status: active
 aliases: [role-skill-capabilities]
 tags: [governance, authority, roles, skills, capabilities]
 version: 1.0.1
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 ---
 
 # Role-Skill Capabilities
@@ -54,7 +54,7 @@ flowchart LR
     C -->|citation outside the allow-list| E[Deny and record the finding]
 ```
 
-The `tools/check_role_skills.py` check keeps the map consistent: every cited skill must exist in the Agentic skill catalog, the map must cover exactly the role kinds of the role documents, and this document must state the map's authority and enforcement surface. The check runs in governance CI. Governance CI is self-contained, so when the Agentic checkout is absent the skill-existence pass is skipped and reported; pass `--catalog` to enforce the existence pass.
+Governance CI runs `tools/check_role_skills.py --local-only` to check the capability map against the role documents and its enforcement contract. [Framework coordinated compatibility](https://github.com/visionarycoder/vc.Framework/blob/main/docs/smoke-testing.md#coordinated-compatibility) supplies the selected Agentic checkout with `--catalog` to confirm that the cited skills exist.
 
 ## Suite-side rule enforcement
 
