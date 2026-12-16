@@ -21,6 +21,7 @@ All governance framework documentation lives in [`docs/`](../docs/). Start here:
 | --- | --- |
 | Codex | [AGENTS.md](../AGENTS.md) and [Codex SessionStart hook](../.codex/hooks.json) |
 | Claude Code | [Claude instructions](../CLAUDE.md) and [Claude SessionStart hook](../.claude/settings.json) |
+| GitHub Copilot | [Copilot instructions](../.github/copilot-instructions.md) and [startup hook](../.github/hooks/entry.json) |
 | Gemini CLI | [Gemini instructions](../GEMINI.md) and [Gemini SessionStart hook](../.gemini/settings.json) |
 | OpenCode | [AGENTS.md](../AGENTS.md), loaded natively |
 

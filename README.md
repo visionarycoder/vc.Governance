@@ -2,7 +2,7 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 0.7.0
+version: 0.8.0
 last_updated: 2026-12-13
 ---
 
@@ -10,7 +10,7 @@ last_updated: 2026-12-13
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 0.7.0** (see [VERSION.md](VERSION.md))
+**Current version: 0.8.0** (see [VERSION.md](VERSION.md))
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
 
@@ -38,10 +38,11 @@ Before suite delivery, apply the [runtime enforcement contract](docs/software-de
 | --- | --- |
 | Codex | [AGENTS.md](AGENTS.md) with a startup hook in [.codex/hooks.json](.codex/hooks.json) |
 | Claude Code | [CLAUDE.md](CLAUDE.md) with a startup hook in [.claude/settings.json](.claude/settings.json) |
+| GitHub Copilot | [Copilot instructions](.github/copilot-instructions.md) and [startup hook](.github/hooks/entry.json) |
 | Gemini CLI | [GEMINI.md](GEMINI.md) with a startup hook in [.gemini/settings.json](.gemini/settings.json) |
 | OpenCode | [AGENTS.md](AGENTS.md), loaded natively by OpenCode |
 
-Codex, Claude Code, and Gemini CLI startup hooks direct agents to the same [.agents/README.md](.agents/README.md) governance entry point. OpenCode reads the root `AGENTS.md` automatically.
+The Codex, Claude Code, Gemini CLI, and GitHub Copilot startup hooks direct agents to the same [.agents/README.md](.agents/README.md) governance entry point. OpenCode reads the root `AGENTS.md` automatically.
 
 ## What the repository contains
 
@@ -70,7 +71,7 @@ Every Markdown file must start with YAML front matter containing `title`, `addre
 
 - Git
 - .NET 11 SDK and .NET 8 runtime ([download](https://dotnet.microsoft.com/download))
-- Python 3.8+ on `PATH` for Claude Code, Codex, and Gemini CLI session-start hooks
+- Python 3.8+ on `PATH` for the four session-start hooks. GitHub Copilot uses `python3` on Unix
 - Any terminal able to run `dotnet` (PowerShell, Bash, CMD)
 
 ## Quick start
