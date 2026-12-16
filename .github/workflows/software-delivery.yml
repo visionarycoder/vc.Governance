@@ -19,7 +19,7 @@ jobs:
         run: python3 tools/check_instructions.py
       - name: Check role-skill capability map and suite rules
         run: |
-          python3 tools/check_role_skills.py
+          python3 tools/check_role_skills.py --local-only
           python3 tools/check_suite_rules.py --suite templates/project-delivery
   validate:
     needs: instructions
