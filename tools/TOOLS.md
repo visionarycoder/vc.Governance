@@ -3,7 +3,7 @@ title: Governance Tools Repository
 address: governance/tools
 owner: agent/pm
 version: 1.9.1
-last_updated: 2026-12-13
+last_updated: 2026-12-16
 ---
 
 # Governance Tools Repository
