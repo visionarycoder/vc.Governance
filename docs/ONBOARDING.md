@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.18.10
-last_updated: 2026-12-14
+version: 2.18.11
+last_updated: 2026-12-15
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -48,7 +48,7 @@ The `new-record` script simply copies the template from `templates/decision-reco
 
 ## Start a consuming project
 
-For new and existing suites, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md) to reconcile installation receipts, pre-existing requirements and baseline changes.
+To apply a role module to the next change in an existing project, start with [registration for scoped work](software-delivery-governance/workflows/framework-adoption.md#register-an-existing-project-for-scoped-work). To install or upgrade a protected runtime for any suite, use [framework adoption and upgrade](software-delivery-governance/workflows/framework-adoption.md).
 
 The current [0.x development baseline](../VERSION.md) carries forward the earlier governance rules. The historical versions below identify when the migration steps were introduced. When adopting a new revision, apply the steps relevant to the suite's previous baseline and affected work.
 
