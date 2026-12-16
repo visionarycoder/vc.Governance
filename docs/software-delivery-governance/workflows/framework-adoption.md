@@ -4,13 +4,29 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.3.1
+version: 1.3.2
 last_updated: 2026-12-15
 ---
 
 # Framework adoption and upgrade
 
 Use the [six initialization steps](project-delivery.md#initialize-the-suite) when establishing a protected runtime. For the next change to an existing project, [register the current baseline for scoped work](#register-an-existing-project-for-scoped-work). Framework commands produce candidate files and observations. The protected caller resolves the [delivery evidence](../../../tools/TOOLS.md#project-delivery) from independent sources before each transition. A command exit code, a Git merge or a generated document cannot authorize work.
+
+## Select how to use Governance
+
+| Use | Required inputs and evidence | Authority |
+| --- | --- | --- |
+| Guidance in an existing delivery process | Use the current work item, approved outcome, responsible owners, and scoped baseline. Keep review and verification in the project's existing records. | The project's current owners make decisions and authorize effects. |
+| Standalone verification in existing CI | Supply only the records for the selected validator mode. For a scoped change, link the exact base and candidate revisions, applicable ontology and contracts, approved scope, preserved behavior, and independent verification. | The check reports a result for the supplied evidence. The project's owners decide acceptance. |
+| Protected delivery | Establish or reuse the current protected grant, approved revisions, independent observation, and qualification. Apply the readiness gate for each assignment and effect. | The protected runtime checks the current grant and evidence before it permits an effect. |
+
+For a standalone role-skill check, copy the work-item citation and the adopted `role-skill-map.json` into a CI working directory. Install the [Governance Validator](../../../tools/TOOLS.md#install-the-validator-tool) and run:
+
+```text
+dotnet tool run vc-governance-validator -- --capability work-item.json --map role-skill-map.json
+```
+
+Exit code 0 confirms that the cited skills are allowed. Exit code 1 reports a failed check. Exit code 2 reports an invalid invocation. For independent integrity evidence, use [the integrity check](../../../tools/TOOLS.md#run-the-installed-validator). Use the delivery modes when the project has the scope, delivery, and authorization evidence for that mode.
 
 ## Consuming upstream Ifx
 

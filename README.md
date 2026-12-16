@@ -3,7 +3,7 @@ title: Software Delivery Governance
 address: governance
 owner: agent/pm
 version: 0.8.0
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Software Delivery Governance
@@ -17,6 +17,8 @@ Every change requires [instruction consistency](docs/software-delivery-governanc
 The [work lifecycle](docs/software-delivery-governance/work/work-lifecycle.md) defines the executable transition table consumed by suite adapters. Rebuild the validator when adopting a changed table and requalify the consuming harness.
 
 For a new or existing suite, follow [framework adoption and upgrade](docs/software-delivery-governance/workflows/framework-adoption.md). Start with [project delivery](docs/software-delivery-governance/workflows/project-delivery.md). Use the [dispatch rules](docs/software-delivery-governance/workflows/project-delivery.md#dispatch-before-implementation) to prepare an independently approved plan after readiness. Follow the initialization, requirements, integration and closure gates. Use the [validator and example records](tools/TOOLS.md#project-delivery) to reconcile an independently approved scope with the delivery evidence.
+
+Choose [guidance, standalone verification, or protected delivery](docs/software-delivery-governance/workflows/framework-adoption.md#select-how-to-use-governance) for the scope you need. A standalone role-skill check uses the citation and the adopted capability map.
 
 ## Purpose
 
