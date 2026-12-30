@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [definition-of-done, implementation, standards]
 aliases: [definition-of-done]
-version: 1.2.1
-last_updated: 2026-12-04
+version: 1.3.0
+last_updated: 2026-12-29
 ---
 
 # Definition of Done
@@ -20,6 +20,7 @@ Apply these checks to the assigned deliverable. For a [contract-only package](..
 - [ ] Independent Test Developers verified coverage and created or updated any missing tests under the TA-approved plan.
 - [ ] All affected unit tests pass.
 - [ ] TA-defined coverage requirements are met.
+- [ ] For managed source changes, [prevention evidence](../../software-delivery-governance/workflows/clone-detection.md#mandatory-prevention) covers the actual writes, current index and integration candidate. No unresolved duplicate has entered the change.
 - [ ] Build, analyzer, and formatting checks pass. Independent duplicate analysis covers the frozen implementation. Link findings and dispositions.
 - [ ] Security and compatibility impacts were addressed.
 - [ ] Surface Area and implementation documentation were updated.

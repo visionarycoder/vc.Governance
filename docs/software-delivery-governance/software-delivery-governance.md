@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [software-delivery-governance]
 tags: [governance, software-delivery-governance]
-version: 2.7.0
-last_updated: 2026-12-04
+version: 2.8.0
+last_updated: 2026-12-29
 ---
 
 # Software Delivery Governance
@@ -82,7 +82,7 @@ Start with [instruction precedence and decision ownership](authority/ownership.m
 - [Minimum implementation and plan evidence](workflows/implementation.md)
 - [Cross-component reuse](workflows/cross-component-reuse.md)
 - [IFX reuse escalation](workflows/ifx-reuse-escalation.md)
-- [Duplicate analysis, debt priorities and increment closure](workflows/clone-detection.md)
+- [Mandatory duplicate prevention, architectural resolution, independent analysis and closure](workflows/clone-detection.md)
 - verification
 - release
 - production-feedback

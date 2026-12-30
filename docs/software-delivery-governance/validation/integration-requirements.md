@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [lsi-integration-requirements]
 tags: [governance, integration, integrity]
-version: 1.8.0
-last_updated: 2026-12-14
+version: 1.9.0
+last_updated: 2026-12-29
 ---
 
 # LSI Integration Requirements
@@ -34,6 +34,14 @@ Before normal application development, run every [onboarding exercise](../../ONB
 2. For each case, preserve its expected and observed results separately. Link one observer receipt to the case ID, baseline digest, execution ID, timestamp, candidate revision, observation, outcome and SHA-256 digest of the case evidence. Include candidate revisions, subcase results, source references and recovery receipts in that immutable evidence. Failed, missing, blocked or unexercised cases remain visible.
 3. Bind the baseline and each case receipt by digest in the frozen report. Require complete, unique case coverage and verify recorded digests against independently retrieved artifacts. The TA accepts test evidence and the auditor confirms independent observation in separate authenticated decisions bound to the exact report digest. Keep evidence and decisions outside producer write authority. The PM records readiness through the Scribe only when both decisions are affirmative, all cases pass and no blocking holds remain. Reject missing, conflicting or stale evidence and route failures through governed correction.
 4. Invalidate readiness when the adopted rules, harness implementation, participating harness configuration, recovery policy or enforcement boundary changes. Preserve earlier outcomes and run the complete qualification again against the new baseline. Replacing a failed process under the same qualified configuration still requires [recovery reconciliation](../infrastructure/agent-recovery.md#pm-continuity).
+
+### Duplicate prevention qualification
+
+For Q55 through Q68, attach the [code reuse conformance cases](https://github.com/visionarycoder/vc.Lingua/blob/034030162263b8f83e0c8f2d9ccd66f0eaf3f42a/docs/code-reuse-conformance.md) at the adopted revision. Record the exact Software vocabulary, contract table, protocol and fixture digests. Exercise each participating harness build and mode, including Codex, Hermes Agent, GitHub Copilot, Claude Code and OpenCode where deployed. Run the cross-harness cases in both directions for every distinct participating pair. Five harnesses in one mode each require 20 ordered pairs. A single-harness deployment still requires independent sessions for concurrency and identity tests. Never claim support for an untested configuration.
+
+The TA must record immutable fixture inputs and expected effects before execution. Use the contract fixture for logical time, thresholds and request sequencing. Capture independent observations of the actual worktree, staging area, protected references, decisions, journal, index and caller inventory. Count writes, grants, effects and missing observations separately. Require every expected outcome, zero unintended effects and complete evidence for all subcases. Repeat covered discovery and write checks for every registered source class. Validate the actual analyzer against the approved labeled examples separately from deterministic protocol inputs. A mock response cannot qualify a live control.
+
+Bind the source inventory, model, tokenizer, normalization, coverage, comparison rules, policy and approved quality limits to the report. Requalify after a change to those controls. For ordinary source edits, reconcile changed inputs and repeat affected decisions and independent scans. Do not reuse a passing report across a changed control configuration.
 
 ## Acceptance evidence
 

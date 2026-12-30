@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [agent-work-procedure]
 tags: [governance, work, acceptance]
-version: 1.8.5
-last_updated: 2026-12-15
+version: 1.9.0
+last_updated: 2026-12-29
 ---
 
 # Agent Work Procedure
@@ -52,6 +52,8 @@ At dispatch, claim, and retry, bind the exact approved instructions to the curre
 
 ## Authorize implementation
 
+Enforce [duplicate prevention](../workflows/clone-detection.md#mandatory-prevention) in addition to plan, ownership, contract and integrity checks. Require intent discovery during planning and a live reservation before isolated drafting. Restrict worker access to proposals. Apply only the host-authorized change at the [write boundary](../workflows/clone-detection.md#before-and-after-each-write). A disconnected candidate, delegated task or recovery action cannot bypass these conditions. A planning grant does not permit a source edit.
+
 Before granting writes to any Developer, DevOps Developer or Test Developer, the harness verifies the [increment review and five plan answers](../workflows/implementation.md#plan-evidence) against the current inputs. Deny missing, stale or rejected plans and enforce [debt priorities](../workflows/clone-detection.md#technical-debt-priorities) at dispatch and at the point of effect. Allow authorized assessment and correction of the blocking condition. Keep planning artifacts separate from permission to write implementation artifacts. Resolve the plan approver and implementer from [ownership](../authority/ownership.md#resolving-instructions), including database, infrastructure and client assignments. Record the responsible architect's approval of the exact implementation plan revision and its input baseline before enabling implementation writes. A scope expansion, changed design constraint, new dependency, or materially different implementation approach pauses the affected work. The owner resolves the decision, the responsible architect approves the revised plan, and the PM records any revised assignment before resumption.
 
 For component service writes, the harness checks [publication receipts](../../implementation-standards/architecture/contracts-and-public-surface.md#contract-publication-before-service-implementation) for the component's own contract and each consumed contract against the approved revisions and resolved artifacts. Missing, mismatched or revoked inputs block dependent implementation. A contract-only assignment grants no service writes.
@@ -78,7 +80,7 @@ For implementation review, the PO decides use-case and feature conformance, the 
 
 The AA identifies which standards apply to the changed components. For Manager, Engine, or Access code, check handler placement and DI, Manager orchestration, Engine rule steps, Access type routing and resource ownership, contract vocabulary, and the meaning of Success when faults occur. Record findings against the affected code and a disposition for each applicable check.
 
-Require independent [duplicate analysis](../workflows/clone-detection.md) of completed implementation packages before acceptance. The harness must also enforce the separate [increment closure checks](../workflows/clone-detection.md#increment-closure). Closing a package cannot clear linked debt.
+Require independent [duplicate analysis](../workflows/clone-detection.md) of completed implementation packages before acceptance. The harness must also enforce the separate [increment closure checks](../workflows/clone-detection.md#increment-closure). Closing a package cannot clear linked debt. Recheck the exact integration candidate before merge and reconcile observed effects before downstream use.
 
 Only the designated authorities accept their areas. The PM closes the work after independently reconciling scope, collecting all required approvals for the candidate, and confirming resolution of blocking findings. Prerequisite research, design, and planning items close when their own workflow acceptance criteria are met. The PM records their accepted outputs as inputs for downstream work. Implementation acceptance and final Change Set closure require verified LSI evidence for the applicable scope and revision. A rejection, missing evidence, or stale approval keeps the item open. If the candidate changes, reopen affected reviews and verification. Each still-applicable reviewer must explicitly reaffirm or replace its decision against the final candidate. Preserve prior decisions and the reason work resumed.
 

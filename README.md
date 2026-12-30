@@ -2,17 +2,19 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 0.8.0
-last_updated: 2026-12-15
+version: 0.9.0
+last_updated: 2026-12-29
 ---
 
 # Software Delivery Governance
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 0.8.0** (see [VERSION.md](VERSION.md))
+**Current version: 0.9.0** (see [VERSION.md](VERSION.md))
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
+
+Protected delivery requires [duplicate prevention and independent verification](docs/software-delivery-governance/workflows/clone-detection.md) before implementation, at each write and before integration. Qualify the configured harness under [onboarding](docs/ONBOARDING.md#exercise-the-configured-harness).
 
 The [work lifecycle](docs/software-delivery-governance/work/work-lifecycle.md) defines the executable transition table consumed by suite adapters. Rebuild the validator when adopting a changed table and requalify the consuming harness.
 

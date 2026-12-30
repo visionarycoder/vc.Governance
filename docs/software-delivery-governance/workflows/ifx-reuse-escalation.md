@@ -6,15 +6,15 @@ owner: agent/ceo
 status: active
 aliases: [ifx-reuse-escalation]
 tags: [governance, ifx, reuse, escalation, workflow]
-version: 1.3.3
-last_updated: 2026-12-14
+version: 1.4.0
+last_updated: 2026-12-29
 ---
 
 # IFX Reuse Escalation
 
 ## Evaluate the match
 
-A Developer who discovers a potential match during planning sends the evidence to the owning AA for read-only review. Reuse a suitable local implementation under the approved plan. Route shared candidates and independent [analyzer findings](clone-detection.md) to the suite-local IFX AA. Record why a match should be dismissed, handled locally or shared. A possible match alone never authorizes an extraction. Check the proposed responsibility, API and dependencies against [IFX scope](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope). Dismiss IFX extraction for business contracts, domain objects and rules. Route legitimate changes to their component owners. Document independent volatility when retaining similar code and release any pause that depended only on the dismissed proposal.
+A Developer who discovers a potential match during planning sends the evidence to the owning AA for read-only review. Reuse a suitable local implementation under the approved plan. Route shared candidates and independent [analyzer findings](clone-detection.md) to the suite-local IFX AA. Record why a match should be dismissed, handled locally or shared. A possible match alone never authorizes an extraction. Check the proposed responsibility, API and dependencies against [IFX scope](../../implementation-standards/architecture/architecture-and-vbd-boundaries.md#ifx-scope). Dismiss IFX extraction for business contracts, domain objects and rules. Route legitimate changes to their component owners. Document independent volatility when retaining similar code. Record the [architectural disposition](clone-detection.md#architectural-resolution) before releasing a pause that depended only on that proposal. A rejected IFX extraction leaves the underlying duplicate finding open until a justified resolution exists. Require fresh admission checks.
 
 ## Approve and deliver shared code
 
