@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [implementation]
 tags: [governance, implementation]
-version: 1.7.2
-last_updated: 2026-12-07
+version: 1.8.0
+last_updated: 2026-12-29
 ---
 
 # Implementation
@@ -17,6 +17,8 @@ last_updated: 2026-12-07
 Confirm suite readiness and the [planned delivery check](project-delivery.md#review-requirements-before-committing-work) for the affected scope. The PM schedules the first complete business use case and records real integration dependencies alongside contract and service assignments.
 
 The affected AAs compare proposed requirements and designs with the current [Surface Area](../artifacts/surface-area.md) and actual implementations. Check planned and in-progress capabilities for overlapping work. Record the reviewed revisions, reuse opportunities, gaps and dependencies. For a new suite, record the empty baseline and available framework capabilities. The PM verifies coverage and sequences eligible work. The harness blocks increment start without this review. Revisit affected decisions when inputs change.
+
+For protected delivery, apply [mandatory prevention](clone-detection.md#mandatory-prevention) to each behavior. Link the intent registration and search receipt to the first plan answer. A component review alone cannot clear a behavior. Approve the plan before reserving the scoped work. On a match, retain the hold until the [architectural resolution](clone-detection.md#architectural-resolution) conditions are met.
 
 ## Minimum implementation
 

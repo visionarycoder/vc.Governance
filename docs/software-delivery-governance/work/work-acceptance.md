@@ -6,8 +6,8 @@ owner: agent/ceo
 status: active
 aliases: [work-acceptance]
 tags: [governance, work-acceptance]
-version: 1.9.2
-last_updated: 2026-12-14
+version: 1.10.0
+last_updated: 2026-12-29
 ---
 
 # Work Acceptance
@@ -36,6 +36,8 @@ Use the stable job name `Instruction consistency` when configuring required GitH
 - The TA accepts test implementation, test harnesses, environment suitability, coverage and evidence against TA-owned test requirements and verification design. Product acceptance remains with the PO.
 - The Security Architect records the impact disposition and reviews affected controls. The DevOps Architect accepts affected pipeline and operational work against the approved plan. Neither accepts their own implementation.
 - A finding returns to the owner of the affected requirement or design for resolution. PM closes the work only after required review and verification decisions are recorded.
+
+For protected implementation work, reject any change without the complete [prevention and write evidence](../workflows/clone-detection.md#mandatory-prevention). Verify that independent review covers the delivered bytes and the current integration baseline. A prior package decision does not authorize a changed result.
 
 Verify [scan evidence and debt dispositions](../workflows/clone-detection.md) for the candidate. For an approved [IFX migration](../workflows/ifx-reuse-escalation.md), verify the actual caller uses the accepted shared code and the duplicate was removed. A dismissed match requires its rationale.
 

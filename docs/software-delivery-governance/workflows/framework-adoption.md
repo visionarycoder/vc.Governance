@@ -4,8 +4,8 @@ address: governance/workflows/framework-adoption
 type: governance
 owner: agent/ceo
 status: active
-version: 1.3.2
-last_updated: 2026-12-15
+version: 1.4.0
+last_updated: 2026-12-29
 ---
 
 # Framework adoption and upgrade
@@ -27,6 +27,8 @@ dotnet tool run vc-governance-validator -- --capability work-item.json --map rol
 ```
 
 Exit code 0 confirms that the cited skills are allowed. Exit code 1 reports a failed check. Exit code 2 reports an invalid invocation. For independent integrity evidence, use [the integrity check](../../../tools/TOOLS.md#run-the-installed-validator). Use the delivery modes when the project has the scope, delivery, and authorization evidence for that mode.
+
+For protected delivery, adopt the [duplicate prevention policy](clone-detection.md#mandatory-prevention) with the corresponding code reuse contracts and independently qualified controls. A guidance review or standalone validator result cannot certify write enforcement. During upgrades, suspend affected implementation until the [full qualification](../../ONBOARDING.md#exercise-the-configured-harness) passes. Preserve historical evidence and reconcile existing work before issuing new leases.
 
 ## Consuming upstream Ifx
 
