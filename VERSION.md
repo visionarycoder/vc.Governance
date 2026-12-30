@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 0.8.0
-last_updated: 2026-12-13
+version: 0.8.1
+last_updated: 2026-12-29
 ---
 
 # VERSION
 
-0.8.0
+0.8.1
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The 0.4.0 development baseline continues the governance rules, evidence schemas 
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.8.1 | 2026-12-29 | Updated the validator to YamlDotNet 18.1.2 for GHSA-r5w3-c3gf-w53h. Included the MIT notice in the validator package and build output. |
 | 0.8.0 | 2026-12-15 | Added GitHub Copilot startup support and aligned the Claude Code and Gemini CLI launchers with repository discovery. |
 | 0.7.0 | 2026-12-13 | Deepened the validator default mode: every `*.json` and `*.jsonl` file under the scanned root is now checked for well-formedness (previously only files under `templates/`), and a suite root carrying `framework-lock.json` additionally requires the `status` and `tags` front-matter keys. Extracted the default-mode scan into the testable `RepositoryValidator` with fixture tests. |
 | 0.6.0 | 2026-12-13 | Added the role-to-skill capability map with its authoritative governance document, the validator `--capability` mode that fails a dispatched work item citing a skill outside its role's allow-list, and the `check_role_skills.py` and `check_suite_rules.py` checks wired into CI. |
