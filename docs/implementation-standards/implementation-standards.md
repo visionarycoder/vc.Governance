@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, implementation-standards, standards]
 aliases: [implementation-standards]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Implementation Standards
@@ -40,41 +40,44 @@ Approved implementation
 ## Index
 
 ### Architecture and organization
-- architecture-and-vbd-boundaries
-- solution-and-project-organization
-- contracts-and-public-surface
-- dependency-injection-and-lifetimes
+- [Architecture and VBD Boundaries](architecture/architecture-and-vbd-boundaries.md)
+- [Solution and Project Organization](architecture/solution-and-project-organization.md)
+- [Contracts and Public Surface](architecture/contracts-and-public-surface.md)
+- [Dependency Injection and Lifetimes](architecture/dependency-injection-and-lifetimes.md)
+- [Manager Creation Rule](architecture/manager-creation.md)
+- [Manager Status Tracker](architecture/manager-status.md)
+- [Util Components](architecture/util-components.md)
 
 ### Code quality
-- csharp-coding-standard
-- api-and-library-design
-- error-handling-and-diagnostics
-- asynchronous-programming
-- nullability-and-type-safety
-- performance-and-resource-management
+- [CSharp Coding Standard](code-quality/csharp-coding-standard.md)
+- [API and Library Design](code-quality/api-and-library-design.md)
+- [Error Handling and Diagnostics](code-quality/error-handling-and-diagnostics.md)
+- [Asynchronous Programming](code-quality/asynchronous-programming.md)
+- [Nullability and Type Safety](code-quality/nullability-and-type-safety.md)
+- [Performance and Resource Management](code-quality/performance-and-resource-management.md)
 
 ### Data, security, and operations
-- data-access-standards
-- security-standards
-- configuration-and-secrets
-- observability-standards
-- serialization-and-compatibility
+- [Data Access Standards](data-and-security/data-access-standards.md)
+- [Security Standards](data-and-security/security-standards.md)
+- [Configuration and Secrets](data-and-security/configuration-and-secrets.md)
+- [Observability Standards](data-and-security/observability-standards.md)
+- [Serialization and Compatibility](data-and-security/serialization-and-compatibility.md)
 
 ### Verification and delivery
-- unit-testing-standards
-- integration-and-black-box-test-support
-- build-and-continuous-integration
-- package-and-dependency-management
-- documentation-standards
-- definition-of-done
+- [Unit Testing Standards](verification-and-delivery/unit-testing-standards.md)
+- [Integration and Black Box Test Support](verification-and-delivery/integration-and-black-box-test-support.md)
+- [Build and Continuous Integration](verification-and-delivery/build-and-continuous-integration.md)
+- [Package and Dependency Management](verification-and-delivery/package-and-dependency-management.md)
+- [Documentation Standards](verification-and-delivery/documentation-standards.md)
+- [Definition of Done](verification-and-delivery/definition-of-done.md)
 
 ### Framework guidance
-- modern-dotnet-guidance
-- dotnet-framework-guidance
-- aspdotnet-core-guidance
+- [Modern .NET Guidance](framework-guidance/modern-dotnet-guidance.md)
+- [.NET Framework Guidance](framework-guidance/dotnet-framework-guidance.md)
+- [ASP.NET Core Guidance](framework-guidance/aspdotnet-core-guidance.md)
 
 ### Operational aids
-- developer-implementation-checklist
-- application-architect-review-checklist
-- implementation-exception-record
-- sources
+- [Developer Implementation Checklist](checklists/developer-implementation-checklist.md)
+- [Application Architect Review Checklist](checklists/application-architect-review-checklist.md)
+- [Implementation Exception Record](templates/implementation-exception-record.md)
+- [Sources](sources.md)

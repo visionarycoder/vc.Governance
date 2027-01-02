@@ -2,17 +2,17 @@
 title: Agent Entry Point
 address: governance/agents
 owner: agent/pm
-version: 1.5.0
-last_updated: 2026-11-24
+version: 1.5.1
+last_updated: 2027-01-02
 ---
 
 # Agent Entry Point
 
-All governance framework documentation lives in [`docs/`](../docs/). Start here:
+Use the [topic index](../docs/index.md) or the [table of contents](../docs/toc.md) to locate an artifact. Start here:
 
 1. [Software Delivery Governance](../docs/software-delivery-governance/software-delivery-governance.md) – roles, authority, artifacts, workflows, validation.
 2. [ONBOARDING](../docs/ONBOARDING.md) – setup and contributor workflow.
-3. [The Method](../docs/the-method/) – project-design method.
+3. [The Method](../docs/the-method/the-method.md) – project-design method.
 4. [Implementation Standards](../docs/implementation-standards/implementation-standards.md) – engineering standards.
 
 ## Harness entry points

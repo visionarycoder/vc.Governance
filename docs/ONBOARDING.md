@@ -2,8 +2,8 @@
 title: ONBOARDING – Software Delivery Governance
 address: governance/onboarding
 owner: agent/pm
-version: 2.19.0
-last_updated: 2026-12-29
+version: 2.19.1
+last_updated: 2027-01-02
 ---
 
 # ONBOARDING – Software Delivery Governance
@@ -17,7 +17,7 @@ last_updated: 2026-12-29
 ## Verify the repository locally
 
 For a consuming project, use the validator tool version that matches the adopted
-Governance revision. See [[TOOLS]] for installation and examples. Run the checks
+Governance revision. See [Governance tools](../tools/TOOLS.md) for installation and examples. Run the checks
 below from source when maintaining this repository.
 
 ```bash
@@ -36,15 +36,14 @@ All wikilinks resolved.
 Any failures will be printed to *stderr* with the file path and problem.
 
 ## Adding a new decision record
+
+Choose the [decision template](the-method/templates/decision-records/decision-record-templates.md) that matches the decision owner. For a general record, copy the [starter](../templates/decision-records/template.md) or run the [helper](../scripts/new-record.sh) from the repository root in Bash.
+
 ```bash
-# Create a new markdown file from the template (the script is a placeholder)
-new-record --template decision-record --title "Add new workflow: Feature Freeze"
-# Edit the file, then commit
-git add .
-git commit -m "Add Feature‑Freeze workflow"
-git push
+bash scripts/new-record.sh --template decision-records --title "Feature Freeze"
 ```
-The `new-record` script simply copies the template from `templates/decision-records/` and opens it in your default editor.
+
+The helper writes `featurefreeze.md` in the current directory and opens it in the configured editor. Check that the file name is available first. Replace the address and date placeholders, confirm the owner and status, and record the decision. Add the page to the [table of contents](toc.md) and run the [local checks](#verify-the-repository-locally) before committing.
 
 ## Start a consuming project
 

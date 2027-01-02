@@ -12,8 +12,8 @@ created:
 approved: 
 supersedes: []
 change-set: 
-version: 1.1.0
-last_updated: 2026-12-03
+version: 1.1.1
+last_updated: 2027-01-02
 ---
 
 # Architecture Decision
@@ -37,7 +37,7 @@ Describe the condition, requirement, conflict, or change that required this deci
 
 ## Inputs
 
-- [[]]
+- Link the input artifacts and their revisions.
 
 ## Alternatives Considered
 
@@ -53,19 +53,19 @@ Explain why the selected option is appropriate.
 
 ### Artifacts
 
-- [[]]
+- Link the artifacts that the decision changes.
 
 ### Agents
 
-- [[]]
+- List the affected agents by address.
 
 ### Work
 
-- [[]]
+- Link the affected work items.
 
 ### Verification
 
-- [[]]
+- Link the verification criteria or test plan.
 
 ## Required Changes
 
@@ -80,10 +80,10 @@ Explain why the selected option is appropriate.
 
 ## Supersedes
 
-- [[]]
+- Link the previous decision, if any.
 
 ## Related
 
-- the-method
-- system-design
-- project-design
+- [The Method](../../the-method.md)
+- [System Design](../../system-design/system-design.md)
+- [Project Design](../../project-design/project-design.md)

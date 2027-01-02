@@ -1,12 +1,12 @@
 ---
-title: release-acceptance-criteria
+title: Release Acceptance Criteria
 address: template/acceptance-criteria/release
 type: template
 owner: agent/pm
 aliases: [release-acceptance-criteria]
 tags: [acceptance, criteria, release-acceptance-criteria]
-version: 1.1.1
-last_updated: 2026-12-04
+version: 1.1.2
+last_updated: 2027-01-02
 ---
 
 # Release Acceptance Criteria

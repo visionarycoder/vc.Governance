@@ -2,13 +2,13 @@
 title: VERSION
 address: governance/version
 owner: agent/pm
-version: 0.9.1
-last_updated: 2026-12-29
+version: 0.9.2
+last_updated: 2027-01-02
 ---
 
 # VERSION
 
-0.9.1
+0.9.2
 This is the version of the **vc.Governance** repository: the software delivery governance framework, the method documents, the implementation standards, and the validation tooling. It is the value shown in the [README](README.md).
 
 ## Versioning rules
@@ -25,6 +25,7 @@ The 0.4.0 development baseline continues the governance rules, evidence schemas 
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.9.2 | 2027-01-02 | Linked the documentation index, table of contents and topic guides. Corrected template metadata, setup instructions and validator examples. |
 | 0.9.1 | 2026-12-29 | Updated the validator to YamlDotNet 18.1.2 for GHSA-r5w3-c3gf-w53h. Included the MIT notice in the validator package and build output. |
 | 0.9.0 | 2026-12-29 | Added mandatory duplicate prevention, architectural dispositions, write controls and independent verification for protected delivery. Added qualification cases Q55 through Q68. |
 | 0.8.1 | 2026-12-29 | Applied the same YamlDotNet security fix to the Framework maintenance baseline. |

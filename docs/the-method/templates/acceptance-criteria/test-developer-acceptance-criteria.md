@@ -1,13 +1,13 @@
 ---
-title: test-developer-acceptance-criteria
+title: Test Developer Acceptance Criteria
 address: template/acceptance-criteria/test-developer
 type: template
 owner: agent/ta
 authority: agent/ta
 aliases: [test-developer-acceptance-criteria]
 tags: [acceptance, criteria, test-developer-acceptance-criteria]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Test Developer Acceptance Criteria

@@ -1,9 +1,9 @@
 ---
-title: Ban "common" folder
+title: Prohibited repository folder
 address: governance/bans/common-folder
 owner: agent/pm
-version: 1.0.0
-last_updated: 2026-11-25
+version: 1.0.1
+last_updated: 2027-01-02
 ---
 
 # Prohibited repository folder
