@@ -1,12 +1,12 @@
 ---
-title: change-set-acceptance-criteria
+title: Change Set Acceptance Criteria
 address: template/acceptance-criteria/change-set
 type: template
 owner: agent/pm
 aliases: [change-set-acceptance-criteria]
 tags: [acceptance, change-set-acceptance-criteria, criteria]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.3.1
+last_updated: 2027-01-02
 ---
 
 # Change Set Acceptance Criteria

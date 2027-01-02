@@ -12,8 +12,8 @@ created: 2026-12-02
 approved:
 supersedes: []
 change-set:
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Technology Decision
@@ -46,7 +46,7 @@ The CEO defines initial technology choices at project start. At development star
 - CEO's initial technology direction:
 - Requirement or design need:
 - Related guidance:
-- [[]]
+- Link the supporting evidence.
 
 ## Selected Technologies
 
@@ -107,11 +107,11 @@ Explain why the selected technologies meet the stated requirements and constrain
 
 ## Supersedes
 
-- [[]]
+- Link the previous decision, if any.
 
 ## Related
 
-- enterprise-technology-requirements
-- package-and-dependency-management
-- authority-and-escalation
-- system-design
+- [Enterprise Technology Requirements](../../../design/architecture/enterprise-technology-requirements.md)
+- [Package and Dependency Management](../../../implementation-standards/verification-and-delivery/package-and-dependency-management.md)
+- [Authority and Escalation](../../../software-delivery-governance/authority/authority-and-escalation.md)
+- [System Design](../../system-design/system-design.md)

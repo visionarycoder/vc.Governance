@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 aliases: [service-implementation-handlers, component-internal-handlers]
 tags: [components, handlers, implementation, vbd]
-version: 1.3.0
-last_updated: 2026-12-03
+version: 1.3.1
+last_updated: 2027-01-02
 ---
 
 # Component Internal Handler Pattern
@@ -69,19 +69,22 @@ Component operation responses use the Ifx response contract: `Success`, `ErrorsC
 
 ## Example: Access operation router
 
-This example shows routing and DI activation; handler behavior remains in its separate type.
+Starting with Ifx 0.7.0, the provider defines a concrete `GetResponse<T>` derived from the abstract `ComponentResponse<T>`. Its constructor passes the outcome, value, errors and faults to the protected base constructor. The example uses a provider factory to report an unsupported type through the response contract.
 
 ```csharp
-public async Task<ComponentResponse<T>> GetAsync<T>(
+public async Task<GetResponse<T>> GetAsync<T>(
     GetRequest request,
     CancellationToken cancellationToken)
 {
-    Type handlerType = typeof(T) switch
+    Type? handlerType = typeof(T) switch
     {
         var type when type == typeof(Customer) => typeof(GetCustomerHandler),
         var type when type == typeof(Order) => typeof(GetOrderHandler),
-        _ => throw new NotSupportedException($"No Get handler is registered for {typeof(T)}.")
+        _ => null
     };
+
+    if (handlerType is null)
+        return GetResponse<T>.UnsupportedType();
 
     var handler = (IGetHandler<T>)serviceProvider.GetRequiredService(handlerType);
     return await handler.HandleAsync(request, cancellationToken);
@@ -93,5 +96,5 @@ public async Task<ComponentResponse<T>> GetAsync<T>(
 - [[architecture-and-vbd-boundaries]]
 - [[dependency-injection-and-lifetimes]]
 - [[contracts-and-public-surface]]
-- [[ontology]]
+- [Project ontology](../ontology.md)
 - [Developer Agent](../../software-delivery-governance/roles/developer.md)

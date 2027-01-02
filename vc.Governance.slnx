@@ -24,6 +24,8 @@
     <File Path=".github/workflows/software-delivery.yml" />
   </Folder>
   <Folder Name="/docs/">
+    <File Path="docs/index.md" />
+    <File Path="docs/toc.md" />
     <File Path="docs/ONBOARDING.md" />
     <File Path="docs/software-delivery-governance/workflows/project-delivery.md" />
   </Folder>

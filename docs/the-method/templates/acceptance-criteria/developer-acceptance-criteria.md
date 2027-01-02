@@ -1,13 +1,13 @@
 ---
-title: developer-acceptance-criteria
+title: Developer Acceptance Criteria
 address: template/acceptance-criteria/developer
 type: template
 owner: agent/aa
 authority: agent/aa
 aliases: [developer-acceptance-criteria]
 tags: [acceptance, criteria, developer-acceptance-criteria]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Developer Acceptance Criteria

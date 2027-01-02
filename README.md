@@ -2,15 +2,18 @@
 title: Software Delivery Governance
 address: governance
 owner: agent/pm
-version: 0.9.1
-last_updated: 2026-12-29
+version: 0.9.2
+last_updated: 2027-01-02
 ---
 
 # Software Delivery Governance
 
 ![Validation CI](https://github.com/visionarycoder/vc.Governance/actions/workflows/software-delivery.yml/badge.svg)
 
-**Current version: 0.9.1** (see [VERSION.md](VERSION.md))
+**Current version: 0.9.2** (see [VERSION.md](VERSION.md))
+
+> [!tip] Find a document
+> Use the [topic index](docs/index.md) to choose a workflow or the [table of contents](docs/toc.md) to browse every page.
 
 Every change requires [instruction consistency](docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency). Run `python3 tools/check_instructions.py` locally. CI checks the candidate before the full validation job.
 
@@ -52,13 +55,13 @@ The Codex, Claude Code, Gemini CLI, and GitHub Copilot startup hooks direct agen
 
 | Path | Contents |
 |------|----------|
-| `docs/` | **All Markdown describing the governance framework lives here**, split into the folders below. |
+| `docs/` | Governance rules, design methods, implementation standards and qualification guides. |
 | `docs/software-delivery-governance/` | The governance model: `principles`, `roles` (including the Enterprise Architect technology-stack authority), `authority` (ownership, escalation, role-skill capabilities, councils, subagents/swarms), `artifacts` (lifecycle, decision records, change sets, revisions, provenance), `workflows`, `work`, `messaging`, `infrastructure` (address resolution), and `validation`. Entry point: `software-delivery-governance.md`. |
 | `docs/design/architecture/enterprise-technology-requirements.md` | Enterprise technology baseline and stack-selection guidance owned by the EA. |
 | `docs/the-method/templates/decision-records/technology-decision.md` | EA-owned technology decision record, separate from SA architecture decisions. |
 | `docs/the-method/` | The project-design method: ontology, requirements analysis, decomposition, composition, detailed design, design validation, activities and dependencies, project network, effort estimation, scheduling and risk, and the governance specification. |
 | `docs/implementation-standards/` | Engineering standards: `architecture`, `code-quality`, `data-and-security`, `framework-guidance`, `verification-and-delivery`, review `checklists`, and `templates`. Entry point: `implementation-standards.md`. |
-| `templates/` | `decision-records/` (decision record template) and `agent-context/` (durable agent context shapes) and `logical-software-integrity/` (an executable LSI manifest example) and `authority/` (the role-skill capability map and a dispatched work item example). |
+| `templates/` | [Decision record starter](templates/decision-records/template.md), [agent context](templates/agent-context/README.md), [LSI manifest](templates/logical-software-integrity/change-set.lsi.json), [role-skill map](templates/authority/role-skill-map.json) and [project delivery](templates/project-delivery/). |
 | `scripts/` | Helper scripts, e.g. `new-record.sh`, which scaffolds a record from the template. |
 | `vc.Governance.slnx` | Visual Studio solution: opens both tools plus the key docs, scripts and templates as solution items. |
 | `tools/` | .NET console tools (`governance-validator`, `link-checker`) aggregated by `GovernanceTools.slnx`; see [tools/TOOLS.md](tools/TOOLS.md). |
@@ -75,18 +78,19 @@ Every Markdown file must start with YAML front matter containing `title`, `addre
 
 - Git
 - .NET 11 SDK and .NET 8 runtime ([download](https://dotnet.microsoft.com/download))
-- Python 3.8+ on `PATH` for the four session-start hooks. GitHub Copilot uses `python3` on Unix
+- Python 3.10 or later for instruction checks and the four session-start hooks. GitHub Copilot uses `python3` on Unix
 - Any terminal able to run `dotnet` (PowerShell, Bash, CMD)
 
 ## Quick start
 
 Consuming projects can install the validator as the `vc.Governance.Validator`
-.NET tool and invoke `vc-governance-validator`. The [[TOOLS]] guide covers
+.NET tool and invoke `vc-governance-validator`. The [tools guide](tools/TOOLS.md) covers
 building the package, installing it, and running each validation mode.
 
 From the repository root:
 
 ```bash
+python3 tools/check_instructions.py
 dotnet run --project tools/governance-validator/GovernanceValidator.csproj -- .
 dotnet run --project tools/link-checker/LinkChecker.csproj -- .
 ```
@@ -94,7 +98,9 @@ dotnet run --project tools/link-checker/LinkChecker.csproj -- .
 Success prints:
 
 ```
-All markdown front-matter validated successfully.
+Instruction checks passed for 15 transitions and 68 qualification cases.
+All markdown front‑matter validated successfully.
+All JSON artifacts validated successfully.
 All wikilinks resolved.
 ```
 
@@ -105,13 +111,13 @@ See the [agent work procedure](docs/software-delivery-governance/work/agent-work
 ## Common tasks
 
 - **Validate an LSI manifest:** use the `--integrity` command above; see [Logical Software Integrity](docs/software-delivery-governance/validation/logical-software-integrity.md).
-- **Add a decision record:** copy `templates/decision-records/template.md` (or run `scripts/new-record.sh`), fill in the front matter, edit, and commit. See [ONBOARDING.md](docs/ONBOARDING.md).
+- **Add a decision record:** follow the [decision record procedure](docs/ONBOARDING.md#adding-a-new-decision-record).
 - **Log a governance action:** append a JSON line to `logs/gov-actions.jsonl`.
-- **Add or change a document:** include complete front matter, keep links valid, then run both tools before committing.
+- **Add or change a document:** update the [front matter](docs/implementation-standards/verification-and-delivery/documentation-standards.md#markdown-and-front-matter) and [table of contents](docs/toc.md), check the topic index and run the quick start checks.
 
 ## Where to start reading
 
 1. [ONBOARDING.md](docs/ONBOARDING.md) – setup and workflow.
 2. [software-delivery-governance/software-delivery-governance.md](docs/software-delivery-governance/software-delivery-governance.md) – the governance model.
-3. [the-method/](docs/the-method/) – the design method.
+3. [The Method](docs/the-method/the-method.md) – the design method.
 4. [implementation-standards/implementation-standards.md](docs/implementation-standards/implementation-standards.md) – engineering standards.

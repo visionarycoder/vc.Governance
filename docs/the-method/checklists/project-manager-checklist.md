@@ -1,13 +1,13 @@
 ---
-title: project-manager-checklist
+title: Project Manager Checklist
 address: checklist/project-manager
 artifact-type: checklist
 owner: agent/pm
 aliases: [project-manager-checklist]
 tags: [checklist, project-manager-checklist]
 status: active
-version: 1.7.1
-last_updated: 2026-12-04
+version: 1.7.2
+last_updated: 2027-01-02
 ---
 
 # Project Manager Checklist
@@ -114,11 +114,11 @@ last_updated: 2026-12-04
 
 ## Related
 
-- the-method
-- project-design
-- activities-and-dependencies
-- effort-estimation
-- project-network
-- scheduling-and-risk
-- project-planning-decision
-- conflict-resolution-decision
+- [The Method](../the-method.md)
+- [Project Design](../project-design/project-design.md)
+- [Activities and Dependencies](../project-design/activities-and-dependencies.md)
+- [Effort Estimation](../project-design/effort-estimation.md)
+- [Project Network](../project-design/project-network.md)
+- [Scheduling and Risk](../project-design/scheduling-and-risk.md)
+- [Project Planning Decision](../templates/decision-records/project-planning-decision.md)
+- [Conflict Resolution Decision](../templates/decision-records/conflict-resolution-decision.md)

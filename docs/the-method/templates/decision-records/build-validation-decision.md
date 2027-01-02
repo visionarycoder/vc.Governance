@@ -1,9 +1,9 @@
 ---
-title: build-validation-decision
+title: Build Validation Decision
 address: decision/build-validation
 owner: agent/pm
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Build Validation Decision

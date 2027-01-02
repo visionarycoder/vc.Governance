@@ -1,12 +1,12 @@
 ---
-title: acceptance-criteria-templates
+title: Acceptance Criteria Templates
 address: template/acceptance-criteria/index
 type: index
 owner: agent/pm
 aliases: [acceptance-criteria-templates]
 tags: [acceptance, acceptance-criteria-templates, criteria]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.0.1
+last_updated: 2027-01-02
 ---
 
 # Acceptance Criteria Templates
@@ -15,12 +15,12 @@ Use these templates to define objective completion and acceptance conditions bef
 
 ## Templates
 
-- acceptance-criteria
-- developer-acceptance-criteria
-- application-architect-acceptance-criteria
-- test-developer-acceptance-criteria
-- change-set-acceptance-criteria
-- release-acceptance-criteria
+- [Acceptance Criteria](acceptance-criteria.md)
+- [Developer Acceptance Criteria](developer-acceptance-criteria.md)
+- [Application Architect Acceptance Criteria](application-architect-acceptance-criteria.md)
+- [Test Developer Acceptance Criteria](test-developer-acceptance-criteria.md)
+- [Change Set Acceptance Criteria](change-set-acceptance-criteria.md)
+- [Release Acceptance Criteria](release-acceptance-criteria.md)
 
 ## Rule
 
@@ -29,6 +29,6 @@ Use these templates to define objective completion and acceptance conditions bef
 
 ## Related
 
-- the-method
-- project-manager-checklist
-- solution-architect-checklist
+- [The Method](../../the-method.md)
+- [Project Manager Checklist](../../checklists/project-manager-checklist.md)
+- [Solution Architect Checklist](../../checklists/solution-architect-checklist.md)

@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, sources, standards]
 aliases: [sources]
-version: 1.0.0
-last_updated: 2026-11-14
+version: 1.0.1
+last_updated: 2027-01-02
 ---
 
 # Sources
@@ -25,5 +25,5 @@ These implementation standards are original operating instructions informed by o
 
 ## Local references
 
-- software-delivery-governance
-- the-method
+- [Software Delivery Governance](../software-delivery-governance/software-delivery-governance.md)
+- [The Method](../the-method/the-method.md)

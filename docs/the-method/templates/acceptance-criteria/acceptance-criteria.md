@@ -1,12 +1,12 @@
 ---
-title: acceptance-criteria
+title: Acceptance Criteria
 address: template/acceptance-criteria/general
 type: template
 owner: agent/pm
 aliases: [acceptance-criteria]
 tags: [acceptance, acceptance-criteria, criteria]
-version: 1.0.1
-last_updated: 2026-11-25
+version: 1.0.2
+last_updated: 2027-01-02
 ---
 
 # Acceptance Criteria

@@ -1,12 +1,12 @@
 ---
-title: {{title}}
-address: governance/decision-records/{{title | slugify}}
+title: "Decision Record – {{title}}"
+address: "governance/decision-records/{{title | slugify}}"
 owner: agent/ceo
 status: draft
 aliases: []
 tags: [decision-record]
-version: 1.0.0
-last_updated: {{date}}
+version: 1.0.1
+last_updated: "{{date}}"
 ---
 
 # Decision Record – {{title}}

@@ -1,12 +1,12 @@
 ---
-title: Component Call Hierarchy and Util Components
+title: Decision Record – Component Call Hierarchy and Util Components
 address: governance/decision-records/component-call-hierarchy-and-util-components
 owner: agent/ceo
 status: accepted
 aliases: []
 tags: [decision-record]
-version: 1.3.0
-last_updated: 2026-11-27
+version: 1.3.1
+last_updated: 2027-01-02
 ---
 
 # Decision Record – Component Call Hierarchy and Util Components

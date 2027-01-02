@@ -2,13 +2,13 @@
 title: Volatility Schema
 address: volatility/schema
 owner: agent/pm
-version: 1.0.0
-last_updated: 2026-11-25
+version: 1.0.1
+last_updated: 2027-01-02
 ---
 
 # Volatility Schema
 
-The validator expects each volatility report to conform to the following JSON schema:
+Use this structure for a volatility report.
 ```json
 {
   "type": "object",
@@ -18,18 +18,19 @@ The validator expects each volatility report to conform to the following JSON sc
     "changeDrivers": {"type": "array", "items": {"type": "string"}},
     "affectedArtifacts": {"type": "array", "items": {"type": "string"}},
     "rationale": {"type": "string"},
-    "boundaryViolations": {
+    "BoundaryViolations": {
       "type": "array",
-      "items": {"type": "object", "required": ["gate", "reason"], "properties": {"gate": {"type": "string"}, "reason": {"type": "string"}}
+      "items": {"type": "object", "required": ["gate", "reason"], "properties": {"gate": {"type": "string"}, "reason": {"type": "string"}}}
     }
   }
 }
 ```
-Any file that does not include the required properties will cause the validator to fail.
+> [!note] Validation scope
+> The Governance Validator checks JSON syntax and rejects a nonempty `BoundaryViolations` array. The property name is case sensitive. Review the other fields against this schema separately.
 
 ## Usage
 - Place each gate’s report in `docs/volatility/volatility-analysis-<gate>.json`.
-- The validator reads all files matching `volatility-analysis-*.json` and validates them against this schema.
+- The validator scans the supplied root recursively for `volatility-analysis-*.json`.
 
 ## References
-- Linked from `volatility-analysis.md`.
+- [Volatility analysis](../the-method/system-design/volatility-analysis.md)

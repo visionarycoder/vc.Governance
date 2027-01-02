@@ -1,13 +1,13 @@
 ---
-title: application-architect-acceptance-criteria
+title: Application Architect Acceptance Criteria
 address: template/acceptance-criteria/application-architect
 type: template
 owner: agent/sa
 authority: agent/sa
 aliases: [application-architect-acceptance-criteria]
 tags: [acceptance, application-architect-acceptance-criteria, criteria]
-version: 1.2.0
-last_updated: 2026-12-03
+version: 1.2.1
+last_updated: 2027-01-02
 ---
 
 # Application Architect Acceptance Criteria

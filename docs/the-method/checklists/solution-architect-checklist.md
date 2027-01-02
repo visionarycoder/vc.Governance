@@ -1,13 +1,13 @@
 ---
-title: solution-architect-checklist
+title: Solution Architect Checklist
 address: checklist/solution-architect
 artifact-type: checklist
 owner: agent/sa
 aliases: [solution-architect-checklist]
 tags: [checklist, solution-architect-checklist]
 status: active
-version: 1.5.2
-last_updated: 2026-12-07
+version: 1.5.3
+last_updated: 2027-01-02
 ---
 
 # Solution Architect Checklist
@@ -98,14 +98,14 @@ last_updated: 2026-12-07
 
 ## Related
 
-- the-method
-- system-design
-- requirements-analysis
-- volatility-analysis
-- decomposition
-- structure
-- composition
-- design-validation
-- architecture-decision
-- cross-component-decision
-- contract-change-decision
+- [The Method](../the-method.md)
+- [System Design](../system-design/system-design.md)
+- [Requirements Analysis](../system-design/requirements-analysis.md)
+- [Volatility Analysis](../system-design/volatility-analysis.md)
+- [Decomposition](../system-design/decomposition.md)
+- [Structure](../system-design/structure.md)
+- [Composition](../system-design/composition.md)
+- [Design Validation](../system-design/design-validation.md)
+- [Architecture Decision](../templates/decision-records/architecture-decision.md)
+- [Cross-Component Decision](../templates/decision-records/cross-component-decision.md)
+- [Contract Change Decision](../templates/decision-records/contract-change-decision.md)
