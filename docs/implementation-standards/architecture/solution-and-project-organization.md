@@ -6,8 +6,8 @@ owner: agent/sa
 status: active
 tags: [implementation, solution-and-project-organization, standards]
 aliases: [solution-and-project-organization]
-version: 1.4.4
-last_updated: 2026-12-07
+version: 1.5.0
+last_updated: 2027-01-01
 ---
 
 # Solution and Project Organization
@@ -30,12 +30,26 @@ Implement and publish each [contract project before its service](contracts-and-p
 For new .NET suites, use a root `<SuiteName>.slnx` with solution folders matching the physical paths below. Record exceptions in the SA's System Design. Preserve existing suite layouts unless a migration is approved.
 
 - `docs/docs.csproj` groups suite documentation.
-- `src/client/{desktop,web}` holds clients.
+- `src/client/<client-type>/<technology>/` holds each client project. See [Client projects](#client-projects).
 - `src/component/{access,engine,manager}` holds capability projects.
 - `src/hosting` holds hosts and `src/ifx` holds suite-local [domain-neutral infrastructure](architecture-and-vbd-boundaries.md#ifx-scope).
 - `tests/unit/{client,component,hosting,ifx}` and `tests/integration` separate test scopes.
 
 The PM sequences initialization before concurrent project additions. Route shared solution edits through one assigned writer, by default the suite [Scribe](../../software-delivery-governance/roles/scribe.md), using the existing revision and receipt procedure. Use the [vc.Agentic initializer](https://github.com/visionarycoder/vc.Agentic/tree/main/.agents/skills/vbd-solution-initialization). Keep empty directories in Git with a folder-relative placeholder referenced from the solution root. Remove the empty placeholder and its solution entry when the folder gains content. Never replace existing projects on rerun.
+
+### Client projects
+
+For new clients, use separate lowercase directories for the client type and the implementation technology. Mirror both directories in the solution. Initialize the default `desktop` and `web` categories without selecting a technology. Create the technology directory when adding the project.
+
+| Project | Physical directory and solution folder |
+| --- | --- |
+| `Client.Desktop.Maui.csproj` | `src/client/desktop/maui/` |
+| `Client.Desktop.Wpf.csproj` | `src/client/desktop/wpf/` |
+| `Client.Web.Blazor.csproj` | `src/client/web/blazor/` |
+
+Use `Client.<ClientType>.<Technology>` for the .NET project name. A flat `desktop.maui` folder or a project directly in `desktop/` omits a required level. Keep the product executable name independent of the project name. For example, set `<AssemblyName>example</AssemblyName>` for `example.exe` on Windows. Verify the effective root namespace and output after the build.
+
+When adding or moving a client, check the physical path, solution folder, project references, host registration and launch instructions. Preserve approved existing layouts until the suite approves a migration.
 
 ### Decision ownership
 
